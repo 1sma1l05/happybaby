@@ -1,4 +1,4 @@
-import styles from './Typography.scss';
+import styles from './Typography.module.scss';
 import { FC } from 'react';
 import { TypographyProps } from 'shared/ui/typography/types/types';
 import classNames from 'classnames';
