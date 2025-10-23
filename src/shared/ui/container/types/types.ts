@@ -1,8 +1,6 @@
-import React from 'react'
-import "./Container.scss"
+import { ReactNode } from 'react';
 
 export interface ContainerProps {
-    children: React.ReactNode
-    className?: string
-    size: "sm" | "md" | "lg" | "xl"
+  children: ReactNode;
+  className?: string;
 }

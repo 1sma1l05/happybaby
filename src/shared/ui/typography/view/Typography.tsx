@@ -1,7 +1,16 @@
-import React from 'react';
-import { TypographyProps} from "shared/ui/typography/types/types";
-import "typography.scss"
+import styles from './Typography.scss';
+import { FC } from 'react';
+import { TypographyProps } from 'shared/ui/typography/types/types';
+import classNames from 'classnames';
 
-export const Typography: React.FC<TypographyProps> = ({variant, children}) => {
-    return <span className={`${variant}`}>{children}</span>;
-}
+export const Typography: FC<TypographyProps> = ({
+  variant,
+  weigth,
+  children,
+}) => {
+  return (
+    <span className={classNames(styles[variant], weigth && styles[weigth])}>
+      {children}
+    </span>
+  );
+};

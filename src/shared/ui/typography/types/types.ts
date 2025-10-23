@@ -1,53 +1,16 @@
-import React from 'react'
-import "./typography.scss"
-
 export type TypographyVariant =
-    |   "h1Bold"
-    |   "h1SemiBold"
-    |   "h2Bold"
-    |   "h2SemiBold"
-    |   "h3Bold"
-    |   "h3SemiBold"
-    |   "h4Bold"
-    |   "h4SemiBold"
-    |   "h4Medium"
-    |   "h4Regular"
-    |   "h5Bold"
-    |   "h5SemiBold"
-    |   "h5Medium"
-    |   "h5Regular"
-    |   "body1Bold"
-    |   "body1SemiBold"
-    |   "body1Medium"
-    |   "body1Regular"
-    |   "body2Bold"
-    |   "body2SemiBold"
-    |   "body2Medium"
-    |   "body2Regular"
-    |   "subtitleBold"
-    |   "subtitleSemiBold"
-    |   "subtitleMedium"
-    |   "subtitleRegular"
-    |   "textBlockBold"
-    |   "textBlockSemiBold"
-    |   "textBlockMedium"
-    |   "textBlockRegular"
-    |   "textBold"
-    |   "textSemiBold"
-    |   "textMedium"
-    |   "textRegular"
-    |   "sectionBold"
-    |   "sectionSemiBold"
-    |  "sectionMedium"
-    |   "sectionRegular"
-    |   "sectionTitleBold"
-    |   "sectionTitleSemiBold"
-    |   "sectionTitleMedium"
-    |   "sectionTitleRegular"
-    |   "decorativeFrank"
-    |   "decorativeLato"
+  | 'h1'
+  | 'h2'
+  | 'h3'
+  | 'h4'
+  | 'h5'
+  | 'bodyText1'
+  | 'bodyText2';
+
+export type TypographyWeight = 'bold' | 'semibold' | 'medium' | 'regular';
 
 export interface TypographyProps {
-    variant: TypographyVariant;
-    children: React.ReactNode;
+  variant: TypographyVariant;
+  weigth?: TypographyWeight;
+  children: React.ReactNode;
 }
