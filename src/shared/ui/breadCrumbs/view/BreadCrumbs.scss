@@ -1,0 +1,31 @@
+.breadCrumbs {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+
+
+.item {
+    display: flex;
+    align-items: center;
+}
+
+.link {
+    color: blue;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.current {
+    font-weight: bold;
+    color: black;
+}
+
+.separator {
+    margin: 0 8px;
+    color: gray;
+}

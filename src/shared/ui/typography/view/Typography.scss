@@ -1,0 +1,279 @@
+// DEKSTOP HD
+.h1Bold {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 140%;
+
+    @media (max-width: 1024px) {
+        font-size: 36px;
+    }
+    @media (max-width: 768px) {
+        font-size: 26px;
+    }
+}
+.h1SemiBold {
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 120%;
+
+    @media (max-width: 1024px) {
+        font-size: 36px;
+    }
+    @media (max-width: 768px) {
+        font-size: 26px;
+    }
+}
+.h2Bold {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 120%;
+
+    @media (max-width: 1024px) {
+        font-size: 28px;
+    }
+    @media (max-width: 768px) {
+        font-size: 22px;
+    }
+}
+.h2SemiBold {
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 120%;
+
+    @media (max-width: 1024px) {
+        font-size: 28px;
+    }
+    @media (max-width: 768px) {
+        font-size: 22px;
+    }
+}
+.h3Bold {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 120%;
+
+    @media (max-width: 768px) {
+        font-size: 20px;
+    }
+}
+.h3SemiBold {
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 120%;
+
+    @media (max-width: 768px) {
+        font-size: 20px;
+    }
+}
+.h4Bold {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 120%;
+}
+.h4SemiBold {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 140%;
+}
+.h4Medium {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 160%;
+}
+.h4Regular {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 120%;
+}
+.h5Bold {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 120%;
+}
+.h5SemiBold {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 120%;
+}
+.h5Medium {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 120%;
+}
+.h5Regular {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 120%;
+}
+.body1Bold {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 120%;
+}
+.body1SemiBold {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 120%;
+}
+.body1Medium {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 120%;
+}
+.body1Regular {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 160%;
+}
+.body2Bold {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 120%;
+}
+.body2SemiBold {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 120%;
+}
+.body2Medium {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 120%;
+}
+.body2Regular {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 120%;
+}
+.decorativeFrank {
+    font-family: 'AFrank Ruhl Libre', serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 120%;
+}
+.decorativeLato {
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 120%;
+}
+
+// Tablet
+.subtitleBold {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 120%;
+
+    @media (max-width: 768px) {
+        font-size: 18px;
+    }
+}
+.subtitleSemiBold {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 140%;
+
+    @media (max-width: 768px) {
+        font-size: 18px;
+    }
+}
+.subtitleMedium {
+    font-size: 24px;
+    font-weight:    500;
+    line-height: 160%;
+
+    @media (max-width: 768px) {
+        font-size: 18px;
+    }
+}
+.subtitleRegular {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 120%;
+
+    @media (max-width: 768px) {
+        font-size: 18px;
+    }
+}
+.bodyBlockBold {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 120%;
+}
+.bodyBlockSemiBold {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 120%;
+}
+.bodyBlockMedium {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 120%;
+}
+.bodyBlockRegular {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 120%;
+}
+
+// Phone
+.textBold {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 120%;
+}
+.textSemiBold {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 120%;
+}
+.textMedium {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 120%;
+}
+.textRegular {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 120%;
+}
+.sectionBold {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 120%;
+}
+.sectionSemiBold {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 120%;
+}
+.sectionMedium {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 120%;
+}
+.sectionRegular {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 120%;
+}
+.sectionTitleBold {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 120%;
+}
+.sectionTitleSemiBold {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 120%;
+}
+.sectionTitleMedium {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 120%;
+}
+.sectionTitleRegular {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 120%;
+}
