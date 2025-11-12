@@ -1,8 +1,8 @@
-import { router } from './router/router';
+import { router } from './router/AppRouter';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import './styles/global.scss';
+import './styles/forward.scss';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -15,6 +15,6 @@ const queryClient = new QueryClient({
 
 createRoot(document.getElementById('root')!).render(
   <QueryClientProvider client={queryClient}>
-    <RouterProvider router={router()} />
+    <RouterProvider router={router} />
   </QueryClientProvider>,
 );

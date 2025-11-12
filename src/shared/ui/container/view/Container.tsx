@@ -5,10 +5,6 @@ import { ContainerProps } from 'shared/ui/container/types/types';
 
 export const Container: FC<ContainerProps> = ({ children, className }) => {
   return (
-    <div
-      className={classNames(styles.container, className && styles.className)}
-    >
-      {children}
-    </div>
+    <div className={classNames(styles.container, className)}>{children}</div>
   );
 };
