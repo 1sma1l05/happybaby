@@ -1,1 +1,10 @@
-export { HomePage } from './home/view/HomePage';
+export { AboutPage } from './AboutPage/AboutPage';
+export { GalleryDetailsPage } from './GalleryDetailsPage/GalleryDetailsPage';
+export { GalleryPage } from './GalleryPage/GalleryPage';
+export { HomePage } from './HomePage/HomePage';
+export { NewsDetailsPage } from './NewsDetailsPage/NewsDetailsPage';
+export { NewsPage } from './NewsPage/NewsPage';
+export { NotFoundPage } from './NotFoundPage/NotFoundPage';
+export { ProjectDetailsPage } from './ProjectDetailsPage/ProjectDetailsPage';
+export { ProjectsPage } from './ProjectsPage/ProjectsPage';
+export { ReportsPage } from './ReportsPage/ReportsPage';

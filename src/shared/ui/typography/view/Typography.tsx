@@ -6,11 +6,18 @@ import classNames from 'classnames';
 export const Typography: FC<TypographyProps> = ({
   variant,
   weigth,
+  className,
   children,
 }) => {
   return (
-    <span className={classNames(styles[variant], weigth && styles[weigth])}>
+    <p
+      className={classNames(
+        styles[variant],
+        weigth && styles[weigth],
+        className && className,
+      )}
+    >
       {children}
-    </span>
+    </p>
   );
 };

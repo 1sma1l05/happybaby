@@ -1,0 +1,17 @@
+@mixin maxWidthLaptop {
+  @media (max-width: 1400px) {
+    @content;
+  }
+}
+
+@mixin maxWidthTablet {
+  @media (max-width: 768px) {
+    @content;
+  }
+}
+
+@mixin maxWidthMobil {
+  @media (max-width: 480px) {
+    @content;
+  }
+}

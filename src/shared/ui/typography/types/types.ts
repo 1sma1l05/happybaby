@@ -12,5 +12,6 @@ export type TypographyWeight = 'bold' | 'semibold' | 'medium' | 'regular';
 export interface TypographyProps {
   variant: TypographyVariant;
   weigth?: TypographyWeight;
+  className?: string;
   children: React.ReactNode;
 }
