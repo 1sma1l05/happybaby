@@ -1,0 +1,84 @@
+.wrapper {
+  width: 100%;
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+}
+
+.container {
+  width: 1440px;
+  height: 80px;
+  margin: 0 auto;
+  padding: 16px 80px;
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 238, 53, 0.05);
+}
+
+.mainBlock {
+  display: flex;
+  align-items: center;
+  gap: 160px;
+  padding-right: 30px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+
+  .logoOne {
+    height: 40px;
+    object-fit: contain;
+  }
+
+  .logoTwo {
+    height: 40px;
+    object-fit: contain;
+  }
+}
+
+.navBlock {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav {
+  display: flex;
+  gap: 30px;
+
+  a {
+    color: var(--secondary);
+    text-decoration: none;
+    transition: 0.2s;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+.langSelect {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  outline: none;
+  color: var(--secondary);
+}
+
+.btn {
+  width: 221px;
+  height: 48px;
+  border-radius: 0 35px 0 35px;
+  background-color: var(--primary);
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}

@@ -8,10 +8,26 @@ export type TypographyVariant =
   | 'bodyText2';
 
 export type TypographyWeight = 'bold' | 'semibold' | 'medium' | 'regular';
+export type TypographyColor =
+  | 'primary'
+  | 'secondary'
+  | 'gray-300'
+  | 'gray-950'
+  | 'yellow-50'
+  | 'brown';
+export type TypographyAlign = 'left' | 'center' | 'right';
+export type TypographyTransform = 'uppercase' | 'lowercase' | 'none';
+export type TypographyTruncate = number;
 
 export interface TypographyProps {
   variant: TypographyVariant;
-  weigth?: TypographyWeight;
-  className?: string;
+  weight?: TypographyWeight;
   children: React.ReactNode;
+  color?: TypographyColor;
+  align?: TypographyAlign;
+  transform?: TypographyTransform;
+  truncate?: TypographyTruncate;
+  className?: string;
+  style?: React.CSSProperties;
+  onClick?: () => void;
 }

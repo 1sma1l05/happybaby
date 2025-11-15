@@ -1,10 +1,11 @@
 import styles from './HomePage.module.scss';
-import { Hero } from '@/widgets';
+import { AboutFund, Hero } from '@/widgets';
 
 export const HomePage = () => {
   return (
     <div className={styles.home}>
       <Hero />
+      <AboutFund />
     </div>
   );
 };
