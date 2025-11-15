@@ -1,0 +1,59 @@
+.about-fund {
+  &__container {
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 96px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 135px;
+
+    &--mission-fund {
+      flex-direction: row-reverse;
+    }
+
+    &--our-task {
+      gap: 62px;
+    }
+  }
+
+  &__item-info {
+  }
+
+  &__item-title {
+    color: #442904;
+  }
+
+  &__item-text {
+    color: #292929;
+    margin-top: 20px;
+  }
+
+  &__img {
+    img {
+      width: 522px;
+    }
+
+    &-wrapper {
+      width: 620px;
+      height: 481px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    &--third {
+      position: absolute;
+      right: 0;
+    }
+
+    &--fourth {
+      position: absolute;
+      bottom: 0;
+    }
+  }
+}

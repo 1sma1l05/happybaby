@@ -10,11 +10,40 @@ export const Hero = () => {
             Радость ребенка
           </Typography>
           <Typography variant='bodyText1' className={styles.hero__description}>
-            Дарим радость, надежду и будущее детям с особенностями развития и их
-            семьям
+            Дарим радость, надежду и будущее
+            <br /> детям с особенностями развития и их семьям
           </Typography>
         </div>
       </Container>
+
+      <div className={styles.hero__items}>
+        <div className={styles.hero__item}>
+          <Typography variant='h3' className={styles['hero__item-title']}>
+            2002
+          </Typography>
+          <Typography variant='bodyText2' className={styles['hero__item-text']}>
+            fifash founded
+          </Typography>
+        </div>
+        <div className={styles.hero__line} />
+        <div className={styles.hero__item}>
+          <Typography variant='h3' className={styles['hero__item-title']}>
+            2002
+          </Typography>
+          <Typography variant='bodyText2' className={styles['hero__item-text']}>
+            fifash founded
+          </Typography>
+        </div>
+        <div className={styles.hero__line} />
+        <div className={styles.hero__item}>
+          <Typography variant='h3' className={styles['hero__item-title']}>
+            2002
+          </Typography>
+          <Typography variant='bodyText2' className={styles['hero__item-text']}>
+            fifash founded
+          </Typography>
+        </div>
+      </div>
     </section>
   );
 };
