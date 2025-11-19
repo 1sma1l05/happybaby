@@ -1,3 +1,8 @@
 dist
 build
 coverage>.prettierignore
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.gif

@@ -2,42 +2,63 @@
 .h1 {
   font-size: 56px;
   font-weight: 700;
+  font-family: var(--font-family-primary);
   line-height: 140%;
 }
 
 .h2 {
   font-size: 48px;
   font-weight: 700;
+  font-family: var(--font-family-primary);
   line-height: 120%;
 }
 
 .h3 {
   font-size: 38px;
   font-weight: 700;
+  font-family: var(--font-family-primary);
   line-height: 120%;
 }
 
 .h4 {
   font-size: 24px;
   font-weight: 600;
+  font-family: var(--font-family-primary);
   line-height: 140%;
 }
 
 .h5 {
   font-size: 20px;
   font-weight: 500;
+  font-family: var(--font-family-primary);
   line-height: 120%;
 }
 
 .bodyText1 {
   font-size: 18px;
   font-weight: 400;
+  font-family: var(--font-family-primary);
   line-height: 160%;
 }
 
 .bodyText2 {
   font-size: 16px;
   font-weight: 400;
+  font-family: var(--font-family-primary);
+  line-height: 120%;
+}
+
+.bodyText3 {
+  font-size: 36px;
+  font-weight: 700;
+  font-family: var(--font-family-accent);
+  line-height: 120%;
+}
+
+.bodyText4 {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-family-secondary);
   line-height: 120%;
 }
 
@@ -55,4 +76,8 @@
 
 .regular {
   font-weight: 400;
+}
+
+.navigate {
+  cursor: pointer;
 }

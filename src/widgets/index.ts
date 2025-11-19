@@ -1,4 +1,9 @@
+export { AboutFund } from './AboutFund/AboutFund';
+export { Faq } from './Faq/Faq';
+export { SliderPrimary } from './SliderPrimary/view/SliderPrimary';
+export { SliderSecondary } from './SliderSecondary/view/SliderSecondary';
 export { Header } from './Header/Header';
 export { Footer } from './Footer/Footer';
 export { Hero } from './Hero/Hero';
-export { AboutFund } from './AboutFund/AboutFund';
+export { KeyPrograms } from './KeyPrograms/KeyPrograms';
+export { Partners } from './Partners/view/Partners';

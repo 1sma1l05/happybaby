@@ -1,11 +1,13 @@
 .about-fund {
+  margin-top: 75px;
+
   &__container {
   }
 
   &__items {
     display: flex;
     flex-direction: column;
-    gap: 96px;
+    gap: var(--section-gap);
   }
 
   &__item {
@@ -26,24 +28,17 @@
   }
 
   &__item-title {
-    color: #442904;
+    color: var(--color-brown);
   }
 
   &__item-text {
-    color: #292929;
+    color: var(--color-gray-950);
     margin-top: 20px;
   }
 
   &__img {
     img {
       width: 522px;
-    }
-
-    &-wrapper {
-      width: 620px;
-      height: 481px;
-      position: relative;
-      flex-shrink: 0;
     }
 
     &--third {
@@ -55,5 +50,16 @@
       position: absolute;
       bottom: 0;
     }
+  }
+
+  &__img-wrapper {
+    width: 620px;
+    height: 481px;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  &__button {
+    margin-top: 40px;
   }
 }

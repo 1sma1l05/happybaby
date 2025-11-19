@@ -1,0 +1,32 @@
+.icon-arrow {
+  width: 60px;
+  height: 60px;
+  position: absolute;
+  top: 50%;
+  cursor: pointer;
+  z-index: 20;
+
+  &:hover {
+    circle,
+    path {
+      stroke: #985802;
+    }
+  }
+
+  &:active {
+    circle,
+    path {
+      stroke: #402602;
+    }
+  }
+
+  &--left {
+    left: -67px;
+    transform: translateY(-50%);
+  }
+
+  &--right {
+    right: -67px;
+    transform: translateY(-50%);
+  }
+}

@@ -10,4 +10,4 @@ export { Image } from './image/view/Image';
 // MainLogo
 export { MainLogo } from './MainLogo/MainLogo';
 // Button
-export { Button } from './button/view/Button';
+export { Button } from './Button/view/Button';

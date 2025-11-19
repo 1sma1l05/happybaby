@@ -1,4 +1,5 @@
 import styles from './Hero.module.scss';
+import classNames from 'classnames';
 import { Container, Typography } from '@/shared/ui';
 
 export const Hero = () => {
@@ -15,31 +16,44 @@ export const Hero = () => {
           </Typography>
         </div>
       </Container>
-
       <div className={styles.hero__items}>
         <div className={styles.hero__item}>
-          <Typography variant='h3' className={styles['hero__item-title']}>
+          <Typography
+            variant='bodyText3'
+            className={styles['hero__item-title']}
+          >
             2002
           </Typography>
-          <Typography variant='bodyText2' className={styles['hero__item-text']}>
+          <Typography variant='bodyText4' className={styles['hero__item-text']}>
             fifash founded
           </Typography>
         </div>
         <div className={styles.hero__line} />
         <div className={styles.hero__item}>
-          <Typography variant='h3' className={styles['hero__item-title']}>
+          <Typography
+            variant='bodyText3'
+            className={styles['hero__item-title']}
+          >
             2002
           </Typography>
-          <Typography variant='bodyText2' className={styles['hero__item-text']}>
+          <Typography variant='bodyText4' className={styles['hero__item-text']}>
             fifash founded
           </Typography>
         </div>
-        <div className={styles.hero__line} />
+        <div
+          className={classNames(
+            styles.hero__line,
+            styles['hero__line--second'],
+          )}
+        />
         <div className={styles.hero__item}>
-          <Typography variant='h3' className={styles['hero__item-title']}>
-            2002
+          <Typography
+            variant='bodyText3'
+            className={styles['hero__item-title']}
+          >
+            2002 +
           </Typography>
-          <Typography variant='bodyText2' className={styles['hero__item-text']}>
+          <Typography variant='bodyText4' className={styles['hero__item-text']}>
             fifash founded
           </Typography>
         </div>

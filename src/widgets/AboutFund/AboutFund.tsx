@@ -1,6 +1,7 @@
 import styles from './AboutFund.module.scss';
 import { FC } from 'react';
 import classNames from 'classnames';
+import { useNavigate } from 'react-router-dom';
 import { Button, Container, Image, Typography } from '@/shared/ui';
 import AboutFundImgFirst from '@/shared/assets/images/about-fund__img-first.jpg';
 import AboutFundImgSecond from '@/shared/assets/images/about-fund__img-second.jpg';
@@ -8,6 +9,8 @@ import AboutFundImgThird from '@/shared/assets/images/about-fund__img-third.jpg'
 import AboutFundImgFourth from '@/shared/assets/images/about-fund__img-fourth.jpg';
 
 export const AboutFund: FC = () => {
+  const navigate = useNavigate();
+
   return (
     <section className={styles['about-fund']}>
       <Container className={styles['about-fund__container']}>
@@ -57,9 +60,9 @@ export const AboutFund: FC = () => {
               >
                 Основной целью создания Фонда является улучшение условий жизни
                 уязвимым слоям населения, в том числе лиц с ограниченными
-                возможностями здоровья (далее -ОВ3).Мы объединяем усилия
-                общества, благотворителей и волонтёров, чтобы каждый ребёнок
-                имел возможность для развития, обучения и счастливой жизни.
+                возможностями здоровья (-ОВ3). объединяем усилия общества,
+                благотворителей и волонтёров, чтобы каждый ребёнок имел
+                возможность для развития, обучения и счастливой жизни.
               </Typography>
             </div>
             <div className={styles['about-fund__img']}>
@@ -88,15 +91,13 @@ export const AboutFund: FC = () => {
                 имеющих детей с ОВ3, оказание помощи и поддержки неполным семьям
                 и семьям, имеющим детей с ОВ3, которые в реальных условиях жизни
                 пытаются обеспечить более или менее хороший уход и лечение своим
-                особенным детям.
-                <br />
-                Учитывая свое местонахождение (Кыргызская Республика, Чуйская
-                область, Ыссык-Атинский район, город Кант, ул. Восточная дом
-                18А), Фонд в основном работает с семьями по Иссык-Атинскому
-                району. В настоящее время, по Иссык-Атинскому району
-                зарегистрированы 731 семей с детьми ОВЗ и по предоставленным
-                заявлениям в нашем Фонде зарегистрированы 120 семей с детьми
-                ОВ3.
+                особенным детям. <br /> Учитывая свое местонахождение
+                (Кыргызская Республика, Чуйская область, Ыссык-Атинский район,
+                город Кант, ул. Восточная дом 18А), Фонд в основном работает с
+                семьями по Иссык-Атинскому району. В настоящее время, по
+                Иссык-Атинскому району зарегистрированы 731 семей с детьми ОВЗ и
+                по предоставленным заявлениям в нашем Фонде зарегистрированы 120
+                семей с детьми ОВ3.
               </Typography>
             </div>
             <div className={styles['about-fund__img-wrapper']}>
@@ -119,7 +120,11 @@ export const AboutFund: FC = () => {
             </div>
           </div>
         </div>
-        <Button>Подробнее</Button>
+        <Button
+          type='details'
+          className={styles['about-fund__button']}
+          onClick={() => navigate('/')}
+        />
       </Container>
     </section>
   );

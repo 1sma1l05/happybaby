@@ -1,10 +1,10 @@
-import styles from './Documents.module.scss';
+import styles from './Faq.module.scss';
 import classNames from 'classnames';
 import { FC, useState } from 'react';
-import { ArrowCircleIcon } from 'shared/assets/icons/Icons';
-import { Typography } from 'shared/ui';
+// import { ArrowCircleIcon } from 'shared/assets/icons/Icons';
+import { Typography } from '@/shared/ui';
 
-export const Documents: FC = () => {
+export const Faq: FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   return (
     <section className={styles.documentsSection}>
@@ -29,7 +29,7 @@ export const Documents: FC = () => {
                   className={styles.btn}
                   onClick={() => setOpenIndex(i === openIndex ? null : i)}
                 >
-                  <ArrowCircleIcon />
+                  {/* <ArrowCircleIcon /> */}
                 </button>
               </div>
               <div
