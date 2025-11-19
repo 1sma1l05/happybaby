@@ -1,7 +1,7 @@
 import styles from './Header.module.scss';
 import { FC } from 'react';
-// import logo1 from 'shared/assets/image/logo1.png';
-// import logo2 from 'shared/assets/image/logo2.png';
+import header_first from 'shared/assets/image/logo1.png';
+import header_second from 'shared/assets/image/logo2.png';
 
 export const Header: FC = () => {
   return (
@@ -9,8 +9,8 @@ export const Header: FC = () => {
       <div className={styles.container}>
         <div className={styles.mainBlock}>
           <div className={styles.logo}>
-            {/* <img src={logo1} alt='logo1' className={styles.logoOne} /> */}
-            {/* <img src={logo2} alt='logo2' className={styles.logoTwo} /> */}
+            <img src={header_first} alt='logo1' className={styles.logoOne} />
+            <img src={header_second} alt='logo2' className={styles.logoTwo} />
           </div>
 
           <div className={styles.navBlock}>
