@@ -2,7 +2,7 @@ import styles from './AboutFund.module.scss';
 import { FC } from 'react';
 import classNames from 'classnames';
 import { useNavigate } from 'react-router-dom';
-import { Button, Container, Image, Typography } from '@/shared/ui';
+import { Button, Container, Typography } from '@/shared/ui';
 import AboutFundImgFirst from '@/shared/assets/images/about-fund__img-first.jpg';
 import AboutFundImgSecond from '@/shared/assets/images/about-fund__img-second.jpg';
 import AboutFundImgThird from '@/shared/assets/images/about-fund__img-third.jpg';
@@ -38,7 +38,7 @@ export const AboutFund: FC = () => {
               </Typography>
             </div>
             <div className={styles['about-fund__img']}>
-              <Image src={AboutFundImgFirst} alt='img' />
+              <img src={AboutFundImgFirst} alt='img' />
             </div>
           </div>
           <div
@@ -66,7 +66,7 @@ export const AboutFund: FC = () => {
               </Typography>
             </div>
             <div className={styles['about-fund__img']}>
-              <Image src={AboutFundImgSecond} alt='img' />
+              <img src={AboutFundImgSecond} alt='img' />
             </div>
           </div>
           <div
@@ -107,7 +107,7 @@ export const AboutFund: FC = () => {
                   styles['about-fund__img--third'],
                 )}
               >
-                <Image src={AboutFundImgThird} alt='img' />
+                <img src={AboutFundImgThird} alt='img' />
               </div>
               <div
                 className={classNames(
@@ -115,7 +115,7 @@ export const AboutFund: FC = () => {
                   styles['about-fund__img--fourth'],
                 )}
               >
-                <Image src={AboutFundImgFourth} alt='img' />
+                <img src={AboutFundImgFourth} alt='img' />
               </div>
             </div>
           </div>

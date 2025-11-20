@@ -12,21 +12,29 @@ import {
   ProjectDetailsPage,
   ReportsPage,
 } from '@/pages';
+import { WithSuspense } from '@/shared/lib';
+import { paths } from '@/shared/constants/consts';
 
 export const router = createBrowserRouter([
   {
     element: <MainLayout />,
     children: [
-      { path: '/', element: <HomePage /> },
-      { path: '/about', element: <AboutPage /> },
-      { path: '/reports', element: <ReportsPage /> },
-      { path: '/not-found', element: <NotFoundPage /> },
-      { path: '/gallery', element: <GalleryPage /> },
-      { path: '/gallery/:id', element: <GalleryDetailsPage /> },
-      { path: '/news', element: <NewsPage /> },
-      { path: '/news/:id', element: <NewsDetailsPage /> },
-      { path: '/projects', element: <ProjectsPage /> },
-      { path: '/project/:id', element: <ProjectDetailsPage /> },
+      { path: paths.home, element: WithSuspense(<HomePage />) },
+      { path: paths.about, element: WithSuspense(<AboutPage />) },
+      { path: paths.reports, element: WithSuspense(<ReportsPage />) },
+      { path: paths.notFound, element: WithSuspense(<NotFoundPage />) },
+      { path: paths.gallery, element: WithSuspense(<GalleryPage />) },
+      {
+        path: paths.galleryDetails,
+        element: WithSuspense(<GalleryDetailsPage />),
+      },
+      { path: paths.news, element: WithSuspense(<NewsPage />) },
+      { path: paths.newsDetails, element: WithSuspense(<NewsDetailsPage />) },
+      { path: paths.projects, element: WithSuspense(<ProjectsPage />) },
+      {
+        path: paths.projectsDetails,
+        element: WithSuspense(<ProjectDetailsPage />),
+      },
     ],
   },
 ]);

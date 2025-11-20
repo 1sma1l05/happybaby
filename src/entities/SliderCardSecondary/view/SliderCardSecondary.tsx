@@ -3,7 +3,7 @@ import { SliderCardSecondaryProps } from '../types/types';
 import FakeLogoSlider from '../../../shared/assets/logos/FakeLogoSlider.jpg';
 import { FC } from 'react';
 import classNames from 'classnames';
-import { Image, Typography } from '@/shared/ui';
+import { Typography } from '@/shared/ui';
 
 export const SliderCardSecondary: FC<SliderCardSecondaryProps> = ({
   title,
@@ -12,7 +12,7 @@ export const SliderCardSecondary: FC<SliderCardSecondaryProps> = ({
   return (
     <div className={classNames(styles['slider-card'], className)}>
       <div className={styles['slider-card__img']}>
-        <Image src={FakeLogoSlider} alt='img' />
+        <img src={FakeLogoSlider} alt='img' />
       </div>
       <Typography variant='h5' className={styles['slider-card__title']}>
         {title}

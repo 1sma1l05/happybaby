@@ -2,6 +2,7 @@
   background-color: var(--color-primary);
   display: flex;
   flex-direction: column;
+  margin-top: var(--section-gap);
 
   &__top-block {
     padding: 37px 0 16px;

@@ -1,13 +1,8 @@
 .container {
-  // max-width: 1280px;
   margin: 0 auto;
 
-  @include minWidthDesktop {
+  @include minWidthLaptop {
     padding: 0 px-to-rem(80);
-  }
-
-  @include maxWidthLaptop {
-    padding: 0 80px;
   }
 
   @include maxWidthTablet {

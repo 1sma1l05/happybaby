@@ -7,6 +7,7 @@ export const Button: FC<ButtonProps> = ({
   onClick,
   className,
   disabled,
+  fullWidth,
   type,
 }) => {
   const getText = () => {
@@ -28,6 +29,7 @@ export const Button: FC<ButtonProps> = ({
       className={classNames(
         styles.button,
         styles[`button--${type}`],
+        { [styles.fullWidth]: fullWidth },
         className,
       )}
       onClick={onClick}

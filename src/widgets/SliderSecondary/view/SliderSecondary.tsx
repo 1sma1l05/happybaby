@@ -15,6 +15,8 @@ export const SliderSecondary: FC<SliderSecondaryProps> = ({ className }) => {
     speed: 500,
     slidesToShow: 4,
     slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 3000,
     prevArrow: <IconArrow direction='left' />,
     nextArrow: <IconArrow direction='right' />,
   };
@@ -24,8 +26,10 @@ export const SliderSecondary: FC<SliderSecondaryProps> = ({ className }) => {
     'Чуйская областная администрация',
     'Мэрия г. Кант',
     'Ысык-Атинская районная администрация',
-    'asd',
-    'asd',
+    'Friends of Hope FHI',
+    'Чуйская областная администрация',
+    'Мэрия г. Кант',
+    'Ысык-Атинская районная администрация',
   ];
 
   return (
