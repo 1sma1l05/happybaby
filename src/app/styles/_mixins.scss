@@ -1,23 +1,7 @@
-@mixin maxWidthLaptop {
-  @media (max-width: 1440px) {
-    @content;
-  }
-}
-
-@mixin maxWidthTablet {
-  @media (max-width: 768px) {
-    @content;
-  }
-}
-
-@mixin maxWidthMobil {
-  @media (max-width: 480px) {
-    @content;
-  }
-}
-
-@mixin minWidthLaptop {
-  @media (min-width: 769px) {
-    @content;
-  }
+@mixin SectionTitle {
+  color: #442904;
+  font-weight: 700;
+  line-height: 120%;
+  text-align: center;
+  margin-bottom: 40px;
 }

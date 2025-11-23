@@ -8,8 +8,9 @@ export const Typography: FC<TypographyProps> = (props) => {
   const {
     variant,
     weight,
-    children,
+    lineHeight,
     color,
+    children,
     align = 'left',
     transform = 'none',
     truncate,
@@ -34,8 +35,9 @@ export const Typography: FC<TypographyProps> = (props) => {
 
   const classNamedGenerated = classNames(
     styles[variant],
-    color && styles[color],
     weight && styles[weight],
+    lineHeight && styles[lineHeight],
+    color && styles[color],
     styles[transform],
     styles[align],
     onNavigate && styles.navigate,

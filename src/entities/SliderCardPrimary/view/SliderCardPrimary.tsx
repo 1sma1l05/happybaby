@@ -16,7 +16,12 @@ export const SliderCardPrimary: FC<SliderCardPrimaryProps> = ({
           className={styles['slider-card__background']}
         />
       </div>
-      <Typography variant='h5' className={styles['slider-card__title']}>
+      <Typography
+        variant='h5'
+        weight='bold'
+        lineHeight='lh140'
+        className={styles['slider-card__title']}
+      >
         Семейная поддержка и гуманитарная помощь
       </Typography>
       <Button type='details' className={styles['slider-card__button']} />

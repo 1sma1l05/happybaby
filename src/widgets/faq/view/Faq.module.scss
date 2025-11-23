@@ -1,0 +1,25 @@
+.faq {
+  &__title {
+    @include SectionTitle;
+  }
+
+  &__items {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 14px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: start;
+    gap: 6px;
+    padding: 20px 28.5px 24px;
+    background-color: var(--color-yellow-50);
+    border-top-right-radius: 35px;
+    border-bottom-left-radius: 35px;
+
+    &-text {
+      color: var(--color-brown);
+    }
+  }
+}
