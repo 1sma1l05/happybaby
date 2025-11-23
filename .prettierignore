@@ -1,3 +1,10 @@
 dist
 build
-coverage>.prettierignore
+coverage
+.prettierignore
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.gif
+public/*w

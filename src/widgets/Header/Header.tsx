@@ -1,7 +1,7 @@
 import styles from './Header.module.scss';
 import { FC } from 'react';
-import header_first from 'shared/assets/image/logo1.png';
-import header_second from 'shared/assets/image/logo2.png';
+import header_first from 'shared/assets/images/header_first.png';
+import header_second from 'shared/assets/images/header_second.png';
 
 export const Header: FC = () => {
   return (
