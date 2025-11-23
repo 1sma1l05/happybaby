@@ -4,6 +4,7 @@
   z-index: 10;
   top: 0;
   left: 0;
+  backdrop-filter: blur(60px);
 }
 
 .container {
@@ -17,6 +18,7 @@
 }
 
 .mainBlock {
+  width: 1028px;
   display: flex;
   align-items: center;
   gap: 160px;
@@ -35,10 +37,12 @@
   .logoTwo {
     height: 40px;
     object-fit: contain;
+    margin-left: -40px;
   }
 }
 
 .navBlock {
+  width: 648px;
   display: flex;
   align-items: center;
   gap: 30px;
@@ -47,6 +51,11 @@
 .nav {
   display: flex;
   gap: 30px;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 120%;
+  text-align: center;
+  vertical-align: middle;
 
   a {
     color: var(--secondary);
@@ -62,10 +71,14 @@
 .langSelect {
   border: none;
   background: transparent;
-  font-size: 16px;
   cursor: pointer;
   outline: none;
   color: var(--secondary);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 120%;
+  text-align: center;
+  vertical-align: middle;
 }
 
 .btn {
@@ -73,10 +86,13 @@
   height: 48px;
   border-radius: 0 35px 0 35px;
   background-color: var(--primary);
-  font-weight: 500;
   border: none;
   cursor: pointer;
   transition: 0.3s;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 120%;
+  vertical-align: middle;
 
   &:hover {
     opacity: 0.9;
