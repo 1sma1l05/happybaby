@@ -6,3 +6,4 @@ coverage>.prettierignore
 *.jpeg
 *.svg
 *.gif
+public/*w
