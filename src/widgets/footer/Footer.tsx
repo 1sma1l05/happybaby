@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import classNames from 'classnames';
 import { Container, Typography } from '@/shared/ui';
 import {
+  IconCall,
   IconCopy,
   IconFacebook,
   IconInstagram,
@@ -15,7 +16,6 @@ import {
   MainLogo,
 } from '@/shared/assets';
 import fakeMap from '@/shared/assets/images/fake-map.jpg';
-import { IconCall } from '@/shared/assets/icons/Icons';
 
 export const Footer = () => {
   return (
@@ -24,7 +24,7 @@ export const Footer = () => {
         <Container className={styles.footer__container}>
           <div className={styles.footer__data}>
             <div className={styles.footer__content}>
-              <MainLogo />
+              <MainLogo className={styles['footer__main-logo']} />
               <div className={styles.footer__socials}>
                 <Link to='/' className={styles['footer__socials-item']}>
                   <IconInstagram className={styles['footer__item-icon']} />
@@ -51,6 +51,7 @@ export const Footer = () => {
             >
               <Typography
                 variant='bodyText1'
+                weight='semibold'
                 className={classNames(
                   styles['footer__sitemap-title'],
                   styles['footer__column-title'],
@@ -66,6 +67,7 @@ export const Footer = () => {
               >
                 <Typography
                   variant='bodyText2'
+                  weight='regular'
                   className={classNames(
                     styles['footer__sitemap-item'],
                     styles['footer__column-item'],
@@ -76,6 +78,7 @@ export const Footer = () => {
                 </Typography>
                 <Typography
                   variant='bodyText2'
+                  weight='regular'
                   className={classNames(
                     styles['footer__sitemap-item'],
                     styles['footer__column-item'],
@@ -86,6 +89,7 @@ export const Footer = () => {
                 </Typography>
                 <Typography
                   variant='bodyText2'
+                  weight='regular'
                   className={classNames(
                     styles['footer__sitemap-item'],
                     styles['footer__column-item'],
@@ -96,6 +100,7 @@ export const Footer = () => {
                 </Typography>
                 <Typography
                   variant='bodyText2'
+                  weight='regular'
                   className={classNames(
                     styles['footer__sitemap-item'],
                     styles['footer__column-item'],
@@ -106,6 +111,7 @@ export const Footer = () => {
                 </Typography>
                 <Typography
                   variant='bodyText2'
+                  weight='regular'
                   className={classNames(
                     styles['footer__sitemap-item'],
                     styles['footer__column-item'],
@@ -124,6 +130,7 @@ export const Footer = () => {
             >
               <Typography
                 variant='bodyText1'
+                weight='semibold'
                 className={classNames(
                   styles['footer__contacts-title'],
                   styles['footer__column-title'],
@@ -139,6 +146,7 @@ export const Footer = () => {
               >
                 <Typography
                   variant='bodyText2'
+                  weight='regular'
                   className={classNames(
                     styles['footer__contacts-item'],
                     styles['footer__column-item'],
@@ -150,6 +158,7 @@ export const Footer = () => {
                 </Typography>
                 <Typography
                   variant='bodyText2'
+                  weight='regular'
                   className={classNames(
                     styles['footer__contacts-item'],
                     styles['footer__column-item'],
@@ -161,6 +170,7 @@ export const Footer = () => {
                 </Typography>
                 <Typography
                   variant='bodyText2'
+                  weight='regular'
                   className={classNames(
                     styles['footer__contacts-item'],
                     styles['footer__column-item'],
@@ -172,6 +182,7 @@ export const Footer = () => {
                 </Typography>
                 <Typography
                   variant='bodyText2'
+                  weight='regular'
                   className={classNames(
                     styles['footer__contacts-item'],
                     styles['footer__column-item'],
@@ -191,6 +202,7 @@ export const Footer = () => {
             >
               <Typography
                 variant='bodyText1'
+                weight='semibold'
                 className={classNames(
                   styles['footer__details-title'],
                   styles['footer__column-title'],
@@ -206,6 +218,7 @@ export const Footer = () => {
               >
                 <Typography
                   variant='bodyText2'
+                  weight='regular'
                   className={classNames(
                     styles['footer__details-item'],
                     styles['footer__column-item'],
@@ -216,6 +229,7 @@ export const Footer = () => {
                 </Typography>
                 <Typography
                   variant='bodyText2'
+                  weight='regular'
                   className={classNames(
                     styles['footer__details-item'],
                     styles['footer__column-item'],
@@ -230,13 +244,21 @@ export const Footer = () => {
               </div>
             </div>
           </div>
-          <Typography variant='bodyText2' className={styles.footer__text}>
+          <Typography
+            variant='bodyText2'
+            weight='regular'
+            className={styles.footer__text}
+          >
             © 2025. Все права защищены. Политика конфиденциальности.
           </Typography>
         </Container>
       </div>
       <div className={styles['footer__bottom-block']}>
-        <Typography variant='bodyText1' className={styles.footer__copyright}>
+        <Typography
+          variant='bodyText1'
+          weight='semibold'
+          className={styles.footer__copyright}
+        >
           MADE BY GEEKSPRO
           <LogoGeeks />
         </Typography>

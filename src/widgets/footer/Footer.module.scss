@@ -29,6 +29,13 @@
     gap: 30px;
   }
 
+  &__main-logo {
+    circle,
+    path {
+      fill: var(--color-brown);
+    }
+  }
+
   &__socials {
     display: flex;
     gap: 16px;

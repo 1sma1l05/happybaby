@@ -1,7 +1,9 @@
 // Icons
 export {
-  IconArrowPrimary,
-  IconArrowSecondary,
+  IconArrow,
+  IconCancelCircle,
+  IconCircleArrow,
+  IconCircleArrowBig,
   IconInstagram,
   IconTikTok,
   IconFacebook,

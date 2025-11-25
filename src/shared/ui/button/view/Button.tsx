@@ -3,28 +3,83 @@ import { ButtonProps } from '../types/types';
 import { Typography } from '../../typography/view/Typography';
 import { FC } from 'react';
 import classNames from 'classnames';
+import { useNavigate } from 'react-router-dom';
+import { IconArrow } from '@/shared/assets/icons/Icons';
 
 export const Button: FC<ButtonProps> = ({
+  type,
   onClick,
-  className,
+  to,
   disabled,
   fullWidth,
-  type,
+  children,
+  className,
 }) => {
-  const getText = () => {
+  const navigate = useNavigate();
+
+  const ButtonText = () => {
     switch (type) {
       case 'details':
-        return 'Подробнее';
+        return (
+          <Typography
+            variant='bodyText1'
+            weight='bold'
+            className={styles[`button--${type}-text`]}
+          >
+            {children ? children : 'Подробнее'}
+          </Typography>
+        );
       case 'showMore':
-        return 'Показать больше';
+        return (
+          <Typography
+            variant='bodyText1'
+            weight='bold'
+            className={styles[`button--${type}-text`]}
+          >
+            Показать больше <IconArrow direction='down' />
+          </Typography>
+        );
       case 'readMore':
-        return 'Читать больше';
+        return (
+          <Typography
+            variant='bodyText1'
+            weight='medium'
+            className={styles[`button--${type}-text`]}
+          >
+            Читать больше <IconArrow direction='right' />
+          </Typography>
+        );
       case 'goHome':
-        return 'Вернуться на главную';
-      default:
-        return 'Подробнее';
+        return (
+          <Typography
+            variant='bodyText2'
+            weight='bold'
+            className={styles[`button--${type}-text`]}
+          >
+            Вернуться на главную
+          </Typography>
+        );
+      case 'nav':
+        return (
+          <Typography
+            variant='bodyText1'
+            weight='bold'
+            className={styles[`button--${type}-text`]}
+          >
+            {children}
+          </Typography>
+        );
     }
   };
+
+  const handleOnClick = () => {
+    if (to) {
+      navigate(to);
+    } else if (onClick) {
+      onClick();
+    }
+  };
+
   return (
     <button
       className={classNames(
@@ -33,17 +88,10 @@ export const Button: FC<ButtonProps> = ({
         { [styles.fullWidth]: fullWidth },
         className,
       )}
-      onClick={onClick}
+      onClick={handleOnClick}
       disabled={disabled}
     >
-      <Typography
-        variant='bodyText1'
-        weight='bold'
-        lineHeight='lh120'
-        className={styles.button__text}
-      >
-        {getText()}
-      </Typography>
+      <ButtonText />
     </button>
   );
 };

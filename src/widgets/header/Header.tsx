@@ -1,25 +1,35 @@
 import styles from './Header.module.scss';
 import { FC } from 'react';
-import header_first from '@/shared/assets/images/header_first.png';
-import header_second from '@/shared/assets/images/header_second.png';
+import { Button } from '@/shared/ui';
+import { MainLogo } from '@/shared/assets';
 
-export const Header: FC = () => {
+interface HeaderProps {
+  toggleModal?: () => void;
+}
+
+export const Header: FC<HeaderProps> = ({ toggleModal }) => {
   return (
     <header className={styles.wrapper}>
       <div className={styles.container}>
         <div className={styles.mainBlock}>
-          <div className={styles.logo}>
-            <img src={header_first} alt='logo1' className={styles.logoOne} />
-            <img src={header_second} alt='logo2' className={styles.logoTwo} />
-          </div>
-
+          <MainLogo />
           <div className={styles.navBlock}>
             <nav className={styles.nav}>
-              <a href='#'>О фонде</a>
-              <a href='#'>Проекты</a>
-              <a href='#'>Новости</a>
-              <a href='#'>Отчеты</a>
-              <a href='#'>Галерея</a>
+              <Button type='nav' to='/'>
+                О фонде
+              </Button>
+              <Button type='nav' to='/'>
+                Проекты
+              </Button>
+              <Button type='nav' to='/'>
+                Новости
+              </Button>
+              <Button type='nav' to='/'>
+                Отчёты
+              </Button>
+              <Button type='nav' to='/'>
+                Галерея
+              </Button>
             </nav>
 
             <select className={styles.langSelect}>
@@ -29,7 +39,9 @@ export const Header: FC = () => {
           </div>
         </div>
 
-        <button className={styles.btn}>Пожертвовать</button>
+        <Button type='details' onClick={toggleModal}>
+          Пожертвовать
+        </Button>
       </div>
     </header>
   );

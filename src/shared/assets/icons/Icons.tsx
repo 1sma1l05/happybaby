@@ -1,22 +1,216 @@
 import styles from './Icons.module.scss';
-import { CSSProperties, FC, useState } from 'react';
+import { CSSProperties, FC } from 'react';
 import classNames from 'classnames';
 
-interface IconsProps {
+interface IconProps {
   onClick?: () => void;
   style?: CSSProperties;
   className?: string;
 }
 
-export const IconArrowPrimary: FC<
-  IconsProps & { direction?: 'left' | 'right'; disabled?: boolean }
+export const IconArrow: FC<
+  IconProps & { direction: 'up' | 'down' | 'right' }
+> = ({ onClick, style, className, direction }) => {
+  const RenderContent = () => {
+    switch (direction) {
+      case 'up':
+        return (
+          <path
+            d='M18 15C18 15 13.5811 9.00001 12 9C10.4188 8.99999 6 15 6 15'
+            stroke='#292929'
+            strokeWidth='1.5'
+            strokeLinecap='round'
+            strokeLinejoin='round'
+          />
+        );
+      case 'down':
+        return (
+          <path
+            d='M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9'
+            stroke='#292929'
+            strokeWidth='1.5'
+            strokeLinecap='round'
+            strokeLinejoin='round'
+          />
+        );
+      case 'right':
+        return (
+          <>
+            <path
+              d='M20 11.9998L4 11.9998'
+              stroke='#292929'
+              strokeWidth='1.5'
+              strokeLinecap='round'
+              strokeLinejoin='round'
+            />
+            <path
+              d='M15 17C15 17 20 13.3176 20 12C20 10.6824 15 7 15 7'
+              stroke='#292929'
+              strokeWidth='1.5'
+              strokeLinecap='round'
+              strokeLinejoin='round'
+            />
+          </>
+        );
+    }
+  };
+  return (
+    <svg
+      className={classNames(styles['icon-arrow'], className)}
+      style={style}
+      onClick={onClick}
+      xmlns='http://www.w3.org/2000/svg'
+      width='24'
+      height='24'
+      viewBox='0 0 24 24'
+      fill='none'
+    >
+      <RenderContent />
+    </svg>
+  );
+};
+
+export const IconCancelCircle: FC<IconProps> = ({
+  onClick,
+  style,
+  className,
+}) => {
+  return (
+    <svg
+      className={classNames(styles['icon-cancel-circle'], className)}
+      style={style}
+      onClick={onClick}
+      xmlns='http://www.w3.org/2000/svg'
+      width='24'
+      height='24'
+      viewBox='0 0 24 24'
+      fill='none'
+    >
+      <path
+        d='M14.9994 15L9 9M9.00064 15L15 9'
+        stroke='#292929'
+        strokeWidth='1.5'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+      />
+      <path
+        d='M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z'
+        stroke='#292929'
+        strokeWidth='1.5'
+      />
+    </svg>
+  );
+};
+
+export const IconCircleArrow: FC<
+  IconProps & { direction: 'up' | 'right' | 'down' | 'left' }
+> = ({ onClick, style, className, direction }) => {
+  const RenderContent = () => {
+    switch (direction) {
+      case 'up':
+        return (
+          <>
+            <circle cx='12' cy='12' r='10' stroke='#292929' strokeWidth='1.5' />
+            <path
+              d='M16 13.5C16 13.5 13.054 10.5 12 10.5C10.9459 10.5 8 13.5 8 13.5'
+              stroke='#292929'
+              strokeWidth='1.5'
+              strokeLinecap='round'
+              strokeLinejoin='round'
+            />
+          </>
+        );
+      case 'right':
+        return (
+          <>
+            <circle cx='12' cy='12' r='10' stroke='#292929' strokeWidth='1.5' />
+            <path
+              d='M10.5 8C10.5 8 13.5 10.946 13.5 12C13.5 13.0541 10.5 16 10.5 16'
+              stroke='#292929'
+              strokeWidth='1.5'
+              strokeLinecap='round'
+              strokeLinejoin='round'
+            />
+          </>
+        );
+      case 'down':
+        return (
+          <>
+            <circle cx='12' cy='12' r='10' stroke='#292929' strokeWidth='1.5' />
+            <path
+              d='M16 10.5C16 10.5 13.054 13.5 12 13.5C10.9459 13.5 8 10.5 8 10.5'
+              stroke='#292929'
+              strokeWidth='1.5'
+              strokeLinecap='round'
+              strokeLinejoin='round'
+            />
+          </>
+        );
+      case 'left':
+        return (
+          <>
+            <circle cx='12' cy='12' r='10' stroke='#292929' strokeWidth='1.5' />
+            <path
+              d='M13.5 16C13.5 16 10.5 13.054 10.5 12C10.5 10.9459 13.5 8 13.5 8'
+              stroke='#292929'
+              strokeWidth='1.5'
+              strokeLinecap='round'
+              strokeLinejoin='round'
+            />
+          </>
+        );
+    }
+  };
+  return (
+    <svg
+      className={classNames(styles['icon-circle-arrow'], className)}
+      style={style}
+      onClick={onClick}
+      xmlns='http://www.w3.org/2000/svg'
+      width='24'
+      height='24'
+      viewBox='0 0 24 24'
+      fill='none'
+    >
+      <RenderContent />
+    </svg>
+  );
+};
+
+export const IconDownloadCircle: FC<IconProps> = ({
+  onClick,
+  style,
+  className,
+}) => {
+  return (
+    <svg
+      className={classNames(styles['icon-download-circle'], className)}
+      xmlns='http://www.w3.org/2000/svg'
+      style={style}
+      onClick={onClick}
+      width='24'
+      height='24'
+      viewBox='0 0 24 24'
+      fill='none'
+    >
+      <circle cx='12' cy='12' r='10' stroke='#292929' strokeWidth='1.5' />
+      <path
+        d='M9 15.25C8.58579 15.25 8.25 15.5858 8.25 16C8.25 16.4142 8.58579 16.75 9 16.75V16V15.25ZM15 16.75C15.4142 16.75 15.75 16.4142 15.75 16C15.75 15.5858 15.4142 15.25 15 15.25V16V16.75ZM14.5567 11.6309C14.8343 11.3234 14.81 10.8492 14.5025 10.5716C14.195 10.2941 13.7208 10.3184 13.4433 10.6259L14 11.1284L14.5567 11.6309ZM13.0607 12.1691L13.6174 12.6716L13.6174 12.6716L13.0607 12.1691ZM10.9393 12.1691L10.3826 12.6716L10.9393 12.1691ZM10.5567 10.6259C10.2792 10.3184 9.80496 10.2941 9.49747 10.5716C9.18999 10.8492 9.16572 11.3234 9.44325 11.6309L10 11.1284L10.5567 10.6259ZM12.75 7C12.75 6.58579 12.4142 6.25 12 6.25C11.5858 6.25 11.25 6.58579 11.25 7H12H12.75ZM9 16V16.75H15V16V15.25H9V16ZM14 11.1284L13.4433 10.6259L12.5039 11.6666L13.0607 12.1691L13.6174 12.6716L14.5567 11.6309L14 11.1284ZM10.9393 12.1691L11.4961 11.6666L10.5567 10.6259L10 11.1284L9.44325 11.6309L10.3826 12.6716L10.9393 12.1691ZM13.0607 12.1691L12.5039 11.6666C12.2393 11.9597 12.091 12.1215 11.9752 12.2195C11.8727 12.3061 11.9007 12.25 12 12.25V13V13.75C12.41 13.75 12.7183 13.5554 12.9435 13.3651C13.1553 13.186 13.382 12.9324 13.6174 12.6716L13.0607 12.1691ZM10.9393 12.1691L10.3826 12.6716C10.618 12.9324 10.8447 13.186 11.0565 13.3651C11.2817 13.5554 11.59 13.75 12 13.75V13V12.25C12.0993 12.25 12.1273 12.3061 12.0248 12.2195C11.909 12.1215 11.7607 11.9597 11.4961 11.6666L10.9393 12.1691ZM12 13H12.75V7H12H11.25V13H12Z'
+        fill='#292929'
+      />
+    </svg>
+  );
+};
+
+export const IconCircleArrowBig: FC<
+  IconProps & { direction?: 'left' | 'right'; disabled?: boolean }
 > = ({ onClick, style, className, direction, disabled }) => {
   return (
     <svg
       className={classNames(
-        styles['icon-arrow-primary'],
+        styles['icon-circle-arrow-big'],
         { [styles.disabled]: disabled },
-        styles[`icon-arrow-primary--${direction}`],
+        styles[`icon-circle-arrow-big--${direction}`],
         className,
       )}
       style={style}
@@ -46,55 +240,11 @@ export const IconArrowPrimary: FC<
   );
 };
 
-export const IconArrowSecondary: FC<
-  IconsProps & { direction?: 'top' | 'bottom' }
-> = ({ style, className, direction }) => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const handleOnClick = () => {
-    setIsOpen((prev) => !prev);
-  };
-
+// IconInstagram
+export const IconInstagram: FC<IconProps> = ({ onClick, style, className }) => {
   return (
     <svg
-      className={classNames(
-        styles['icon-arrow-secondary'],
-        styles[`icon-arrow-secondary--${direction}`],
-        isOpen && styles['icon-arrow-secondary--open'],
-        className,
-      )}
-      style={style}
-      onClick={handleOnClick}
-      xmlns='http://www.w3.org/2000/svg'
-      width='24'
-      height='24'
-      viewBox='0 0 24 24'
-      fill='none'
-    >
-      <circle cx='12' cy='12' r='10' stroke='#292929' strokeWidth='1.5' />
-      <path
-        d='M13.5 16C13.5 16 10.5 13.054 10.5 12C10.5 10.9459 13.5 8 13.5 8'
-        stroke='#292929'
-        strokeWidth='1.5'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-      />
-    </svg>
-  );
-};
-
-export const IconInstagram: FC<IconsProps> = ({
-  onClick,
-  style,
-  className,
-}) => {
-  return (
-    <svg
-      className={classNames(
-        styles['icon'],
-        styles['icon-instagram'],
-        className,
-      )}
+      className={classNames(styles['icon-instagram'], className)}
       style={style}
       onClick={onClick}
       xmlns='http://www.w3.org/2000/svg'
@@ -125,36 +275,11 @@ export const IconInstagram: FC<IconsProps> = ({
   );
 };
 
-export const IconTikTok: FC<IconsProps> = ({ onClick, style, className }) => {
+// IconFacebook
+export const IconFacebook: FC<IconProps> = ({ onClick, style, className }) => {
   return (
     <svg
-      className={classNames(styles['icon'], styles['icon-tiktok'], className)}
-      style={style}
-      onClick={onClick}
-      xmlns='http://www.w3.org/2000/svg'
-      width='32'
-      height='32'
-      viewBox='0 0 32 32'
-      fill='none'
-    >
-      <path
-        d='M3 16.5C3 10.6074 3 7.66117 4.83058 5.83058C6.66117 4 9.60744 4 15.5 4C21.3926 4 24.3388 4 26.1694 5.83058C28 7.66117 28 10.6074 28 16.5C28 22.3926 28 25.3388 26.1694 27.1694C24.3388 29 21.3926 29 15.5 29C9.60744 29 6.66117 29 4.83058 27.1694C3 25.3388 3 22.3926 3 16.5Z'
-        stroke='currentColor'
-        strokeWidth='1.29872'
-        strokeLinejoin='round'
-      />
-      <path
-        d='M13.7286 15.7767C14.0838 15.8262 14.4118 15.5783 14.4613 15.2231C14.5108 14.8679 14.263 14.5399 13.9078 14.4904L13.8182 15.1335L13.7286 15.7767ZM24 13.6077C24.3586 13.6077 24.6494 13.317 24.6494 12.9583C24.6494 12.5997 24.3586 12.309 24 12.309V12.9583V13.6077ZM18.8312 8C18.8312 7.64137 18.5405 7.35064 18.1818 7.35064C17.8232 7.35064 17.5325 7.64137 17.5325 8H18.1818H18.8312ZM18.1818 20.0417H17.5325C17.5325 22.4054 15.5602 24.3506 13.0909 24.3506V25V25.6494C16.2449 25.6494 18.8312 23.1548 18.8312 20.0417H18.1818ZM13.0909 25V24.3506C10.6217 24.3506 8.64936 22.4054 8.64936 20.0417H8H7.35064C7.35064 23.1548 9.9369 25.6494 13.0909 25.6494V25ZM8 20.0417H8.64936C8.64936 17.6779 10.6217 15.7327 13.0909 15.7327V15.0833V14.434C9.9369 14.434 7.35064 16.9286 7.35064 20.0417H8ZM13.0909 15.0833V15.7327C13.3078 15.7327 13.5207 15.7477 13.7286 15.7767L13.8182 15.1335L13.9078 14.4904C13.6406 14.4532 13.3679 14.434 13.0909 14.434V15.0833ZM24 12.9583V12.309C22.7555 12.309 21.4433 11.8133 20.4463 11.0023C19.4488 10.191 18.8312 9.12137 18.8312 8H18.1818H17.5325C17.5325 9.61704 18.4181 11.0266 19.6268 12.0098C20.836 12.9934 22.4329 13.6077 24 13.6077V12.9583ZM18.1818 8H17.5325V20.0417H18.1818H18.8312V8H18.1818Z'
-        fill='currentColor'
-      />
-    </svg>
-  );
-};
-
-export const IconFacebook: FC<IconsProps> = ({ onClick, style, className }) => {
-  return (
-    <svg
-      className={classNames(styles['icon'], styles['icon-facebook'], className)}
+      className={classNames(styles['icon-facebook'], className)}
       style={style}
       onClick={onClick}
       xmlns='http://www.w3.org/2000/svg'
@@ -175,10 +300,11 @@ export const IconFacebook: FC<IconsProps> = ({ onClick, style, className }) => {
   );
 };
 
-export const IconWhatsapp: FC<IconsProps> = ({ onClick, style, className }) => {
+// IconWhatsapp
+export const IconWhatsapp: FC<IconProps> = ({ onClick, style, className }) => {
   return (
     <svg
-      className={classNames(styles['icon'], styles['icon-whatsapp'], className)}
+      className={classNames(styles['icon-whatsapp'], className)}
       style={style}
       onClick={onClick}
       xmlns='http://www.w3.org/2000/svg'
@@ -202,33 +328,65 @@ export const IconWhatsapp: FC<IconsProps> = ({ onClick, style, className }) => {
   );
 };
 
-export const IconTelegram: FC<IconsProps> = ({ onClick, style, className }) => {
+// IconTikTok
+export const IconTikTok: FC<IconProps> = ({ onClick, style, className }) => {
   return (
     <svg
-      className={classNames(styles['icon'], styles['icon-telegram'], className)}
+      className={classNames(styles['icon-tiktok'], className)}
       style={style}
       onClick={onClick}
       xmlns='http://www.w3.org/2000/svg'
-      width='25'
-      height='25'
-      viewBox='0 0 25 25'
+      width='32'
+      height='32'
+      viewBox='0 0 32 32'
       fill='none'
     >
       <path
-        d='M12.4855 16.0503L15.8619 19.8891C17.1129 21.3114 17.7383 22.0225 18.3931 21.8494C19.0478 21.6763 19.2723 20.7404 19.7213 18.8686L22.212 8.48532C22.9035 5.60242 23.2493 4.16097 22.4807 3.45C21.7121 2.73903 20.3798 3.26797 17.7153 4.32585L5.35353 9.23384C3.22245 10.0799 2.15691 10.503 2.08926 11.23C2.08234 11.3044 2.08223 11.3793 2.08892 11.4537C2.15434 12.181 3.21858 12.6076 5.34706 13.4608C6.31147 13.8473 6.79367 14.0406 7.13941 14.4108C7.17827 14.4524 7.21565 14.4955 7.25146 14.54C7.57001 14.9358 7.70595 15.4553 7.97782 16.4942L8.48662 18.4385C8.75117 19.4495 8.88345 19.955 9.2299 20.0239C9.57635 20.0928 9.87799 19.6737 10.4813 18.8354L12.4855 16.0503ZM12.4855 16.0503L12.1544 15.7053C11.7777 15.3126 11.5893 15.1163 11.5893 14.8724C11.5893 14.6284 11.7777 14.4321 12.1544 14.0394L15.8763 10.1605'
+        d='M3 16.5C3 10.6074 3 7.66117 4.83058 5.83058C6.66117 4 9.60744 4 15.5 4C21.3926 4 24.3388 4 26.1694 5.83058C28 7.66117 28 10.6074 28 16.5C28 22.3926 28 25.3388 26.1694 27.1694C24.3388 29 21.3926 29 15.5 29C9.60744 29 6.66117 29 4.83058 27.1694C3 25.3388 3 22.3926 3 16.5Z'
         stroke='currentColor'
         strokeWidth='1.29872'
-        strokeLinecap='round'
         strokeLinejoin='round'
+      />
+      <path
+        d='M13.7286 15.7767C14.0838 15.8262 14.4118 15.5783 14.4613 15.2231C14.5108 14.8679 14.263 14.5399 13.9078 14.4904L13.8182 15.1335L13.7286 15.7767ZM24 13.6077C24.3586 13.6077 24.6494 13.317 24.6494 12.9583C24.6494 12.5997 24.3586 12.309 24 12.309V12.9583V13.6077ZM18.8312 8C18.8312 7.64137 18.5405 7.35064 18.1818 7.35064C17.8232 7.35064 17.5325 7.64137 17.5325 8H18.1818H18.8312ZM18.1818 20.0417H17.5325C17.5325 22.4054 15.5602 24.3506 13.0909 24.3506V25V25.6494C16.2449 25.6494 18.8312 23.1548 18.8312 20.0417H18.1818ZM13.0909 25V24.3506C10.6217 24.3506 8.64936 22.4054 8.64936 20.0417H8H7.35064C7.35064 23.1548 9.9369 25.6494 13.0909 25.6494V25ZM8 20.0417H8.64936C8.64936 17.6779 10.6217 15.7327 13.0909 15.7327V15.0833V14.434C9.9369 14.434 7.35064 16.9286 7.35064 20.0417H8ZM13.0909 15.0833V15.7327C13.3078 15.7327 13.5207 15.7477 13.7286 15.7767L13.8182 15.1335L13.9078 14.4904C13.6406 14.4532 13.3679 14.434 13.0909 14.434V15.0833ZM24 12.9583V12.309C22.7555 12.309 21.4433 11.8133 20.4463 11.0023C19.4488 10.191 18.8312 9.12137 18.8312 8H18.1818H17.5325C17.5325 9.61704 18.4181 11.0266 19.6268 12.0098C20.836 12.9934 22.4329 13.6077 24 13.6077V12.9583ZM18.1818 8H17.5325V20.0417H18.1818H18.8312V8H18.1818Z'
+        fill='currentColor'
       />
     </svg>
   );
 };
 
-export const IconLocation: FC<IconsProps> = ({ onClick, style, className }) => {
+// IconCopy
+export const IconCopy: FC<IconProps> = ({ onClick, style, className }) => {
   return (
     <svg
-      className={classNames(styles['icon'], styles['icon-location'], className)}
+      className={classNames(styles['icon-copy'], className)}
+      style={style}
+      onClick={onClick}
+      xmlns='http://www.w3.org/2000/svg'
+      width='24'
+      height='24'
+      viewBox='0 0 24 24'
+      fill='none'
+    >
+      <path
+        d='M6 11C6 8.172 6 6.757 6.879 5.879C7.757 5 9.172 5 12 5H15C17.828 5 19.243 5 20.121 5.879C21 6.757 21 8.172 21 11V16C21 18.828 21 20.243 20.121 21.121C19.243 22 17.828 22 15 22H12C9.172 22 7.757 22 6.879 21.121C6 20.243 6 18.828 6 16V11Z'
+        stroke='currentColor'
+        strokeWidth='1.5'
+      />
+      <path
+        d='M6 19C5.20435 19 4.44129 18.6839 3.87868 18.1213C3.31607 17.5587 3 16.7956 3 16V10C3 6.229 3 4.343 4.172 3.172C5.344 2.001 7.229 2 11 2H15C15.7956 2 16.5587 2.31607 17.1213 2.87868C17.6839 3.44129 18 4.20435 18 5'
+        stroke='currentColor'
+        strokeWidth='1.5'
+      />
+    </svg>
+  );
+};
+
+// IconLocation
+export const IconLocation: FC<IconProps> = ({ onClick, style, className }) => {
+  return (
+    <svg
+      className={classNames(styles['icon-location'], className)}
       style={style}
       onClick={onClick}
       xmlns='http://www.w3.org/2000/svg'
@@ -258,10 +416,34 @@ export const IconLocation: FC<IconsProps> = ({ onClick, style, className }) => {
   );
 };
 
-export const IconMail: FC<IconsProps> = ({ onClick, style, className }) => {
+// IconCall
+export const IconCall: FC<IconProps> = ({ onClick, style, className }) => {
   return (
     <svg
-      className={classNames(styles['icon'], styles['icon-mail'], className)}
+      className={classNames(styles['icon-call'], className)}
+      style={style}
+      onClick={onClick}
+      xmlns='http://www.w3.org/2000/svg'
+      width='24'
+      height='24'
+      viewBox='0 0 24 24'
+      fill='none'
+    >
+      <path
+        d='M3.77762 11.9424C2.8296 10.2893 2.37185 8.93948 2.09584 7.57121C1.68762 5.54758 2.62181 3.57081 4.16938 2.30947C4.82345 1.77638 5.57323 1.95852 5.96 2.6524L6.83318 4.21891C7.52529 5.46057 7.87134 6.08139 7.8027 6.73959C7.73407 7.39779 7.26737 7.93386 6.33397 9.00601L3.77762 11.9424ZM3.77762 11.9424C5.69651 15.2883 8.70784 18.3013 12.0576 20.2224M12.0576 20.2224C13.7107 21.1704 15.0605 21.6282 16.4288 21.9042C18.4524 22.3124 20.4292 21.3782 21.6905 19.8306C22.2236 19.1766 22.0415 18.4268 21.3476 18.04L19.7811 17.1668C18.5394 16.4747 17.9186 16.1287 17.2604 16.1973C16.6022 16.2659 16.0661 16.7326 14.994 17.666L12.0576 20.2224Z'
+        stroke='currentColor'
+        strokeWidth='1.5'
+        strokeLinejoin='round'
+      />
+    </svg>
+  );
+};
+
+// IconMail
+export const IconMail: FC<IconProps> = ({ onClick, style, className }) => {
+  return (
+    <svg
+      className={classNames(styles['icon-mail'], className)}
       style={style}
       onClick={onClick}
       xmlns='http://www.w3.org/2000/svg'
@@ -286,49 +468,25 @@ export const IconMail: FC<IconsProps> = ({ onClick, style, className }) => {
   );
 };
 
-export const IconCall: FC<IconsProps> = ({ onClick, style, className }) => {
+// IconTelegram
+export const IconTelegram: FC<IconProps> = ({ onClick, style, className }) => {
   return (
     <svg
-      className={classNames(styles['icon'], styles['icon-call'], className)}
+      className={classNames(styles['icon-telegram'], className)}
       style={style}
       onClick={onClick}
       xmlns='http://www.w3.org/2000/svg'
-      width='24'
-      height='24'
-      viewBox='0 0 24 24'
+      width='25'
+      height='25'
+      viewBox='0 0 25 25'
       fill='none'
     >
       <path
-        d='M3.77762 11.9424C2.8296 10.2893 2.37185 8.93948 2.09584 7.57121C1.68762 5.54758 2.62181 3.57081 4.16938 2.30947C4.82345 1.77638 5.57323 1.95852 5.96 2.6524L6.83318 4.21891C7.52529 5.46057 7.87134 6.08139 7.8027 6.73959C7.73407 7.39779 7.26737 7.93386 6.33397 9.00601L3.77762 11.9424ZM3.77762 11.9424C5.69651 15.2883 8.70784 18.3013 12.0576 20.2224M12.0576 20.2224C13.7107 21.1704 15.0605 21.6282 16.4288 21.9042C18.4524 22.3124 20.4292 21.3782 21.6905 19.8306C22.2236 19.1766 22.0415 18.4268 21.3476 18.04L19.7811 17.1668C18.5394 16.4747 17.9186 16.1287 17.2604 16.1973C16.6022 16.2659 16.0661 16.7326 14.994 17.666L12.0576 20.2224Z'
+        d='M12.4855 16.0503L15.8619 19.8891C17.1129 21.3114 17.7383 22.0225 18.3931 21.8494C19.0478 21.6763 19.2723 20.7404 19.7213 18.8686L22.212 8.48532C22.9035 5.60242 23.2493 4.16097 22.4807 3.45C21.7121 2.73903 20.3798 3.26797 17.7153 4.32585L5.35353 9.23384C3.22245 10.0799 2.15691 10.503 2.08926 11.23C2.08234 11.3044 2.08223 11.3793 2.08892 11.4537C2.15434 12.181 3.21858 12.6076 5.34706 13.4608C6.31147 13.8473 6.79367 14.0406 7.13941 14.4108C7.17827 14.4524 7.21565 14.4955 7.25146 14.54C7.57001 14.9358 7.70595 15.4553 7.97782 16.4942L8.48662 18.4385C8.75117 19.4495 8.88345 19.955 9.2299 20.0239C9.57635 20.0928 9.87799 19.6737 10.4813 18.8354L12.4855 16.0503ZM12.4855 16.0503L12.1544 15.7053C11.7777 15.3126 11.5893 15.1163 11.5893 14.8724C11.5893 14.6284 11.7777 14.4321 12.1544 14.0394L15.8763 10.1605'
         stroke='currentColor'
-        strokeWidth='1.5'
+        strokeWidth='1.29872'
+        strokeLinecap='round'
         strokeLinejoin='round'
-      />
-    </svg>
-  );
-};
-
-export const IconCopy: FC<IconsProps> = ({ onClick, style, className }) => {
-  return (
-    <svg
-      className={classNames(styles['icon'], styles['icon-copy'], className)}
-      style={style}
-      onClick={onClick}
-      xmlns='http://www.w3.org/2000/svg'
-      width='24'
-      height='24'
-      viewBox='0 0 24 24'
-      fill='none'
-    >
-      <path
-        d='M6 11C6 8.172 6 6.757 6.879 5.879C7.757 5 9.172 5 12 5H15C17.828 5 19.243 5 20.121 5.879C21 6.757 21 8.172 21 11V16C21 18.828 21 20.243 20.121 21.121C19.243 22 17.828 22 15 22H12C9.172 22 7.757 22 6.879 21.121C6 20.243 6 18.828 6 16V11Z'
-        stroke='currentColor'
-        strokeWidth='1.5'
-      />
-      <path
-        d='M6 19C5.20435 19 4.44129 18.6839 3.87868 18.1213C3.31607 17.5587 3 16.7956 3 16V10C3 6.229 3 4.343 4.172 3.172C5.344 2.001 7.229 2 11 2H15C15.7956 2 16.5587 2.31607 17.1213 2.87868C17.6839 3.44129 18 4.20435 18 5'
-        stroke='currentColor'
-        strokeWidth='1.5'
       />
     </svg>
   );

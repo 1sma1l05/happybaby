@@ -1,20 +1,17 @@
 import styles from './DonateWidget.module.scss';
 import donateWidgetImg from '../../shared/assets/images/donate-widget.png';
-import { DonateDetailsModal } from '../donate-details-modal/DonateDetailsModal';
+import { FC } from 'react';
 import classNames from 'classnames';
-import { FC, useState } from 'react';
 
 interface DonateWidgetProps {
   className?: string;
+  toggleModal?: () => void;
 }
 
-export const DonateWidget: FC<DonateWidgetProps> = ({ className }) => {
-  const [modal, setModal] = useState(false);
-
-  const toggleModal = () => {
-    setModal(!modal);
-  };
-
+export const DonateWidget: FC<DonateWidgetProps> = ({
+  className,
+  toggleModal,
+}) => {
   return (
     <>
       <div
@@ -28,7 +25,6 @@ export const DonateWidget: FC<DonateWidgetProps> = ({ className }) => {
         />
         <p className={styles['donate-widget__text']}>Пожертвовать</p>
       </div>
-      {modal && <DonateDetailsModal toggleModal={toggleModal} />}
     </>
   );
 };

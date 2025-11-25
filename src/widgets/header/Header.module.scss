@@ -1,14 +1,14 @@
 .wrapper {
   width: 100%;
   position: absolute;
-  z-index: 10;
+  z-index: 5;
   top: 0;
   left: 0;
   backdrop-filter: blur(60px);
 }
 
 .container {
-  width: 1440px;
+  max-width: 1440px;
   height: 80px;
   margin: 0 auto;
   padding: 16px 80px;
@@ -58,7 +58,7 @@
   vertical-align: middle;
 
   a {
-    color: var(--secondary);
+    color: var(--color-secondary);
     text-decoration: none;
     transition: 0.2s;
 
@@ -73,7 +73,7 @@
   background: transparent;
   cursor: pointer;
   outline: none;
-  color: var(--secondary);
+  color: var(--color-secondary);
   font-weight: 700;
   font-size: 18px;
   line-height: 120%;
@@ -85,7 +85,7 @@
   width: 221px;
   height: 48px;
   border-radius: 0 35px 0 35px;
-  background-color: var(--primary);
+  background-color: var(--color-primary);
   border: none;
   cursor: pointer;
   transition: 0.3s;

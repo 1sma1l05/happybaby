@@ -8,16 +8,15 @@ export const Typography: FC<TypographyProps> = (props) => {
   const {
     variant,
     weight,
-    lineHeight,
     color,
-    children,
     align = 'left',
     transform = 'none',
     truncate,
-    className,
     style,
     onClick,
     onNavigate,
+    children,
+    className,
   } = props;
   const navigate = useNavigate();
 
@@ -28,19 +27,17 @@ export const Typography: FC<TypographyProps> = (props) => {
     h4: 'h4',
     h5: 'h5',
     bodyText1: 'p',
-    bodyText2: 'p',
-    bodyText3: 'p',
-    bodyText4: 'p',
+    bodyText2: 'span',
+    bodyText3: 'span',
+    bodyText4: 'span',
   };
 
   const classNamedGenerated = classNames(
     styles[variant],
-    weight && styles[weight],
-    lineHeight && styles[lineHeight],
+    weight && styles[`${variant}--${weight}`],
     color && styles[color],
-    styles[transform],
-    styles[align],
-    onNavigate && styles.navigate,
+    transform && styles[transform],
+    align && styles[align],
     className,
   );
 

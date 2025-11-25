@@ -6,7 +6,7 @@ import Slider from 'react-slick';
 import { FC } from 'react';
 import classNames from 'classnames';
 import { SliderCardPrimary } from '@/entities';
-import { IconArrowPrimary } from '@/shared/assets';
+import { IconCircleArrowBig } from '@/shared/assets';
 
 export const SliderPrimary: FC<SliderPrimaryProps> = ({ className }) => {
   const settings = {
@@ -17,8 +17,8 @@ export const SliderPrimary: FC<SliderPrimaryProps> = ({ className }) => {
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 3000,
-    prevArrow: <IconArrowPrimary direction='left' />,
-    nextArrow: <IconArrowPrimary direction='right' />,
+    prevArrow: <IconCircleArrowBig direction='left' />,
+    nextArrow: <IconCircleArrowBig direction='right' />,
   };
   return (
     <Slider {...settings} className={classNames(styles['slider'], className)}>

@@ -7,7 +7,11 @@ export const Partners: FC = () => {
   return (
     <section className={styles.partners}>
       <Container className={styles.partners__container}>
-        <Typography variant='h2' className={styles.partners__title}>
+        <Typography
+          variant='h2'
+          weight='bold'
+          className={styles.partners__title}
+        >
           Партнеры
         </Typography>
         <SliderSecondary className={styles.partners__slider} />

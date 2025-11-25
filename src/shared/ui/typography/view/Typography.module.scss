@@ -1,84 +1,158 @@
 // DEKSTOP HD
 .h1 {
   font-size: 56px;
-  font-family: var(--font-family-primary);
+
+  &--bold {
+    font-weight: 700;
+    line-height: 140%;
+  }
+
+  &--semibold {
+    font-weight: 600;
+    line-height: 120%;
+  }
 }
 
 .h2 {
   font-size: 48px;
-  font-family: var(--font-family-primary);
+
+  &--bold {
+    font-weight: 700;
+    line-height: 120%;
+  }
+
+  &--semibold {
+    font-weight: 600;
+    line-height: 120%;
+  }
 }
 
 .h3 {
   font-size: 38px;
-  font-family: var(--font-family-primary);
+
+  &--bold {
+    font-weight: 700;
+    line-height: 120%;
+  }
+
+  &--semibold {
+    font-weight: 600;
+    line-height: 120%;
+  }
 }
 
 .h4 {
   font-size: 24px;
-  font-family: var(--font-family-primary);
+
+  &--bold {
+    font-weight: 700;
+    line-height: 120%;
+  }
+
+  &--semibold {
+    font-weight: 600;
+    line-height: 140%;
+  }
+
+  &--medium {
+    font-weight: 500;
+    line-height: 160%;
+  }
+
+  &--regular {
+    font-weight: 400;
+    line-height: 120%;
+  }
 }
 
 .h5 {
   font-size: 20px;
-  font-family: var(--font-family-primary);
+
+  &--bold {
+    font-weight: 700;
+    line-height: 140%;
+  }
+
+  &--semibold {
+    font-weight: 600;
+    line-height: 140%;
+  }
+
+  &--medium {
+    font-weight: 500;
+    line-height: 120%;
+  }
+
+  &--regular {
+    font-weight: 400;
+    line-height: 120%;
+  }
 }
 
 .bodyText1 {
   font-size: 18px;
-  font-family: var(--font-family-primary);
+
+  &--bold {
+    font-weight: 700;
+    line-height: 120%;
+  }
+
+  &--semibold {
+    font-weight: 600;
+    line-height: 120%;
+  }
+
+  &--medium {
+    font-weight: 500;
+    line-height: 120%;
+  }
+
+  &--regular {
+    font-weight: 400;
+    line-height: 160%;
+  }
 }
 
 .bodyText2 {
   font-size: 16px;
-  font-family: var(--font-family-primary);
+
+  &--bold {
+    font-weight: 700;
+    line-height: 120%;
+  }
+
+  &--semibold {
+    font-weight: 600;
+    line-height: 140%;
+  }
+
+  &--medium {
+    font-weight: 500;
+    line-height: 120%;
+  }
+
+  &--regular {
+    font-weight: 400;
+    line-height: 140%;
+  }
 }
 
 .bodyText3 {
   font-size: 36px;
   font-family: var(--font-family-accent);
+
+  &--bold {
+    font-weight: 700;
+    line-height: 120%;
+  }
 }
 
 .bodyText4 {
   font-size: 16px;
   font-family: var(--font-family-secondary);
-}
 
-// Font Weight
-.bold {
-  font-weight: 700;
-}
-
-.semibold {
-  font-weight: 600;
-}
-
-.medium {
-  font-weight: 500;
-}
-
-.regular {
-  font-weight: 400;
-}
-
-// Line Height
-.lh160 {
-  line-height: 160%;
-}
-
-.lh140 {
-  line-height: 140%;
-}
-
-.lh120 {
-  line-height: 120%;
-}
-
-.lh100 {
-  line-height: 100%;
-}
-
-//
-.navigate {
-  cursor: pointer;
+  &--bold {
+    font-weight: 700;
+    line-height: 120%;
+  }
 }

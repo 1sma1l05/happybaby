@@ -9,7 +9,6 @@ export type TypographyVariant =
   | 'bodyText3'
   | 'bodyText4';
 export type TypographyWeight = 'bold' | 'semibold' | 'medium' | 'regular';
-export type TypographyLineHeight = 'lh100' | 'lh120' | 'lh140' | 'lh160';
 export type TypographyColor =
   | 'gray-300'
   | 'gray-950'
@@ -22,15 +21,14 @@ export type TypographyTruncate = number;
 
 export interface TypographyProps {
   variant: TypographyVariant;
-  weight?: TypographyWeight;
-  lineHeight?: TypographyLineHeight;
+  weight: TypographyWeight;
   color?: TypographyColor;
-  children: React.ReactNode;
   align?: TypographyAlign;
   transform?: TypographyTransform;
   truncate?: TypographyTruncate;
-  className?: string;
   style?: React.CSSProperties;
   onClick?: () => void;
   onNavigate?: string | null;
+  children: React.ReactNode;
+  className?: string;
 }

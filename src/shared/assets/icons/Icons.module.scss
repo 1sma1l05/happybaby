@@ -1,4 +1,12 @@
-.icon-arrow-primary {
+.icon-copy {
+  cursor: pointer;
+}
+
+.icon-cancel-circle {
+  cursor: pointer;
+}
+
+.icon-circle-arrow-big {
   width: 60px !important;
   height: 60px !important;
   position: absolute;
@@ -32,20 +40,5 @@
   &--right {
     transform: rotate(180deg) translateY(30px) !important;
     right: -67px !important;
-  }
-}
-
-.icon-arrow-secondary {
-  width: 28px;
-  height: 28px;
-  transition: 0.3s;
-  cursor: pointer;
-
-  &.icon-arrow-secondary--bottom {
-    transform: rotate(-90deg);
-  }
-
-  &.icon-arrow-secondary--open {
-    transform: rotate(90deg);
   }
 }

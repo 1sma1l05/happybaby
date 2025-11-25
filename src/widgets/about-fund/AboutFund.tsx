@@ -20,7 +20,6 @@ export const AboutFund: FC = () => {
               <Typography
                 variant='h3'
                 weight='bold'
-                lineHeight='lh120'
                 className={styles['about-fund__item-title']}
               >
                 О фонде
@@ -28,7 +27,6 @@ export const AboutFund: FC = () => {
               <Typography
                 variant='bodyText1'
                 weight='regular'
-                lineHeight='lh160'
                 className={styles['about-fund__item-text']}
               >
                 Общественный благотворительный фонд «Радость ребенка» (далее
@@ -55,7 +53,6 @@ export const AboutFund: FC = () => {
               <Typography
                 variant='h3'
                 weight='bold'
-                lineHeight='lh120'
                 className={styles['about-fund__item-title']}
               >
                 Миссия фонда
@@ -63,7 +60,6 @@ export const AboutFund: FC = () => {
               <Typography
                 variant='bodyText1'
                 weight='regular'
-                lineHeight='lh160'
                 className={styles['about-fund__item-text']}
               >
                 Основной целью создания Фонда является улучшение условий
@@ -87,7 +83,6 @@ export const AboutFund: FC = () => {
               <Typography
                 variant='h3'
                 weight='bold'
-                lineHeight='lh120'
                 className={styles['about-fund__item-title']}
               >
                 Наша задача
@@ -95,7 +90,6 @@ export const AboutFund: FC = () => {
               <Typography
                 variant='bodyText1'
                 weight='regular'
-                lineHeight='lh160'
                 className={styles['about-fund__item-text']}
               >
                 Основной задачей Фонда является привлечение общественности

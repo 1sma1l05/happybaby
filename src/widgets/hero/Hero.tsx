@@ -7,18 +7,12 @@ export const Hero = () => {
     <section className={styles.hero}>
       <Container className={styles.hero__container}>
         <div className={styles.hero__content}>
-          <Typography
-            variant='h1'
-            weight='bold'
-            lineHeight='lh140'
-            className={styles.hero__title}
-          >
+          <Typography variant='h1' weight='bold' className={styles.hero__title}>
             Радость ребенка
           </Typography>
           <Typography
             variant='bodyText1'
             weight='regular'
-            lineHeight='lh160'
             className={styles.hero__description}
           >
             Дарим радость, надежду и будущее
@@ -31,7 +25,6 @@ export const Hero = () => {
           <Typography
             variant='bodyText3'
             weight='bold'
-            lineHeight='lh120'
             className={styles['hero__item-title']}
           >
             2002
@@ -39,7 +32,6 @@ export const Hero = () => {
           <Typography
             variant='bodyText4'
             weight='regular'
-            lineHeight='lh120'
             className={styles['hero__item-text']}
           >
             fifash founded
@@ -50,7 +42,6 @@ export const Hero = () => {
           <Typography
             variant='bodyText3'
             weight='bold'
-            lineHeight='lh120'
             className={styles['hero__item-title']}
           >
             2002
@@ -58,7 +49,6 @@ export const Hero = () => {
           <Typography
             variant='bodyText4'
             weight='regular'
-            lineHeight='lh120'
             className={styles['hero__item-text']}
           >
             fifash founded
@@ -74,7 +64,6 @@ export const Hero = () => {
           <Typography
             variant='bodyText3'
             weight='bold'
-            lineHeight='lh120'
             className={styles['hero__item-title']}
           >
             2002 +
@@ -82,7 +71,6 @@ export const Hero = () => {
           <Typography
             variant='bodyText4'
             weight='regular'
-            lineHeight='lh120'
             className={styles['hero__item-text']}
           >
             fifash founded

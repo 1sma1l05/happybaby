@@ -6,7 +6,7 @@ import Slider from 'react-slick';
 import { FC } from 'react';
 import classNames from 'classnames';
 import { SliderCardSecondary } from '@/entities';
-import { IconArrowPrimary } from '@/shared/assets';
+import { IconCircleArrowBig } from '@/shared/assets';
 
 export const SliderSecondary: FC<SliderSecondaryProps> = ({ className }) => {
   const settings = {
@@ -18,8 +18,8 @@ export const SliderSecondary: FC<SliderSecondaryProps> = ({ className }) => {
     autoplay: true,
     autoplaySpeed: 2000,
     pauseOnHover: true,
-    prevArrow: <IconArrowPrimary direction='left' />,
-    nextArrow: <IconArrowPrimary direction='right' />,
+    prevArrow: <IconCircleArrowBig direction='left' />,
+    nextArrow: <IconCircleArrowBig direction='right' />,
   };
 
   const arrData = [

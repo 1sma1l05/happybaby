@@ -1,7 +1,7 @@
 import styles from './Faq.module.scss';
 import { FC } from 'react';
 import { Container, Typography } from '@/shared/ui';
-import { IconArrowSecondary } from '@/shared/assets';
+import { IconCircleArrow } from '@/shared/assets';
 
 const datas = [
   {
@@ -42,7 +42,7 @@ export const Faq: FC = () => {
   return (
     <section className={styles.faq}>
       <Container className={styles.faq__container}>
-        <Typography variant='h2' color='brown' className={styles.faq__title}>
+        <Typography variant='h2' weight='bold' className={styles.faq__title}>
           Часто задаваемые вопросы
         </Typography>
         <ul className={styles.faq__items}>
@@ -51,12 +51,11 @@ export const Faq: FC = () => {
               <Typography
                 variant='bodyText2'
                 weight='semibold'
-                lineHeight='lh140'
                 className={styles['faq__item-text']}
               >
                 {item.text}
               </Typography>
-              <IconArrowSecondary direction='bottom' />
+              <IconCircleArrow direction='down' />
             </li>
           ))}
         </ul>
