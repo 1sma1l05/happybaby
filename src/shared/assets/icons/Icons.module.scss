@@ -1,18 +1,28 @@
-.icon-copy {
+.icon {
   cursor: pointer;
 }
 
-.icon-cancel-circle {
-  cursor: pointer;
+.icon-circle-arrow {
+  width: 24px !important;
+  height: 24px !important;
 }
 
 .icon-circle-arrow-big {
-  width: 60px !important;
-  height: 60px !important;
   position: absolute;
   top: 50%;
 
+  @include minWidthDesktop {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  @include maxWidthTablet {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
   &:hover {
+
     circle,
     path {
       stroke: #985802;
@@ -20,6 +30,7 @@
   }
 
   &:active {
+
     circle,
     path {
       stroke: #402602;
@@ -27,18 +38,32 @@
   }
 
   &.disabled {
+
     circle,
     path {
       stroke: #989898;
     }
   }
 
-  &--left {
-    left: -67px !important;
+  @include minWidthDesktop {
+    &--left {
+      left: -67px !important;
+    }
+
+    &--right {
+      transform: rotate(180deg) translateY(30px) !important;
+      right: -67px !important;
+    }
   }
 
-  &--right {
-    transform: rotate(180deg) translateY(30px) !important;
-    right: -67px !important;
+  @include maxWidthTablet {
+    &--left {
+      left: -47px !important;
+    }
+
+    &--right {
+      transform: rotate(180deg) translateY(30px) !important;
+      right: -47px !important;
+    }
   }
 }

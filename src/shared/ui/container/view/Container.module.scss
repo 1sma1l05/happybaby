@@ -1,7 +1,5 @@
-.container {
-  margin: 0 auto;
-
-  @include minWidthLaptop {
+.container__wrapper {
+  @include minWidthDesktop {
     padding: 0 px-to-rem(80);
   }
 
@@ -9,7 +7,12 @@
     padding: 0 60px;
   }
 
-  @include maxWidthMobil {
+  @include maxWidthMobile {
     padding: 0 20px;
+  }
+
+  .container {
+    margin: 0 auto;
+    max-width: 1280px;
   }
 }

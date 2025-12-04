@@ -1,14 +1,14 @@
 import styles from './HomePage.module.scss';
-import { AboutFund, Faq, Hero, KeyPrograms, Partners } from '@/widgets';
+import { HomeAboutFund, HomeFaq, HomeHero, HomeKeyPrograms, HomePartners } from '@/widgets';
 
 export const HomePage = () => {
   return (
-    <div className={styles.home}>
-      <Hero />
-      <AboutFund />
-      <KeyPrograms />
-      <Partners />
-      <Faq />
+    <div className={styles['home-page']}>
+      <HomeHero />
+      <HomeAboutFund />
+      <HomeKeyPrograms />
+      <HomePartners />
+      <HomeFaq />
     </div>
   );
 };

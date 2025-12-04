@@ -1,5 +1,7 @@
+@import '../../shared/styles/fonts/index.scss';
+
 * {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-family-primary);
 }
 
 :global(.slick-list) {

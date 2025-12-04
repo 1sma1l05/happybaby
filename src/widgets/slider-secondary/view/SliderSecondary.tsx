@@ -5,39 +5,36 @@ import { SliderSecondaryProps } from '../types/types';
 import Slider from 'react-slick';
 import { FC } from 'react';
 import classNames from 'classnames';
-import { SliderCardSecondary } from '@/entities';
 import { IconCircleArrowBig } from '@/shared/assets';
+import { useMediaQuery } from '@/shared/lib';
+import { breakpoints } from '@/shared/lib/media/breakpoints';
 
-export const SliderSecondary: FC<SliderSecondaryProps> = ({ className }) => {
+export const SliderSecondary: FC<SliderSecondaryProps> = ({ slidesToShow, children, centerPadding, className }) => {
+  const isMobile = useMediaQuery(breakpoints.mobile);
+
+  const settingsMobile = {
+    centerPadding: centerPadding,
+    centerMode: true,
+  }
+
   const settings = {
     dots: false,
     infinite: true,
     speed: 500,
-    slidesToShow: 4,
+    slidesToShow: slidesToShow,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 2000,
     pauseOnHover: true,
-    prevArrow: <IconCircleArrowBig direction='left' />,
-    nextArrow: <IconCircleArrowBig direction='right' />,
+    ...(isMobile && settingsMobile),
+    ...(!isMobile && {
+      prevArrow: <IconCircleArrowBig direction='left' />,
+      nextArrow: <IconCircleArrowBig direction='right' />,
+    })
   };
-
-  const arrData = [
-    'Friends of Hope FHI',
-    'Чуйская областная администрация',
-    'Мэрия г. Кант',
-    'Ысык-Атинская районная администрация',
-    'Friends of Hope FHI',
-    'Чуйская областная администрация',
-    'Мэрия г. Кант',
-    'Ысык-Атинская районная администрация',
-  ];
-
   return (
     <Slider {...settings} className={classNames(styles['slider'], className)}>
-      {arrData.map((item) => (
-        <SliderCardSecondary title={item} />
-      ))}
+      {children}
     </Slider>
   );
 };

@@ -1,6 +1,4 @@
 .slider-card {
-  width: 308px;
-  height: 321px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -10,8 +8,31 @@
   border-radius: 35px;
   padding: 16px;
 
+  @include minWidthDesktop {
+    max-width: 308px;
+    height: 321px;
+  }
+
+  @include maxWidthTablet {
+    width: 100%;
+    height: 41.797vw;
+  }
+
+  @include maxWidthMobile {
+    width: 52vw;
+    height: 52vw;
+  }
+
   &__img {
     width: 100px;
+
+    @include maxWidthTablet {
+      width: 13.021vw;
+    }
+
+    @include maxWidthMobile {
+      width: 65px;
+    }
 
     img {
       width: 100%;

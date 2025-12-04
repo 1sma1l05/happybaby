@@ -8,9 +8,7 @@ interface DonateDetailsModalProps {
   toggleModal?: () => void;
 }
 
-export const DonateDetailsModal: FC<DonateDetailsModalProps> = ({
-  toggleModal,
-}) => {
+export const DonateDetailsModal: FC<DonateDetailsModalProps> = ({ toggleModal }) => {
   return (
     <div className={styles['modal-background']} onClick={toggleModal}>
       <div className={styles['modal']} onClick={(e) => e.stopPropagation()}>
@@ -19,11 +17,7 @@ export const DonateDetailsModal: FC<DonateDetailsModalProps> = ({
           <IconCancelCircle onClick={toggleModal} />
         </div>
         <div className={styles['modal__content']}>
-          <img
-            src={logoOptima}
-            alt='img'
-            className={styles['modal__logo-bank']}
-          />
+          <img src={logoOptima} alt='img' className={styles['modal__logo-bank']} />
           <Typography variant='h4' weight='bold'>
             Ваше участие
           </Typography>
@@ -34,11 +28,7 @@ export const DonateDetailsModal: FC<DonateDetailsModalProps> = ({
         <div className={styles['modal__qr']}></div>
         <div className={styles['modal__details']}>
           <div className={styles['modal__item']}>
-            <Typography
-              variant='bodyText1'
-              weight='medium'
-              className={styles['modal__item-text']}
-            >
+            <Typography variant='bodyText1' weight='medium' className={styles['modal__item-text']}>
               PC :{' '}
               <Typography variant='bodyText2' weight='regular'>
                 1091905638320138
@@ -47,11 +37,7 @@ export const DonateDetailsModal: FC<DonateDetailsModalProps> = ({
             <IconCopy />
           </div>
           <div className={styles['modal__item']}>
-            <Typography
-              variant='bodyText1'
-              weight='medium'
-              className={styles['modal__item-text']}
-            >
+            <Typography variant='bodyText1' weight='medium' className={styles['modal__item-text']}>
               ИНН :{' '}
               <Typography variant='bodyText2' weight='regular'>
                 01902201910270

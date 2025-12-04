@@ -1,17 +1,6 @@
 import { MainLayout } from '../layouts/MainLayout/MainLayout';
 import { createBrowserRouter } from 'react-router-dom';
-import {
-  HomePage,
-  AboutPage,
-  GalleryPage,
-  GalleryDetailsPage,
-  NewsPage,
-  NewsDetailsPage,
-  NotFoundPage,
-  ProjectsPage,
-  ProjectDetailsPage,
-  ReportsPage,
-} from '@/pages';
+import { HomePage, AboutPage, GalleryPage, GalleryDetailsPage, NewsPage, NewsDetailsPage, NotFoundPage, ProjectsPage, ProjectDetailsPage, ReportsPage } from '@/pages';
 import { WithSuspense } from '@/shared/lib';
 import { paths } from '@/shared/constants/consts';
 

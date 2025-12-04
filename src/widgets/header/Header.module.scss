@@ -1,100 +1,159 @@
-.wrapper {
+.header {
   width: 100%;
-  position: absolute;
-  z-index: 5;
-  top: 0;
-  left: 0;
-  backdrop-filter: blur(60px);
-}
-
-.container {
-  max-width: 1440px;
   height: 80px;
-  margin: 0 auto;
-  padding: 16px 80px;
-  display: flex;
-  align-items: center;
-  background-color: rgba(255, 238, 53, 0.05);
-}
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  backdrop-filter: blur(60px);
 
-.mainBlock {
-  width: 1028px;
-  display: flex;
-  align-items: center;
-  gap: 160px;
-  padding-right: 30px;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-
-  .logoOne {
-    height: 40px;
-    object-fit: contain;
+  &__container {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
-  .logoTwo {
-    height: 40px;
-    object-fit: contain;
-    margin-left: -40px;
-  }
-}
+  &__mainLogo {
+    @include minWidthTablet {
+      width: 220px;
+    }
 
-.navBlock {
-  width: 648px;
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-
-.nav {
-  display: flex;
-  gap: 30px;
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 120%;
-  text-align: center;
-  vertical-align: middle;
-
-  a {
-    color: var(--color-secondary);
-    text-decoration: none;
-    transition: 0.2s;
-
-    &:hover {
-      opacity: 0.7;
+    @include maxWidthMobile {
+      width: 148px;
     }
   }
-}
 
-.langSelect {
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  outline: none;
-  color: var(--color-secondary);
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 120%;
-  text-align: center;
-  vertical-align: middle;
-}
+  &__rightBlock {
+    display: flex;
 
-.btn {
-  width: 221px;
-  height: 48px;
-  border-radius: 0 35px 0 35px;
-  background-color: var(--color-primary);
-  border: none;
-  cursor: pointer;
-  transition: 0.3s;
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 120%;
-  vertical-align: middle;
+    @include minWidthDesktop {
+      gap: 30px;
+    }
 
-  &:hover {
-    opacity: 0.9;
+    @include maxWidthTablet {
+      gap: 24px;
+    }
+
+    @include maxWidthMobile {
+      gap: 8px;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: 30px;
+
+    @include maxWidthTablet {
+      display: none;
+    }
+  }
+
+  &__selectWrapper {
+    position: relative;
+    width: 60px;
+    display: flex;
+    cursor: pointer !important;
+  }
+
+  &__select {
+    color: var(--color-secondary);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 120%;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-left: 10px;
+    width: 100%;
+  }
+
+  &__arrow {
+    width: 24px;
+    height: 24px;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+
+    path {
+      stroke: var(--color-secondary);
+    }
+  }
+
+  &__button {
+    width: 221px;
+
+    @include maxWidthTablet {
+      display: none;
+    }
+  }
+
+  &__burgerMenu {
+    @include minWidthDesktop {
+      display: none;
+    }
+
+    .burgerToggle {
+      display: none;
+
+      &:checked+.burgerButton span:nth-child(1) {
+        @include minWidthTablet {
+          transform: translateY(9px) rotate(45deg);
+        }
+
+        @include maxWidthMobile {
+          transform: translateY(6px) rotate(45deg);
+        }
+      }
+
+      &:checked+.burgerButton span:nth-child(2) {
+        opacity: 0;
+      }
+
+      &:checked+.burgerButton span:nth-child(3) {
+        @include minWidthTablet {
+          transform: translateY(-9px) rotate(-45deg);
+        }
+
+        @include maxWidthMobile {
+          transform: translateY(-6px) rotate(-45deg);
+        }
+      }
+    }
+
+    .burgerButton {
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      @include maxWidthTablet {
+        width: 45px;
+        height: 40px;
+        gap: 8px;
+      }
+
+      @include maxWidthMobile {
+        width: 24px;
+        height: 24px;
+        gap: 5px;
+      }
+
+      span {
+        display: block;
+        height: 1px;
+        background-color: var(--color-secondary);
+        transition: 0.2s;
+
+        @include maxWidthTablet {
+          width: 30px;
+        }
+
+        @include maxWidthMobile {
+          width: 18px;
+        }
+      }
+    }
   }
 }

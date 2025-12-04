@@ -8,21 +8,11 @@ interface DonateWidgetProps {
   toggleModal?: () => void;
 }
 
-export const DonateWidget: FC<DonateWidgetProps> = ({
-  className,
-  toggleModal,
-}) => {
+export const DonateWidget: FC<DonateWidgetProps> = ({ className, toggleModal }) => {
   return (
     <>
-      <div
-        className={classNames(styles['donate-widget'], className)}
-        onClick={toggleModal}
-      >
-        <img
-          src={donateWidgetImg}
-          alt='img'
-          className={styles['donate-widget__img']}
-        />
+      <div className={classNames(styles['donate-widget'], className)} onClick={toggleModal}>
+        <img src={donateWidgetImg} alt='img' className={styles['donate-widget__img']} />
         <p className={styles['donate-widget__text']}>Пожертвовать</p>
       </div>
     </>

@@ -1,3 +1,5 @@
+@use './media' as *;
+
 :root {
   --color-primary: #ffea00;
   --color-secondary: #ffffff;
@@ -16,10 +18,22 @@
   --color-white: #ffffff;
 
   // Fonts
-  --font-family-primary: 'Poppins' sans-serif;
-  --font-family-secondary: 'Lato', sans-serif;
-  --font-family-accent: 'Frank Ruhl Libre', sans-serif;
+  --font-family-primary: "Inter", sans-serif;
+  --font-family-secondary: 'Frank Ruhl Libre', sans-serif;
+  --font-family-accent: 'Lato', sans-serif;
 
   // Section
   --section-gap: 96px;
+}
+
+@include maxWidthTablet {
+  :root {
+    --section-gap: 72px;
+  }
+}
+
+@include maxWidthMobile {
+  :root {
+    --section-gap: 40px;
+  }
 }
