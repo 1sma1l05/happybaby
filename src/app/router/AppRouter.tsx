@@ -12,21 +12,22 @@ import {
   ProjectDetailsPage,
   ReportsPage,
 } from '@/pages';
+import { paths } from '@/shared/constants/consts';
 
 export const router = createBrowserRouter([
   {
     element: <MainLayout />,
     children: [
-      { path: '/', element: <HomePage /> },
-      { path: '/about', element: <AboutPage /> },
-      { path: '/reports', element: <ReportsPage /> },
-      { path: '/not-found', element: <NotFoundPage /> },
-      { path: '/gallery', element: <GalleryPage /> },
-      { path: '/gallery/:id', element: <GalleryDetailsPage /> },
-      { path: '/news', element: <NewsPage /> },
-      { path: '/news/:id', element: <NewsDetailsPage /> },
-      { path: '/projects', element: <ProjectsPage /> },
-      { path: '/project/:id', element: <ProjectDetailsPage /> },
+      { path: paths.home, element: <HomePage /> },
+      { path: paths.aboutUs, element: <AboutPage /> },
+      { path: paths.reports, element: <ReportsPage /> },
+      { path: paths.notFound, element: <NotFoundPage /> },
+      { path: paths.gallery, element: <GalleryPage /> },
+      { path: paths.gallery, element: <GalleryDetailsPage /> },
+      { path: paths.news, element: <NewsPage /> },
+      { path: paths.newsDetail, element: <NewsDetailsPage /> },
+      { path: paths.projects, element: <ProjectsPage /> },
+      { path: paths.project, element: <ProjectDetailsPage /> },
     ],
   },
 ]);

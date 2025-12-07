@@ -11,12 +11,18 @@ export type TypographyWeight = 'bold' | 'semibold' | 'medium' | 'regular';
 export type TypographyColor =
   | 'primary'
   | 'secondary'
-  | 'gray-300'
-  | 'gray-950'
-  | 'yellow-50'
+  | 'gray_300'
+  | 'gray_950'
+  | 'yellow_50'
+  | 'inherit'
   | 'brown';
+
 export type TypographyAlign = 'left' | 'center' | 'right';
-export type TypographyTransform = 'uppercase' | 'lowercase' | 'none';
+export type TypographyTransform =
+  | 'uppercase'
+  | 'lowercase'
+  | 'none'
+  | 'capitalize';
 export type TypographyTruncate = number;
 
 export interface TypographyProps {

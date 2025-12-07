@@ -1,5 +1,21 @@
 import styles from './Hero.module.scss';
+import { dataT } from './types';
 import { Container, Typography } from '@/shared/ui';
+
+const data: dataT = [
+  {
+    number: '2002',
+    text: 'fifash founded',
+  },
+  {
+    number: '2002',
+    text: 'fifash founded',
+  },
+  {
+    number: '2002+',
+    text: 'fifash founded',
+  },
+];
 
 export const Hero = () => {
   return (
@@ -17,32 +33,32 @@ export const Hero = () => {
       </Container>
 
       <div className={styles.hero__items}>
-        <div className={styles.hero__item}>
-          <Typography variant='h3' className={styles['hero__item-title']}>
-            2002
-          </Typography>
-          <Typography variant='bodyText2' className={styles['hero__item-text']}>
-            fifash founded
-          </Typography>
-        </div>
-        <div className={styles.hero__line} />
-        <div className={styles.hero__item}>
-          <Typography variant='h3' className={styles['hero__item-title']}>
-            2002
-          </Typography>
-          <Typography variant='bodyText2' className={styles['hero__item-text']}>
-            fifash founded
-          </Typography>
-        </div>
-        <div className={styles.hero__line} />
-        <div className={styles.hero__item}>
-          <Typography variant='h3' className={styles['hero__item-title']}>
-            2002
-          </Typography>
-          <Typography variant='bodyText2' className={styles['hero__item-text']}>
-            fifash founded
-          </Typography>
-        </div>
+        {data.map((item, idx) => (
+          <>
+            <div className={styles.hero__item} key={idx}>
+              <Typography
+                variant='h3'
+                className={styles['hero__item-title']}
+                color='brown'
+                align='center'
+              >
+                {item.number}
+              </Typography>
+              <Typography
+                variant='bodyText2'
+                className={styles['hero__item-text']}
+                color='brown'
+                transform='capitalize'
+                align='center'
+              >
+                {item.text}
+              </Typography>
+            </div>
+            {idx === data.length - 1 ? null : (
+              <div className={styles.hero__line} />
+            )}
+          </>
+        ))}
       </div>
     </section>
   );

@@ -1,8 +1,11 @@
-type ButtonVariant = 'primary' | 'secondary' | 'outline';
+import { ReactNode } from 'react';
+
+type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'icon';
 
 export interface ButtonProps {
   variant?: ButtonVariant;
   fullWidth?: boolean;
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
+  icon?: ReactNode;
 }

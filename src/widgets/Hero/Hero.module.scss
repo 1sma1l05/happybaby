@@ -119,6 +119,7 @@
   }
 
   &__items {
+    border-radius: 7px;
     display: inline-flex;
     background: #ffffffe5;
     box-shadow: 0px 16px 45px 0px #00000040;
@@ -135,21 +136,5 @@
     height: 70px;
     background-color: #442904;
     margin: 0 61px 0 33px;
-  }
-
-  &__item {
-    &-title {
-      color: #442904;
-      font-size: 36px;
-      font-weight: 900;
-      line-height: 100%;
-    }
-
-    &-text {
-      color: #442904;
-      line-height: 186%;
-      letter-spacing: 6%;
-      text-transform: capitalize;
-    }
   }
 }
