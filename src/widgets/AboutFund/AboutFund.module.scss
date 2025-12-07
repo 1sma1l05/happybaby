@@ -1,6 +1,5 @@
 .about-fund {
-  &__container {
-  }
+  margin-top: 171px;
 
   &__items {
     display: flex;
@@ -11,32 +10,25 @@
   &__item {
     display: flex;
     align-items: center;
-    gap: 135px;
+    justify-content: space-between;
 
-    &--mission-fund {
+    &--reverse {
       flex-direction: row-reverse;
     }
 
-    &--our-task {
-      gap: 62px;
+    &-info {
+      max-width: 598px;
     }
   }
 
-  &__item-info {
-  }
-
-  &__item-title {
-    color: #442904;
-  }
-
   &__item-text {
-    color: #292929;
     margin-top: 20px;
   }
 
   &__img {
+    width: 522px;
     img {
-      width: 522px;
+      width: 100%;
     }
 
     &-wrapper {
