@@ -4,6 +4,6 @@
   "semi": true,
   "trailingComma": "all",
   "jsxSingleQuote": true,
-  "printWidth": 400,
+  "printWidth": 180,
   "bracketSameLine": true
 }

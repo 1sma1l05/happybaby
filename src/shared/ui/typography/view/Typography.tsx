@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import type { TypographyProps, TypographyVariant } from '../types/types';
 
 export const Typography: FC<TypographyProps> = (props) => {
-  const { variant, weight, color, align = 'left', transform = 'none', truncate, style, onClick, onNavigate, children, className } = props;
+  const { variant, weight, color, align = 'left', font = null, transform = 'none', truncate, style, onClick, onNavigate, children, className } = props;
   const navigate = useNavigate();
 
   const Tags: Record<TypographyVariant, keyof JSX.IntrinsicElements> = {
@@ -16,16 +16,17 @@ export const Typography: FC<TypographyProps> = (props) => {
     h5: 'h5',
     bodyText1: 'p',
     bodyText2: 'span',
-    bodyText3: 'span',
-    bodyText4: 'span',
-    subtitle: 'h6',
-    textBlock: 'p',
-    text: 'span',
-    section: 'section',
-    sectionTitle: 'h2',
   };
 
-  const classNamedGenerated = classNames(styles[variant], weight && styles[`${variant}--${weight}`], color && styles[color], transform && styles[transform], align && styles[align], className);
+  const classNamedGenerated = classNames(
+    styles[variant],
+    font && styles[font],
+    weight && styles[`${variant}--${weight}`],
+    color && styles[color],
+    transform && styles[transform],
+    align && styles[align],
+    className,
+  );
 
   const TagName = Tags[variant];
 

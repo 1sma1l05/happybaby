@@ -18,7 +18,9 @@ export const NotFoundPage = () => {
           <Typography variant='h4' weight='medium' className={styles['not-found__text']}>
             Страница, которую вы ищете, затерялась среди деревьев.Но не переживайте — мы поможем вам выбраться.
           </Typography>
-          <Button type='goHome' onClick={() => navigate('/')} className={styles['not-found__button']} />
+          <Button variant='outline' onClick={() => navigate('/')} className={styles['not-found__button']}>
+            Вернуться на главную
+          </Button>
         </div>
       </Container>
     </div>

@@ -4,45 +4,9 @@ import { Typography } from '../../typography/view/Typography';
 import { FC } from 'react';
 import classNames from 'classnames';
 import { useNavigate } from 'react-router-dom';
-import { IconArrow } from '@/shared/assets/icons/Icons';
 
-export const Button: FC<ButtonProps> = ({ type, onClick, to, disabled, fullWidth, children, className }) => {
+export const Button: FC<ButtonProps> = ({ variant = 'primary', onClick, to, fullWidth, children, className, icon, disabled = false, ...props }) => {
   const navigate = useNavigate();
-
-  const ButtonText = () => {
-    switch (type) {
-      case 'details':
-        return (
-          <Typography variant='bodyText1' weight='bold' className={styles[`button--${type}-text`]}>
-            {children ? children : 'Подробнее'}
-          </Typography>
-        );
-      case 'showMore':
-        return (
-          <Typography variant='bodyText1' weight='bold' className={styles[`button--${type}-text`]}>
-            Показать больше <IconArrow direction='down' />
-          </Typography>
-        );
-      case 'readMore':
-        return (
-          <Typography variant='bodyText1' weight='medium' className={styles[`button--${type}-text`]}>
-            Читать больше <IconArrow direction='right' />
-          </Typography>
-        );
-      case 'goHome':
-        return (
-          <Typography variant='bodyText2' weight='bold' className={styles[`button--${type}-text`]}>
-            Вернуться на главную
-          </Typography>
-        );
-      case 'nav':
-        return (
-          <Typography variant='bodyText1' weight='bold' className={styles[`button--${type}-text`]}>
-            {children}
-          </Typography>
-        );
-    }
-  };
 
   const handleOnClick = () => {
     if (to) {
@@ -53,8 +17,11 @@ export const Button: FC<ButtonProps> = ({ type, onClick, to, disabled, fullWidth
   };
 
   return (
-    <button className={classNames(styles.button, styles[`button--${type}`], { [styles.fullWidth]: fullWidth }, className)} onClick={handleOnClick} disabled={disabled}>
-      <ButtonText />
+    <button disabled={disabled} onClick={handleOnClick} className={classNames(styles.button, styles[variant], { [styles[`${fullWidth}`]]: fullWidth }, className)} {...props}>
+      <Typography variant='bodyText1' color='inherit' weight='bold'>
+        {children}
+      </Typography>
+      <div className={styles.ic}>{icon}</div>
     </button>
   );
 };

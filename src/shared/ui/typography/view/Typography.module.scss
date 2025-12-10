@@ -1,71 +1,37 @@
 .h1 {
+  font-size: 56px;
+
   &--bold {
     font-weight: 700;
     line-height: 140%;
   }
-
   &--semibold {
     font-weight: 600;
     line-height: 120%;
   }
-
-  @include minWidthDesktop {
-    font-size: 56px;
-  }
-
-  @include maxWidthTablet {
-    font-size: 36px;
-  }
-
-  @include maxWidthMobile {
-    font-size: 26px;
-  }
 }
-
 .h2 {
+  font-size: 48px;
+  line-height: 120%;
+
   &--bold {
     font-weight: 700;
-    line-height: 120%;
   }
-
   &--semibold {
     font-weight: 600;
-    line-height: 120%;
-  }
-
-  @include minWidthDesktop {
-    font-size: 48px;
-  }
-
-  @include maxWidthTablet {
-    font-size: 28px;
-  }
-
-  @include maxWidthMobile {
-    font-size: 22px;
   }
 }
-
 .h3 {
+  font-size: 38px;
+  line-height: 120%;
+
   &--bold {
     font-weight: 700;
-    line-height: 120%;
   }
-
   &--semibold {
     font-weight: 600;
-    line-height: 120%;
-  }
-
-  @include minWidthDesktop {
-    font-size: 38px;
-  }
-
-  @include maxWidthTablet {
-    font-size: 20px;
   }
 }
-
 .h4 {
   font-size: 24px;
 
@@ -73,23 +39,19 @@
     font-weight: 700;
     line-height: 120%;
   }
-
   &--semibold {
     font-weight: 600;
     line-height: 140%;
   }
-
   &--medium {
     font-weight: 500;
     line-height: 160%;
   }
-
   &--regular {
     font-weight: 400;
     line-height: 120%;
   }
 }
-
 .h5 {
   font-size: 20px;
 
@@ -97,23 +59,19 @@
     font-weight: 700;
     line-height: 140%;
   }
-
   &--semibold {
     font-weight: 600;
     line-height: 140%;
   }
-
   &--medium {
     font-weight: 500;
     line-height: 120%;
   }
-
   &--regular {
     font-weight: 400;
     line-height: 120%;
   }
 }
-
 .bodyText1 {
   font-size: 18px;
 
@@ -121,23 +79,19 @@
     font-weight: 700;
     line-height: 120%;
   }
-
   &--semibold {
     font-weight: 600;
     line-height: 120%;
   }
-
   &--medium {
     font-weight: 500;
     line-height: 120%;
   }
-
   &--regular {
     font-weight: 400;
     line-height: 160%;
   }
 }
-
 .bodyText2 {
   font-size: 16px;
 
@@ -145,182 +99,85 @@
     font-weight: 700;
     line-height: 120%;
   }
-
   &--semibold {
     font-weight: 600;
     line-height: 140%;
   }
-
   &--medium {
     font-weight: 500;
     line-height: 120%;
   }
-
   &--regular {
     font-weight: 400;
     line-height: 140%;
   }
 }
+// пока что можете не трогать адаптивку шрифтов
+// дизайнеры не решили свою проблему со шрифтами
 
-.bodyText3 {
+// decorative fonts
+.frank {
   font-size: 36px;
-  font-family: var(--font-family-secondary);
-
-  &--bold {
-    font-weight: 700;
-    line-height: 120%;
-  }
-
-  @include maxWidthTablet {
-    font-size: 28px;
-  }
-
-  @include maxWidthMobile {
-    font-size: 26px;
-  }
+  font-weight: 700;
+  line-height: 120%;
 }
-
-.bodyText4 {
+.lato {
   font-size: 16px;
+  line-height: 120%;
+  font-weight: 700;
   font-family: var(--font-family-accent);
-
-  &--bold {
-    font-weight: 700;
-    line-height: 120%;
-  }
 }
 
-.subtitle {
-  @include maxWidthTablet {
-    font-size: 24px;
-
-    &--bold {
-      font-weight: 700;
-      line-height: 120%;
-    }
-
-    &--semibold {
-      font-weight: 600;
-      line-height: 140%;
-    }
-
-    &--medium {
-      font-weight: 500;
-      line-height: 160%;
-    }
-
-    &--regular {
-      font-weight: 400;
-      line-height: 120%;
-    }
-  }
-
-  @include maxWidthMobile {
-    font-size: 18px;
-    line-height: 120%;
-
-    &--bold {
-      font-weight: 700;
-    }
-
-    &--semibold {
-      font-weight: 600;
-    }
-
-    &--medium {
-      font-weight: 500;
-    }
-
-    &--regular {
-      font-weight: 400;
-    }
-  }
+// colors
+.primary {
+  color: var(--color-primary);
+}
+.secondary {
+  color: var(--color-secondary);
+}
+.gray-300 {
+  color: var(--color-gray-300);
+}
+.gray-950 {
+  color: var(--color-gray-950);
+}
+.yellow-50 {
+  color: var(--color-yellow-50);
+}
+.brown {
+  color: var(--color-brown);
+}
+.inherit {
+  color: inherit;
 }
 
-.textBlock {
-  font-size: 20px;
-
-  &--bold {
-    font-weight: 700;
-    line-height: 140%;
-  }
-
-  &--semibold {
-    font-weight: 600;
-    line-height: 140%;
-  }
-
-  &--medium {
-    font-weight: 500;
-    line-height: 120%;
-  }
-
-  &--regular {
-    font-weight: 400;
-    line-height: 120%;
-  }
+// alignments
+.left {
+  text-align: left;
+}
+.center {
+  text-align: center;
+}
+.right {
+  text-align: right;
 }
 
-.text {
-  font-size: 18px;
-  line-height: 120%;
-
-  &--bold {
-    font-weight: 700;
-  }
-
-  &--semibold {
-    font-weight: 600;
-  }
-
-  &--medium {
-    font-weight: 500;
-  }
-
-  &--regular {
-    font-weight: 400;
-    line-height: 160%;
-  }
+// transformations
+.uppercase {
+  text-transform: uppercase;
+}
+.lowercase {
+  text-transform: lowercase;
+}
+.capitalize {
+  text-transform: capitalize;
 }
 
-.section {
-  font-size: 16px;
-  line-height: 120%;
-
-  &--bold {
-    font-weight: 700;
-  }
-
-  &--semibold {
-    font-weight: 600;
-  }
-
-  &--medium {
-    font-weight: 500;
-  }
-
-  &--regular {
-    font-weight: 400;
-  }
+// fonts
+.Frank {
+  font-family: var(--font-family-secondary);
+  font-weight: 700;
 }
-
-.sectionTitle {
-  font-size: 14px;
-  line-height: 120%;
-
-  &--bold {
-    font-weight: 700;
-  }
-
-  &--semibold {
-    font-weight: 600;
-  }
-
-  &--medium {
-    font-weight: 500;
-  }
-
-  &--regular {
-    font-weight: 400;
-  }
+.Lato {
+  font-family: var(--font-family-accent);
 }

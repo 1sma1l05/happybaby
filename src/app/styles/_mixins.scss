@@ -11,3 +11,34 @@
     margin-bottom: 16px;
   }
 }
+
+// слишком много миксинов как будто бы
+
+// вы можете сделать более гибкие миксины, принимающие параметры для значений ширины и типов устройств
+@mixin respond-to($breakpoint) {
+  // этих значений достаточно для большинства адаптивных дизайнов
+  @if $breakpoint == desktop {
+    @media (min-width: 1441px) {
+      @content;
+    }
+  } @else if $breakpoint == laptop {
+    @media (max-width: 1290px) {
+      @content;
+    }
+  } @else if $breakpoint == tablet {
+    @media (max-width: 775px) {
+      @content;
+    }
+  } @else if $breakpoint == mobile {
+    @media (max-width: 490px) {
+      @content;
+    }
+    // но если все таки нужен еще доп размер, то просто передавайте его в параметр миксина как число
+  } @else if type-of($breakpoint) == 'number' {
+    @media (max-width: $breakpoint) {
+      @content;
+    }
+  } @else {
+    @warn "нет такого: #{$breakpoint}.";
+  }
+}

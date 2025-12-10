@@ -1,5 +1,5 @@
 import styles from './HomePage.module.scss';
-import { HomeAboutFund, HomeFaq, HomeHero, HomeKeyPrograms, HomePartners } from '@/widgets';
+import { HomeAboutFund, HomeFaq, HomeHero, HomeKeyPrograms, HomePartners } from '@/modules';
 
 export const HomePage = () => {
   return (

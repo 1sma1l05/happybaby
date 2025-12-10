@@ -1,8 +1,6 @@
 @forward './reset';
 @forward './var';
-@forward './colors';
 @forward './functions';
 @forward './media';
 @forward './mixins';
-@forward './fonts';
-@forward './global';
+@forward 'shared/assets/fonts/index.scss';
