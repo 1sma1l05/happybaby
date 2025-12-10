@@ -1,0 +1,11 @@
+.key-programs {
+  &__title {
+    @include SectionTitle;
+  }
+
+  &__cards-primary {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}

@@ -1,7 +1,6 @@
 dist
 build
-coverage
-.prettierignore
+coverage>.prettierignore
 *.png
 *.jpg
 *.jpeg

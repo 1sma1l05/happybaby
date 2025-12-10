@@ -1,21 +1,12 @@
 import styles from './Typography.module.scss';
 import { type FC, type ReactNode, type JSX } from 'react';
 import classNames from 'classnames';
+import { useNavigate } from 'react-router-dom';
 import type { TypographyProps, TypographyVariant } from '../types/types';
 
 export const Typography: FC<TypographyProps> = (props) => {
-  const {
-    variant,
-    color,
-    weight,
-    align = 'left',
-    children,
-    onClick,
-    className,
-    truncate,
-    style,
-    transform = 'none',
-  } = props;
+  const { variant, weight, color, align = 'left', font = null, transform = 'none', truncate, style, onClick, onNavigate, children, className } = props;
+  const navigate = useNavigate();
 
   const Tags: Record<TypographyVariant, keyof JSX.IntrinsicElements> = {
     h1: 'h1',
@@ -24,15 +15,16 @@ export const Typography: FC<TypographyProps> = (props) => {
     h4: 'h4',
     h5: 'h5',
     bodyText1: 'p',
-    bodyText2: 'p',
+    bodyText2: 'span',
   };
 
   const classNamedGenerated = classNames(
     styles[variant],
+    font && styles[font],
+    weight && styles[`${variant}--${weight}`],
     color && styles[color],
-    weight && styles[weight],
-    styles[transform],
-    styles[align],
+    transform && styles[transform],
+    align && styles[align],
     className,
   );
 
@@ -45,8 +37,16 @@ export const Typography: FC<TypographyProps> = (props) => {
     return str;
   };
 
+  const onClickFunc = () => {
+    if (onNavigate) {
+      navigate(onNavigate);
+    } else if (onClick) {
+      onClick();
+    }
+  };
+
   return (
-    <TagName onClick={onClick} className={classNamedGenerated} style={style}>
+    <TagName onClick={onClickFunc} className={classNamedGenerated} style={style}>
       {truncate ? truncateString(children, truncate) : children}
     </TagName>
   );

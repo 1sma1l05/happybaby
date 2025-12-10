@@ -1,12 +1,35 @@
 export const paths = {
   home: '/',
-  aboutUs: '/aboutUs',
-  projects: '/projects',
-  news: '/news',
+  about: '/about',
   reports: '/reports',
-  galleries: '/galleries',
-  project: '/projects/:id',
-  newsDetail: '/news/:id',
-  gallery: '/galleries/:id',
   notFound: '*',
+  gallery: '/gallery',
+  galleryDetails: '/gallery/:id',
+  news: '/news',
+  newsDetails: '/news/:id',
+  projects: '/projects',
+  projectsDetails: '/projects/:id',
 };
+
+export const headerNav = [
+  {
+    title: 'О фонде',
+    to: paths.about,
+  },
+  {
+    title: 'Проекты',
+    to: paths.projects,
+  },
+  {
+    title: 'Новости',
+    to: paths.news,
+  },
+  {
+    title: 'Отчёты',
+    to: paths.reports,
+  },
+  {
+    title: 'Галерея',
+    to: paths.gallery,
+  },
+];

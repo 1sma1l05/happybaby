@@ -1,32 +1,18 @@
-@mixin minWidthDesktop {
-  @media (min-width: 1441px) {
-    @content;
+@mixin SectionTitle {
+  color: var(--color-brown);
+  text-align: center;
+  margin-bottom: 40px;
+
+  @media (max-width: 1024px) {
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 767px) {
+    margin-bottom: 16px;
   }
 }
 
-@mixin maxWidthLaptop {
-  @media (max-width: 1440px) {
-    @content;
-  }
-}
 // слишком много миксинов как будто бы
-@mixin minWidthLaptop {
-  @media (min-width: 769px) {
-    @content;
-  }
-}
-
-@mixin maxWidthTablet {
-  @media (max-width: 768px) {
-    @content;
-  }
-}
-
-@mixin maxWidthMobil {
-  @media (max-width: 480px) {
-    @content;
-  }
-}
 
 // вы можете сделать более гибкие миксины, принимающие параметры для значений ширины и типов устройств
 @mixin respond-to($breakpoint) {

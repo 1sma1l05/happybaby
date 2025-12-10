@@ -65,10 +65,7 @@ export default defineConfig([
       'no-self-compare': 'error',
       'no-eval': 'error',
       'no-multiple-empty-lines': ['error', { max: 2, maxEOF: 0, maxBOF: 0 }],
-      'no-multi-spaces': [
-        'error',
-        { ignoreEOLComments: true, exceptions: { PropertyAssignment: false } },
-      ],
+      'no-multi-spaces': ['error', { ignoreEOLComments: true, exceptions: { PropertyAssignment: false } }],
       'arrow-spacing': ['error', { before: true, after: true }],
       'no-useless-computed-key': 'error',
       'space-in-parens': ['error', 'never'],
@@ -81,10 +78,7 @@ export default defineConfig([
       'array-bracket-newline': ['error', 'consistent'],
       'object-curly-newline': ['error', { multiline: true }],
       'array-element-newline': ['error', { minItems: 3 }],
-      'object-property-newline': [
-        'error',
-        { allowAllPropertiesOnSameLine: true },
-      ],
+      'object-property-newline': ['error', { allowAllPropertiesOnSameLine: true }],
       'array-bracket-spacing': ['error', 'always'],
       'object-curly-spacing': ['error', 'always'],
       'eol-last': ['error', 'always'],
@@ -101,16 +95,7 @@ export default defineConfig([
       'import/order': [
         'error',
         {
-          groups: [
-            'index',
-            'sibling',
-            'parent',
-            'internal',
-            'external',
-            'builtin',
-            'object',
-            'type',
-          ],
+          groups: ['index', 'sibling', 'parent', 'internal', 'external', 'builtin', 'object', 'type'],
         },
       ],
 
@@ -119,10 +104,7 @@ export default defineConfig([
       'react/jsx-uses-react': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-non-null-assertion': 'off',
-      'react-refresh/only-export-components': [
-        'error',
-        { allowConstantExport: true },
-      ],
+      'react-refresh/only-export-components': ['error', { allowConstantExport: true }],
       'react/jsx-no-target-blank': 'off',
       'react/prop-types': 'off',
 

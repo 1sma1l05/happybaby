@@ -1,18 +1,41 @@
+@use './media' as *;
+
 :root {
-  --primary: #ffea00;
-  --secondary: #ffffff;
+  --color-primary: #ffea00;
+  --color-secondary: #ffffff;
 
   // Secondary Colors
-  --green: #80d518;
-  --dark-yellow: #d8c600;
-  --yellow-50: #feffe7;
-  --orange: #ff9500;
+  --color-green: #80d518;
+  --color-dark-yellow: #d8c600;
+  --color-yellow-50: #feffe7;
+  --color-orange: #ff9500;
 
   // Typography
-  --gray-300: #bdbdbd;
-  --gray-500: #989898;
-  --gray-950: #292929;
-  --brown: #442904;
-  --brown-hover: #985802;
-  --white: #ffffff;
+  --color-gray-300: #bdbdbd;
+  --color-gray-500: #989898;
+  --color-gray-950: #292929;
+  --color-brown: #442904;
+  --color-brown-45: #44290473;
+  --color-brown-hover: #985802;
+  --color-white: #ffffff;
+
+  // Fonts
+  --font-family-primary: 'Inter', sans-serif;
+  --font-family-secondary: 'Frank Ruhl Libre', sans-serif;
+  --font-family-accent: 'Lato', sans-serif;
+
+  // Section
+  --section-gap: 96px;
+}
+
+@include maxWidthTablet {
+  :root {
+    --section-gap: 72px;
+  }
+}
+
+@include maxWidthMobile {
+  :root {
+    --section-gap: 40px;
+  }
 }
