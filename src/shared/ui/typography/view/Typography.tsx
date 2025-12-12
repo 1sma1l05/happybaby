@@ -1,11 +1,22 @@
-import styles from './Typography.module.scss';
 import { type FC, type ReactNode, type JSX } from 'react';
+import styles from './Typography.module.scss';
 import classNames from 'classnames';
 import { useNavigate } from 'react-router-dom';
 import type { TypographyProps, TypographyVariant } from '../types/types';
 
-export const Typography: FC<TypographyProps> = (props) => {
-  const { variant, weight, color, align = 'left', font = null, transform = 'none', truncate, style, onClick, onNavigate, children, className } = props;
+export const Typography: FC<TypographyProps> = ({
+  variant,
+  weight,
+  color,
+  align = 'left',
+  transform = 'none',
+  truncate,
+  style,
+  onClick,
+  onNavigate,
+  children,
+  className
+}) => {
   const navigate = useNavigate();
 
   const Tags: Record<TypographyVariant, keyof JSX.IntrinsicElements> = {
@@ -14,21 +25,21 @@ export const Typography: FC<TypographyProps> = (props) => {
     h3: 'h3',
     h4: 'h4',
     h5: 'h5',
-    bodyText1: 'p',
-    bodyText2: 'span',
+    bodyText: 'p',
+    text1: 'p',
+    text2: 'p'
   };
 
   const classNamedGenerated = classNames(
-    styles[variant],
-    font && styles[font],
+    variant && styles[variant],
     weight && styles[`${variant}--${weight}`],
     color && styles[color],
     transform && styles[transform],
     align && styles[align],
-    className,
+    className
   );
 
-  const TagName = Tags[variant];
+  const TagName = Tags[variant] || 'p';
 
   const truncateString = (str: ReactNode, maxNumber: number): ReactNode => {
     if (typeof str === 'string') {

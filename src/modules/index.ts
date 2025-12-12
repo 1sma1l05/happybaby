@@ -1,16 +1,69 @@
-export { HomeHero } from './homeHero/HomeHero';
-export { HomeAboutFund } from './homeAboutFund/HomeAboutFund';
-export { HomeKeyPrograms } from './homeKeyPrograms/HomeKeyPrograms';
-export { HomePartners } from './homePartners/view/HomePartners';
-export { HomeFaq } from './homeFaq/view/HomeFaq';
-export { DonateDetailsModal } from './donate-details-modal/DonateDetailsModal';
-export { DonateWidget } from './donate-widget/DonateWidget';
-export { Employees } from './employees/AboutFundEmployees';
-export { Header } from './header/Header';
-export { Footer } from './footer/Footer';
-export { FoundationDocuments } from './foundation-documents/FoundationDocuments';
-export { MediaContacts } from './media-contacts/MediaContacts';
-export { MobileMenuModal } from './mobile-menu-modal/MobileMenuModal';
-export { OurStory } from './our-story/AboutFundOurStory';
-export { ProjectsHero } from './projects-hero/ProjectsHero';
-export { Socials } from './socials/Socials';
+import { lazy } from "react";
+export { Header } from "./header";
+export { Footer } from "./footer";
+
+export const HomePage = lazy(() =>
+    import('./home').then((module) => ({
+        default: module.HomePage,
+    })),
+);
+
+export const AboutPage = lazy(() =>
+    import('./about').then((module) => ({
+        default: module.AboutPage,
+    })),
+);
+
+export const ProjectsPage = lazy(() =>
+    import('./projects').then((module) => ({
+        default: module.ProjectsPage,
+    })),
+);
+
+export const ProjectDetailsPage = lazy(() =>
+    import('./projectDetails').then((module) => ({
+        default: module.ProjectDetailsPage,
+    })),
+);
+
+export const NewsPage = lazy(() =>
+    import('./news').then((module) => ({
+        default: module.NewsPage,
+    })),
+);
+
+export const NewsDetailsPage = lazy(() =>
+    import('./newDetails').then((module) => ({
+        default: module.NewsDetailsPage,
+    })),
+);
+
+export const ReportsPage = lazy(() =>
+    import('./reports').then((module) => ({
+        default: module.ReportsPage,
+    })),
+);
+
+export const GalleryPage = lazy(() =>
+    import('./gallery').then((module) => ({
+        default: module.GalleryPage,
+    })),
+);
+
+export const GalleryDetailsPage = lazy(() =>
+    import('./galleryDetails').then((module) => ({
+        default: module.GalleryDetailsPage,
+    })),
+);
+
+export const NotFoundPage = lazy(() =>
+    import('./notFound').then((module) => ({
+        default: module.NotFoundPage,
+    })),
+);
+
+
+
+
+
+

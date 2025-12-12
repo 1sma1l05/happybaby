@@ -1,6 +1,4 @@
 @mixin SectionTitle {
-  color: var(--color-brown);
-  text-align: center;
   margin-bottom: 40px;
 
   @media (max-width: 1024px) {

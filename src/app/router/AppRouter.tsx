@@ -1,8 +1,18 @@
 import { MainLayout } from '../layouts/MainLayout/MainLayout';
 import { createBrowserRouter } from 'react-router-dom';
-import { HomePage, AboutPage, GalleryPage, GalleryDetailsPage, NewsPage, NewsDetailsPage, NotFoundPage, ProjectsPage, ProjectDetailsPage, ReportsPage } from '@/pages';
-import {} from '@/shared/lib';
-import { paths } from '@/shared/constants/consts';
+import {
+  HomePage,
+  AboutPage,
+  GalleryPage,
+  GalleryDetailsPage,
+  NewsPage,
+  NewsDetailsPage,
+  NotFoundPage,
+  ProjectsPage,
+  ProjectDetailsPage,
+  ReportsPage
+} from '@/modules';
+import { paths } from '@/shared/consts/consts';
 
 export const router = createBrowserRouter([
   {

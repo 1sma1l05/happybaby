@@ -1,183 +1,245 @@
 .h1 {
   font-size: 56px;
 
+  @include maxWidthTablet {
+    font-size: 36px;
+  }
+
+  @include maxWidthMobile {
+    font-size: 26px;
+  }
+
   &--bold {
     font-weight: 700;
     line-height: 140%;
   }
+
   &--semibold {
     font-weight: 600;
     line-height: 120%;
   }
+
 }
+
 .h2 {
   font-size: 48px;
   line-height: 120%;
 
+  @include maxWidthTablet {
+    font-size: 28px;
+  }
+
+  @include maxWidthMobile {
+    font-size: 22px;
+  }
+
   &--bold {
     font-weight: 700;
   }
+
   &--semibold {
     font-weight: 600;
   }
+
 }
+
 .h3 {
   font-size: 38px;
   line-height: 120%;
 
+  @include maxWidthTablet {
+    font-size: 24px;
+  }
+
+  @include maxWidthMobile {
+    font-size: 20px;
+  }
+
   &--bold {
     font-weight: 700;
   }
+
   &--semibold {
     font-weight: 600;
+
+    @include maxWidthTablet {
+      line-height: 140%;
+    }
+
+    @include maxWidthMobile {
+      line-height: 120%;
+    }
   }
+
 }
+
 .h4 {
-  font-size: 24px;
-
-  &--bold {
-    font-weight: 700;
-    line-height: 120%;
-  }
-  &--semibold {
-    font-weight: 600;
-    line-height: 140%;
-  }
-  &--medium {
-    font-weight: 500;
-    line-height: 160%;
-  }
-  &--regular {
-    font-weight: 400;
-    line-height: 120%;
-  }
-}
-.h5 {
   font-size: 20px;
+  line-height: 140%;
+
+  @include maxWidthMobile {
+    font-size: 18px;
+  }
 
   &--bold {
     font-weight: 700;
-    line-height: 140%;
+
+    @include maxWidthMobile {
+      line-height: 120%;
+    }
   }
+
   &--semibold {
     font-weight: 600;
-    line-height: 140%;
+
+    @include maxWidthMobile {
+      line-height: 120%;
+    }
   }
+
   &--medium {
     font-weight: 500;
-    line-height: 120%;
+
+    @include maxWidthTablet {
+      line-height: 120%;
+    }
   }
+
   &--regular {
     font-weight: 400;
     line-height: 120%;
   }
 }
-.bodyText1 {
+
+.h5 {
   font-size: 18px;
+  line-height: 120%;
 
   &--bold {
     font-weight: 700;
-    line-height: 120%;
   }
+
   &--semibold {
     font-weight: 600;
-    line-height: 120%;
   }
+
   &--medium {
     font-weight: 500;
-    line-height: 120%;
   }
+
   &--regular {
     font-weight: 400;
     line-height: 160%;
+
+    @include maxWidthMobile {
+      line-height: 120%;
+    }
   }
 }
-.bodyText2 {
+
+.bodyText {
   font-size: 16px;
 
   &--bold {
     font-weight: 700;
     line-height: 120%;
   }
+
   &--semibold {
     font-weight: 600;
     line-height: 140%;
+
+    @include maxWidthMobile {
+      line-height: 120%;
+    }
   }
+
   &--medium {
     font-weight: 500;
     line-height: 120%;
   }
+
   &--regular {
     font-weight: 400;
     line-height: 140%;
+
+    @include maxWidthMobile {
+      line-height: 120%;
+    }
   }
 }
-// пока что можете не трогать адаптивку шрифтов
-// дизайнеры не решили свою проблему со шрифтами
 
-// decorative fonts
-.frank {
+.text1 {
   font-size: 36px;
   font-weight: 700;
   line-height: 120%;
+  font-family: var(--font-family-secondary);
+
+  @include maxWidthTablet {
+    font-size: 28px;
+  }
+
+  @include maxWidthMobile {
+    font-size: 26px;
+  }
 }
-.lato {
+
+.text2 {
   font-size: 16px;
+  font-weight: 400;
   line-height: 120%;
-  font-weight: 700;
   font-family: var(--font-family-accent);
 }
 
-// colors
-.primary {
-  color: var(--color-primary);
-}
-.secondary {
-  color: var(--color-secondary);
-}
+
+// Color
 .gray-300 {
   color: var(--color-gray-300);
 }
+
 .gray-950 {
   color: var(--color-gray-950);
 }
-.yellow-50 {
-  color: var(--color-yellow-50);
+
+.brown-45 {
+  color: var(--color-brown-45);
 }
+
 .brown {
   color: var(--color-brown);
 }
-.inherit {
-  color: inherit;
+
+.white-100 {
+  color: var(--color-white);
 }
 
-// alignments
+
+// Align
 .left {
   text-align: left;
 }
+
 .center {
   text-align: center;
 }
+
 .right {
   text-align: right;
 }
 
-// transformations
+// Transform 
 .uppercase {
   text-transform: uppercase;
 }
+
 .lowercase {
   text-transform: lowercase;
 }
+
 .capitalize {
   text-transform: capitalize;
 }
 
-// fonts
-.Frank {
-  font-family: var(--font-family-secondary);
-  font-weight: 700;
-}
-.Lato {
-  font-family: var(--font-family-accent);
+.none {
+  text-transform: none;
 }

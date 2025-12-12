@@ -1,14 +1,14 @@
 import { ReactNode } from 'react';
 
-type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'icon' | 'nav';
+export type ButtonType = 'details' | 'showMore' | 'readMore' | 'goHome' | 'nav';
 
 export interface ButtonProps {
-  variant?: ButtonVariant;
+  type: ButtonType;
   onClick?: () => void;
   to?: string;
-  fullWidth?: boolean;
-  children: ReactNode;
   disabled?: boolean;
+  fullWidth?: boolean;
+  isShowMore?: boolean;
+  children?: ReactNode;
   className?: string;
-  icon?: ReactNode;
 }

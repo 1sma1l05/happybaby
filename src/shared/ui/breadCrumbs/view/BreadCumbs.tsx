@@ -1,8 +1,7 @@
-import { FC } from 'react';
 import './BreadCrumbs.module.scss';
 import { BreadCrumbProps } from 'shared/ui/breadCrumbs/types/types';
 
-export const BreadCrumbs: FC<BreadCrumbProps> = ({ items }) => {
+export const BreadCrumbs = ({ items }: BreadCrumbProps) => {
   return (
     <nav className='breadCrumbs'>
       {items.map((item, index) => (

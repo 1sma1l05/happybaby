@@ -1,0 +1,87 @@
+.project-details-fundraising {
+    &__container {
+        @include maxWidthTablet {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        @include maxWidthMobile {
+            gap: 16px;
+        }
+    }
+
+    &__content {
+        display: flex;
+        gap: 63px;
+
+        @include maxWidthTablet {
+            gap: 16px;
+        }
+
+        @include maxWidthMobile {
+            gap: 52px;
+            flex-direction: column-reverse;
+        }
+    }
+
+    &__title {
+        color: var(--color-brown);
+    }
+
+    &__items {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        @include minWidthDesktop {
+            margin-top: 40px;
+        }
+
+        @include maxWidthMobile {
+            gap: 8px;
+        }
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        @include maxWidthMobile {
+            gap: 16px;
+        }
+
+        &-title {
+            color: var(--color-brown);
+        }
+
+        &-text {
+            color: var(--color-gray-950);
+        }
+    }
+
+    &__image {
+        width: 416px;
+        height: 513px;
+        flex-shrink: 0;
+
+        @include maxWidthTablet {
+            width: 41.146vw;
+            height: 51.302vw;
+        }
+
+        @include maxWidthMobile {
+            width: 100%;
+            height: 109.867vw;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-top-right-radius: 35px;
+            border-bottom-left-radius: 35px;
+        }
+    }
+}
