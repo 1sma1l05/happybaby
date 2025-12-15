@@ -12,10 +12,10 @@ export const ProjectDetailsVideo = () => {
             height='438'
             src='https://www.youtube.com/embed/NqcTkx4wDoE'
             title='Я РЖАЛ ПОЛ ЧАСА /Самые смешные смутьяны дети делают все что застряли'
-            frameborder='0'
+            frameBorder='0'
             allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
-            referrerpolicy='strict-origin-when-cross-origin'
-            allowfullscreen></iframe>
+            referrerPolicy='strict-origin-when-cross-origin'
+            allowFullScreen></iframe>
         </div>
       </Container>
     </section>
