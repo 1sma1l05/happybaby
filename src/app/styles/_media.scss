@@ -1,0 +1,23 @@
+@mixin minWidthDesktop {
+  @media (min-width: 1025px) {
+    @content;
+  }
+}
+
+@mixin maxWidthTablet {
+  @media (max-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin minWidthTablet {
+  @media (min-width: 768px) {
+    @content;
+  }
+}
+
+@mixin maxWidthMobile {
+  @media (max-width: 767px) {
+    @content;
+  }
+}
