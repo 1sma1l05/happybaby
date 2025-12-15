@@ -74,7 +74,6 @@
   }
 
   &__main-logo {
-
     @include maxWidthMobile {
       width: 100%;
     }
@@ -91,6 +90,7 @@
     gap: 24px;
 
     @include maxWidthMobile {
+      align-items: center;
       gap: 20px;
     }
 

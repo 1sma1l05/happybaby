@@ -18,7 +18,6 @@
     font-weight: 600;
     line-height: 120%;
   }
-
 }
 
 .h2 {
@@ -40,7 +39,6 @@
   &--semibold {
     font-weight: 600;
   }
-
 }
 
 .h3 {
@@ -70,7 +68,6 @@
       line-height: 120%;
     }
   }
-
 }
 
 .h4 {
@@ -115,6 +112,10 @@
   font-size: 18px;
   line-height: 120%;
 
+  @include maxWidthMobile {
+    line-height: 140%;
+  }
+
   &--bold {
     font-weight: 700;
   }
@@ -132,7 +133,7 @@
     line-height: 160%;
 
     @include maxWidthMobile {
-      line-height: 120%;
+      line-height: 140%;
     }
   }
 }
@@ -191,7 +192,6 @@
   font-family: var(--font-family-accent);
 }
 
-
 // Color
 .gray-300 {
   color: var(--color-gray-300);
@@ -213,7 +213,6 @@
   color: var(--color-white);
 }
 
-
 // Align
 .left {
   text-align: left;
@@ -227,7 +226,7 @@
   text-align: right;
 }
 
-// Transform 
+// Transform
 .uppercase {
   text-transform: uppercase;
 }

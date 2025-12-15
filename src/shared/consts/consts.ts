@@ -6,6 +6,8 @@ export const paths = {
   gallery: '/gallery',
   galleryDetails: '/gallery/:id',
   news: '/news',
+  newsFamilyHistory: 'family-history',
+  newsEvents: 'events',
   newsDetails: '/news/:id',
   projects: '/projects',
   projectsDetails: '/projects/:id',
