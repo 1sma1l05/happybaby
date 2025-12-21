@@ -20,7 +20,15 @@ export const Button: FC<ButtonProps> = ({ type, onClick, to, disabled, fullWidth
       case 'showMore':
         return (
           <Typography variant='h5' weight='bold' className={styles[`button--${type}-text`]}>
-            {isShowMore ? <>Свернуть <IconArrow direction='up' /></> : <>Показать больше <IconArrow direction='down' /></>}
+            {isShowMore ? (
+              <>
+                Свернуть <IconArrow direction='up' />
+              </>
+            ) : (
+              <>
+                Показать больше <IconArrow direction='down' />
+              </>
+            )}
           </Typography>
         );
       case 'readMore':
@@ -38,6 +46,12 @@ export const Button: FC<ButtonProps> = ({ type, onClick, to, disabled, fullWidth
       case 'nav':
         return (
           <Typography variant='h5' weight='bold' className={styles[`button--${type}-text`]}>
+            {children}
+          </Typography>
+        );
+      case 'navItem':
+        return (
+          <Typography variant='h3' weight='bold' className={styles[`button--${type}-text`]}>
             {children}
           </Typography>
         );

@@ -4,6 +4,7 @@ export type TypographyColor = 'gray-300' | 'gray-950' | 'brown-45' | 'brown' | '
 export type TypographyAlign = 'left' | 'center' | 'right';
 export type TypographyTransform = 'uppercase' | 'lowercase' | 'capitalize' | 'none';
 export type TypographyTruncate = number;
+export type TypographyStatus = 'done' | 'planned' | 'in_progress';
 
 export interface TypographyProps {
   variant: TypographyVariant;
@@ -12,6 +13,7 @@ export interface TypographyProps {
   align?: TypographyAlign;
   transform?: TypographyTransform;
   truncate?: TypographyTruncate;
+  status?: TypographyStatus;
   style?: React.CSSProperties;
   onClick?: () => void;
   onNavigate?: string | null;

@@ -1,8 +1,8 @@
 import { MainLayout } from '../layouts/MainLayout/MainLayout';
 import { createBrowserRouter } from 'react-router-dom';
-import { HomePage, AboutPage, GalleryPage, GalleryDetailsPage, NewsPage, NewsDetailsPage, NotFoundPage, ProjectsPage, ProjectDetailsPage, ReportsPage } from '@/modules';
+import { HomePage, AboutPage, GalleryPage, GalleryDetailsPage, NewsPage, NewsDetailsPage, NotFoundPage, ProjectsPage, ProjectDetailsPage, ReportsPage } from '@/pages';
 import { paths } from '@/shared/consts/consts';
-import { NewsEvents, NewsFamilyHistory, NewsMain } from '@/modules/news/view/newsLayout/components';
+import { NewsEvents, NewsFamilyHistory, NewsMain } from '@/modules/news/newsLayout/outlets';
 
 export const router = createBrowserRouter([
   {
