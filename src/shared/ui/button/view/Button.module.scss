@@ -151,6 +151,28 @@
       cursor: not-allowed;
     }
   }
+
+  &--navItem {
+    color: var(--color-brown-45);
+
+    &:hover {
+      color: var(--color-brown);
+    }
+  }
+
+  &--status {
+    &-done {
+      color: var(--color-green);
+    }
+
+    &-planned {
+      color: var(--color-dark-yellow);
+    }
+
+    &-in_progress {
+      color: var(--color-orange);
+    }
+  }
 }
 
 .fullWidth {

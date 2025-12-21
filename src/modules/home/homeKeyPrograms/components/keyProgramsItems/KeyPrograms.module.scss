@@ -1,0 +1,11 @@
+.key-programs {
+  &__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__button {
+    margin-top: 24px;
+  }
+}

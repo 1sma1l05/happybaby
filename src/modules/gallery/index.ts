@@ -1,1 +1,1 @@
-export { GalleryPage } from './pages/GalleryPage';
+export { GalleryPage } from '../../pages/galleryPage/GalleryPage';

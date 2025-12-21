@@ -1,18 +1,12 @@
 import styles from './SliderCardTertiary.module.scss';
-import CardTertiaryImage from '../../assets/images/card-tertiary-image.jpg';
 import { Typography } from '@/shared/ui';
+import { SliderCardTertiaryType } from '@/shared/types';
 
-interface SliderCardTertiaryProps {
-  id?: number;
-  title?: string;
-  text?: string;
-}
-
-export const SliderCardTertiary = ({ title, text }: SliderCardTertiaryProps) => {
+export const SliderCardTertiary = ({ image, title, text }: SliderCardTertiaryType) => {
   return (
     <div className={styles['card']}>
       <div className={styles['card__image']}>
-        <img src={CardTertiaryImage} alt='img' />
+        <img src={image} alt='img' />
       </div>
       {title && (
         <Typography color='gray-950' variant='h4' weight='semibold' align='center' className={styles['card__title']}>

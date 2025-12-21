@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 
-export type ButtonType = 'details' | 'showMore' | 'readMore' | 'goHome' | 'nav';
+export type ButtonType = 'details' | 'showMore' | 'readMore' | 'goHome' | 'nav' | 'navItem' | 'status';
 
 export interface ButtonProps {
   type: ButtonType;

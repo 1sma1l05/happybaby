@@ -1,3 +1,5 @@
+import { IconFacebook, IconInstagram, IconTelegram, IconTikTok, IconWhatsapp } from '../assets';
+
 export const paths = {
   home: '/',
   about: '/about',
@@ -38,5 +40,28 @@ export const headerNav = [
     id: 4,
     title: 'Галерея',
     to: paths.gallery,
+  },
+];
+
+export const socials = [
+  {
+    id: 0,
+    Icon: IconInstagram,
+  },
+  {
+    id: 1,
+    Icon: IconTikTok,
+  },
+  {
+    id: 2,
+    Icon: IconWhatsapp,
+  },
+  {
+    id: 3,
+    Icon: IconFacebook,
+  },
+  {
+    id: 4,
+    Icon: IconTelegram,
   },
 ];
