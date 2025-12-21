@@ -242,3 +242,16 @@
 .none {
   text-transform: none;
 }
+
+// Status
+.done {
+  color: var(--color-green);
+}
+
+.planned {
+  color: var(--color-dark-yellow);
+}
+
+.in_progress {
+  color: var(--color-orange);
+}

@@ -1,5 +1,5 @@
-import { type FC, type ReactNode, type JSX } from 'react';
 import styles from './Typography.module.scss';
+import { type FC, type ReactNode, type JSX } from 'react';
 import classNames from 'classnames';
 import { useNavigate } from 'react-router-dom';
 import type { TypographyProps, TypographyVariant } from '../types/types';
@@ -11,11 +11,12 @@ export const Typography: FC<TypographyProps> = ({
   align = 'left',
   transform = 'none',
   truncate,
+  status,
   style,
   onClick,
   onNavigate,
   children,
-  className
+  className,
 }) => {
   const navigate = useNavigate();
 
@@ -27,7 +28,7 @@ export const Typography: FC<TypographyProps> = ({
     h5: 'h5',
     bodyText: 'p',
     text1: 'p',
-    text2: 'p'
+    text2: 'p',
   };
 
   const classNamedGenerated = classNames(
@@ -36,7 +37,8 @@ export const Typography: FC<TypographyProps> = ({
     color && styles[color],
     transform && styles[transform],
     align && styles[align],
-    className
+    status && styles[status],
+    className,
   );
 
   const TagName = Tags[variant] || 'p';
@@ -57,7 +59,7 @@ export const Typography: FC<TypographyProps> = ({
   };
 
   return (
-    <TagName onClick={onClickFunc} className={classNamedGenerated} style={style}>
+    <TagName onClick={onClickFunc} style={style} className={classNamedGenerated}>
       {truncate ? truncateString(children, truncate) : children}
     </TagName>
   );

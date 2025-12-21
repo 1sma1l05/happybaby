@@ -1,0 +1,26 @@
+.projects-hero__block {
+  position: absolute;
+  right: 0;
+  top: 104px;
+
+  @include maxWidthTablet {
+    display: none;
+  }
+
+  &-image {
+    width: 792px;
+    height: 542px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      border-bottom-left-radius: 35px;
+      object-fit: cover;
+    }
+  }
+
+  &-text {
+    max-width: 712px;
+    margin-top: 32px;
+  }
+}

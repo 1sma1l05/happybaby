@@ -1,8 +1,7 @@
 import styles from './MainLayout.module.scss';
 import { Outlet } from 'react-router-dom';
 import { Suspense, useEffect, useState } from 'react';
-import { Footer, Header } from '@/modules';
-import { DonateDetailsModal, DonateWidget } from '@/shared/ui';
+import { DonateDetailsModal, DonateWidget, Footer, Header } from '@/components';
 
 export const MainLayout = () => {
   const [modal, setModal] = useState(false);
@@ -21,7 +20,7 @@ export const MainLayout = () => {
 
   return (
     <div className={styles.layout}>
-      {/* <DonateWidget toggleModal={toggleModal} /> */}
+      <DonateWidget toggleModal={toggleModal} />
       <Header toggleModal={toggleModal} />
       <div className={styles.layout__content}>
         <Suspense fallback={<div>Loading...</div>}>
@@ -29,7 +28,7 @@ export const MainLayout = () => {
         </Suspense>
       </div>
       <Footer />
-      {/* {modal && <DonateDetailsModal toggleModal={toggleModal} />} */}
+      {modal && <DonateDetailsModal toggleModal={toggleModal} />}
     </div>
   );
 };

@@ -1,0 +1,56 @@
+.project-details-hero {
+  background-image: url('https://lasalute-clinic.ru/assets/cache_image/assets/gallery/6/414_1180x740_bdb.jpg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 100%;
+  display: flex;
+  align-items: end;
+  height: 860px;
+  padding-bottom: 93px;
+
+  @include maxWidthTablet {
+    height: 460px;
+    padding-bottom: 41px;
+  }
+
+  @include maxWidthMobile {
+    height: 600px;
+    padding-bottom: 129px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__subtitle {
+    color: var(--color-secondary);
+  }
+
+  &__title {
+    color: var(--color-secondary);
+    margin-top: 12px;
+
+    @include maxWidthTablet {
+      margin-top: 8px;
+    }
+
+    @include maxWidthMobile {
+      margin-top: 4px;
+    }
+  }
+
+  &__text {
+    color: var(--color-secondary);
+    margin-top: 16px;
+
+    @include maxWidthTablet {
+      margin-top: 8px;
+    }
+
+    @include maxWidthMobile {
+      margin-top: 4px;
+    }
+  }
+}

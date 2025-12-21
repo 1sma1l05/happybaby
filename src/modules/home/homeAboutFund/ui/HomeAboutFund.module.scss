@@ -1,0 +1,39 @@
+.about-fund {
+  @include minWidthDesktop {
+    margin-top: 75px;
+  }
+
+  @include maxWidthTablet {
+    margin-top: 45px;
+  }
+
+  @include maxWidthMobile {
+    margin-top: 65px;
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+
+    @include maxWidthMobile {
+      align-items: center;
+    }
+  }
+
+  &__button {
+    @include minWidthDesktop {
+      width: 308px;
+      margin-top: 40px;
+    }
+
+    @include maxWidthTablet {
+      width: 205px;
+      margin-top: 16px;
+    }
+
+    @include maxWidthTablet {
+      width: 272px;
+      margin-top: 24px;
+    }
+  }
+}

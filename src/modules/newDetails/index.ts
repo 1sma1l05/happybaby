@@ -1,1 +1,0 @@
-export { NewsDetailsPage } from './pages/NewsDetailsPage';
