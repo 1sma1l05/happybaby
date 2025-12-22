@@ -4,6 +4,6 @@ include:
     file: '.gitlab-ci.yml'
 
 variables:
-  PROJECT_NAME: "abiyir"
-  DIR_NAME: "abiyir"
+  PROJECT_NAME: "happybaby"
+  DIR_NAME: "happybaby"
   DIRECTION: "frontend"
