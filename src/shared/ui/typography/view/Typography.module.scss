@@ -1,0 +1,257 @@
+.h1 {
+  font-size: 56px;
+
+  @include maxWidthTablet {
+    font-size: 36px;
+  }
+
+  @include maxWidthMobile {
+    font-size: 26px;
+  }
+
+  &--bold {
+    font-weight: 700;
+    line-height: 140%;
+  }
+
+  &--semibold {
+    font-weight: 600;
+    line-height: 120%;
+  }
+}
+
+.h2 {
+  font-size: 48px;
+  line-height: 120%;
+
+  @include maxWidthTablet {
+    font-size: 28px;
+  }
+
+  @include maxWidthMobile {
+    font-size: 22px;
+  }
+
+  &--bold {
+    font-weight: 700;
+  }
+
+  &--semibold {
+    font-weight: 600;
+  }
+}
+
+.h3 {
+  font-size: 38px;
+  line-height: 120%;
+
+  @include maxWidthTablet {
+    font-size: 24px;
+  }
+
+  @include maxWidthMobile {
+    font-size: 20px;
+  }
+
+  &--bold {
+    font-weight: 700;
+  }
+
+  &--semibold {
+    font-weight: 600;
+
+    @include maxWidthTablet {
+      line-height: 140%;
+    }
+
+    @include maxWidthMobile {
+      line-height: 120%;
+    }
+  }
+}
+
+.h4 {
+  font-size: 20px;
+  line-height: 140%;
+
+  @include maxWidthMobile {
+    font-size: 18px;
+  }
+
+  &--bold {
+    font-weight: 700;
+
+    @include maxWidthMobile {
+      line-height: 120%;
+    }
+  }
+
+  &--semibold {
+    font-weight: 600;
+
+    @include maxWidthMobile {
+      line-height: 120%;
+    }
+  }
+
+  &--medium {
+    font-weight: 500;
+
+    @include maxWidthTablet {
+      line-height: 120%;
+    }
+  }
+
+  &--regular {
+    font-weight: 400;
+    line-height: 120%;
+  }
+}
+
+.h5 {
+  font-size: 18px;
+  line-height: 120%;
+
+  @include maxWidthMobile {
+    line-height: 140%;
+  }
+
+  &--bold {
+    font-weight: 700;
+  }
+
+  &--semibold {
+    font-weight: 600;
+  }
+
+  &--medium {
+    font-weight: 500;
+  }
+
+  &--regular {
+    font-weight: 400;
+    line-height: 160%;
+
+    @include maxWidthMobile {
+      line-height: 140%;
+    }
+  }
+}
+
+.bodyText {
+  font-size: 16px;
+
+  &--bold {
+    font-weight: 700;
+    line-height: 120%;
+  }
+
+  &--semibold {
+    font-weight: 600;
+    line-height: 140%;
+
+    @include maxWidthMobile {
+      line-height: 120%;
+    }
+  }
+
+  &--medium {
+    font-weight: 500;
+    line-height: 120%;
+  }
+
+  &--regular {
+    font-weight: 400;
+    line-height: 140%;
+
+    @include maxWidthMobile {
+      line-height: 120%;
+    }
+  }
+}
+
+.text1 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 120%;
+  font-family: var(--font-family-secondary);
+
+  @include maxWidthTablet {
+    font-size: 28px;
+  }
+
+  @include maxWidthMobile {
+    font-size: 26px;
+  }
+}
+
+.text2 {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 120%;
+  font-family: var(--font-family-accent);
+}
+
+// Color
+.gray-300 {
+  color: var(--color-gray-300);
+}
+
+.gray-950 {
+  color: var(--color-gray-950);
+}
+
+.brown-45 {
+  color: var(--color-brown-45);
+}
+
+.brown {
+  color: var(--color-brown);
+}
+
+.white-100 {
+  color: var(--color-white);
+}
+
+// Align
+.left {
+  text-align: left;
+}
+
+.center {
+  text-align: center;
+}
+
+.right {
+  text-align: right;
+}
+
+// Transform
+.uppercase {
+  text-transform: uppercase;
+}
+
+.lowercase {
+  text-transform: lowercase;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.none {
+  text-transform: none;
+}
+
+// Status
+.done {
+  color: var(--color-green);
+}
+
+.planned {
+  color: var(--color-dark-yellow);
+}
+
+.in_progress {
+  color: var(--color-orange);
+}

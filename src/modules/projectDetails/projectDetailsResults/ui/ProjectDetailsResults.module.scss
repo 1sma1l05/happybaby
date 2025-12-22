@@ -1,0 +1,14 @@
+.project-details-results {
+  &__texts {
+    display: flex;
+    flex-direction: column;
+    max-width: 847px;
+    gap: 24px;
+    margin-top: 24px;
+
+    @include maxWidthTablet {
+      margin-top: 16px;
+      gap: 16px;
+    }
+  }
+}

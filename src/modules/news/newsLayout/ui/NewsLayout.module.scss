@@ -1,0 +1,26 @@
+.news-layout {
+  &__nav-items {
+    display: flex;
+    gap: 60px;
+
+    @include maxWidthTablet {
+      gap: 40px;
+    }
+
+    @include maxWidthMobile {
+      gap: 16px;
+    }
+  }
+
+  &__outlet {
+    margin-top: 56px;
+
+    @include maxWidthTablet {
+      margin-top: 88px;
+    }
+
+    @include maxWidthMobile {
+      margin-top: 29px;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+.related-projects {
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    & button {
+      margin-left: auto;
+
+      @include maxWidthMobile {
+        margin-top: 8px;
+      }
+    }
+
+    @include SectionTitle;
+  }
+}

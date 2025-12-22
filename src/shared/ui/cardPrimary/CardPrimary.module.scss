@@ -1,0 +1,60 @@
+.card-primary {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    transform: scale(1.01, 1.01);
+  }
+
+  @include maxWidthMobile {
+    padding: 10px 0;
+  }
+
+  &__image {
+    width: 100%;
+    height: 325px;
+
+    @include maxWidthTablet {
+      height: 35.807vw;
+    }
+
+    @include maxWidthMobile {
+      height: 69.333vw;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__title {
+    margin-top: 14px;
+
+    @include maxWidthMobile {
+      margin-top: 8px;
+    }
+  }
+
+  &__text {
+    opacity: 70%;
+    margin-top: 14px;
+
+    @include maxWidthMobile {
+      margin-top: 4px;
+    }
+  }
+
+  &__button {
+    margin-top: 12px;
+
+    @include maxWidthMobile {
+      width: 272px;
+      margin: 8px auto 0;
+    }
+  }
+}
