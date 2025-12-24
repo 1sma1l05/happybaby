@@ -5,7 +5,7 @@ services:
       context: ../../../
       dockerfile: devops/Dockerfile
     volumes:
-      # - ../../:/opt/services/happybaby/happybaby_frontend
+      - ../../../logs:/root/.npm
       - ../../../dist:/opt/services/happybaby/happybaby_frontend/dist
     env_file:
       - ../../../.env
