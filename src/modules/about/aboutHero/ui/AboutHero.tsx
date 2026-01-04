@@ -1,21 +1,22 @@
 import styles from './AboutHero.module.scss';
+import { HeroWrapper } from '@/components';
 import { useAboutHero } from '../model';
-import { Container, Typography } from '@/shared/ui';
+import aboutHeroBackground from '@/shared/assets/images/about-hero-background.jpg';
+import { Typography } from '@/shared/ui';
 
 export const AboutHero = () => {
-  const { media_item, title, subtitle } = useAboutHero();
+  const { aboutHeroData } = useAboutHero();
+  
   return (
-    <section className={styles['about-hero']} style={{ backgroundImage: `url(${media_item})` }}>
-      <Container>
-        <div className={styles['about-hero__content']}>
-          <Typography color='white-100' variant='h1' weight='bold'>
-            {title}
-          </Typography>
-          <Typography color='white-100' variant='h5' weight='regular' className={styles['about-home__description']}>
-            {subtitle}
-          </Typography>
-        </div>
-      </Container>
-    </section>
-  );
+    <HeroWrapper type='primary' background={aboutHeroData.cover ? aboutHeroData.cover : aboutHeroBackground}>
+      <div className={styles['home-hero__content']}>
+        <Typography color='white-100' variant='h1' weight='bold' className={styles['home-hero__title']}>
+          {aboutHeroData.name_ru}
+        </Typography>
+        <Typography color='white-100' variant='h5' weight='regular' className={styles['home-hero__subtitle']}>
+          {aboutHeroData.description_ru}
+        </Typography>
+      </div>
+    </HeroWrapper>
+  )
 };

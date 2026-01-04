@@ -3,10 +3,15 @@ import { usePartners } from '../../model';
 import { SliderSecondary } from '@/components';
 
 export const PartnersItems = () => {
-  const { partnersItems, isMobile, isTablet } = usePartners();
+  const { partners, isMobile, isTablet } = usePartners();
+
+  const sortedPartners = [...partners].sort(
+    (a, b) => a.order - b.order
+  );
+
   return (
     <SliderSecondary slidesToShow={isMobile ? 1 : isTablet ? 2 : 4} centerPadding='60px'>
-      {partnersItems.map((item) => (
+      {sortedPartners.map((item) => (
         <PartnersItem key={item.id} partnersItem={item} />
       ))}
     </SliderSecondary>

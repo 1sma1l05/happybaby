@@ -1,7 +1,8 @@
 .button {
   transition: 0.2s;
 
-  &--details {
+  &--details,
+  &--donate {
     color: var(--color-brown);
     background-color: var(--color-primary);
     border-top-right-radius: 35px;

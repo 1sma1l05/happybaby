@@ -2,4 +2,4 @@ export { AboutEmployees } from './aboutEmployees/ui/AboutEmployees';
 export { AboutFoundationDocuments } from './aboutFoundationDocuments/ui/AboutFoundationDocuments';
 export { AboutHero } from './aboutHero/ui/AboutHero';
 export { AboutMediaContacts } from './aboutMediaContacts/ui/AboutMediaContacts';
-export { AboutOurStory } from './aboutOurStory/ui/AboutOurStory';
+export { AboutFundItems } from './aboutFundItems/ui/AboutFundItems';

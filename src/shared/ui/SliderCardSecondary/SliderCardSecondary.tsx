@@ -2,7 +2,7 @@ import styles from './SliderCardSecondary.module.scss';
 import { Typography } from '../typography/view/Typography';
 import { SliderCardSecondaryType } from '@/shared/types';
 
-export const SliderCardSecondary = ({ title, logo }: SliderCardSecondaryType) => {
+export const SliderCardSecondary = ({ logo, title }: SliderCardSecondaryType) => {
   return (
     <div className={styles['slider-card']}>
       <div className={styles['slider-card__img']}>

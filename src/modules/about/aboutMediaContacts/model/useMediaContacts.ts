@@ -1,6 +1,8 @@
+import { useTranslation } from 'react-i18next';
 import { fakeDataMediaContacts } from './fakeData';
 
 export const useMediaContacts = () => {
   const data = fakeDataMediaContacts;
-  return { ...data };
+  const { t } = useTranslation();
+  return { ...data, t };
 };

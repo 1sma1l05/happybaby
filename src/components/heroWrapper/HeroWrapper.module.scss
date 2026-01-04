@@ -1,0 +1,40 @@
+.hero {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  width: 100%;
+
+  &--primary {
+    height: 860px;
+    padding-bottom: 80px;
+
+    @include maxWidthTablet {
+      height: 460px;
+      padding-bottom: 40px;
+    }
+
+    @include maxWidthMobile {
+      height: 600px;
+      justify-content: center;
+    }
+  }
+
+  &--secondary {
+    height: 418px;
+    padding-bottom: 60px;
+
+    @include maxWidthTablet {
+      height: 338px;
+      padding-bottom: 47px;
+    }
+
+    @include maxWidthMobile {
+      height: 600px;
+      justify-content: center;
+    }
+  }
+}

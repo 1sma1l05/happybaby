@@ -1,0 +1,31 @@
+.social-icons {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+
+    @include maxWidthTablet {
+        gap: 14px;
+    }
+
+    @include maxWidthMobile {
+        margin-top: 20px;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+
+        @include maxWidthTablet {
+            width: 30px;
+            height: 30px;
+        }
+
+        @include maxWidthMobile {
+            width: 32px;
+            height: 32px;
+        }
+    }
+}

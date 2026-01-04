@@ -2,7 +2,7 @@ import { HeroData } from '@/shared/types';
 import aboutHero from '@/shared/assets/images/about-hero-background.jpg';
 
 export const fakeDataAboutHero: HeroData = {
-  id: 1,
+  id: 0,
   media_item: aboutHero,
   title: 'About US',
   subtitle:

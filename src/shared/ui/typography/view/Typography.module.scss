@@ -105,6 +105,10 @@
   &--regular {
     font-weight: 400;
     line-height: 120%;
+
+    @include maxWidthMobile {
+      line-height: 160%;
+    }
   }
 }
 
@@ -140,33 +144,22 @@
 
 .bodyText {
   font-size: 16px;
+  line-height: 140%;
 
   &--bold {
     font-weight: 700;
-    line-height: 120%;
   }
 
   &--semibold {
     font-weight: 600;
-    line-height: 140%;
-
-    @include maxWidthMobile {
-      line-height: 120%;
-    }
   }
 
   &--medium {
     font-weight: 500;
-    line-height: 120%;
   }
 
   &--regular {
     font-weight: 400;
-    line-height: 140%;
-
-    @include maxWidthMobile {
-      line-height: 120%;
-    }
   }
 }
 
@@ -190,6 +183,14 @@
   font-weight: 400;
   line-height: 120%;
   font-family: var(--font-family-accent);
+
+  @include maxWidthTablet {
+    font-size: 14px;
+  }
+
+  @include maxWidthMobile {
+    font-size: 16px;
+  }
 }
 
 // Color

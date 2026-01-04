@@ -14,7 +14,7 @@ export interface SliderSecondaryProps {
   className?: string;
 }
 
-export const SliderSecondary: FC<SliderSecondaryProps> = ({ children, className, slidesToShow, centerPadding }) => {
+export const SliderSecondary: FC<SliderSecondaryProps> = ({ children, className, slidesToShow = 1, centerPadding = '0px' }) => {
   const isMobile = useMediaQuery(breakpoints.mobile);
 
   const settingsMobile = {

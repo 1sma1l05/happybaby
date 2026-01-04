@@ -3,12 +3,14 @@ import { FC } from 'react';
 import { IconCancelCircle, IconCopy, MainLogo } from '@/shared/assets';
 import logoOptima from '@/shared/assets/logos/LogoOptima.png';
 import { Typography } from '@/shared/ui';
+import { useTranslation } from 'react-i18next';
 
 interface DonateDetailsModalProps {
   toggleModal?: () => void;
 }
 
 export const DonateDetailsModal: FC<DonateDetailsModalProps> = ({ toggleModal }) => {
+  const { t } = useTranslation();
   return (
     <div className={styles['modal-background']} onClick={toggleModal}>
       <div className={styles['modal']} onClick={(e) => e.stopPropagation()}>
@@ -18,11 +20,11 @@ export const DonateDetailsModal: FC<DonateDetailsModalProps> = ({ toggleModal })
         </div>
         <div className={styles['modal__content']}>
           <img src={logoOptima} alt='img' className={styles['modal__logo-bank']} />
-          <Typography variant='h3' weight='bold'>
-            Ваше участие
+          <Typography variant='h3' weight='bold' style={{ whiteSpace: 'nowrap' }}>
+            {t('donate.yourParticipation')}
           </Typography>
           <Typography variant='h5' weight='medium'>
-            Кого-то сбережет
+            {t('donate.impact')}
           </Typography>
         </div>
         <div className={styles['modal__qr']}></div>

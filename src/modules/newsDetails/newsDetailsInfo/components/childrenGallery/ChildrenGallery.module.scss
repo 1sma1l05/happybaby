@@ -1,0 +1,16 @@
+.children-gallery {
+    display: flex;
+    flex-direction: column;
+    max-width: 956px;
+    width: 66.389vw;
+
+    @include maxWidthTablet {
+        width: 55.6vw;
+        max-width: 100%;
+        flex-shrink: 0;
+    }
+
+    @include maxWidthMobile {
+        width: 100%;
+    }
+}

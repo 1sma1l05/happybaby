@@ -1,14 +1,19 @@
 import styles from './AboutFundItems.module.scss';
 import { AboutFundItem } from './AboutFundItem';
-import { useAboutFund } from '../../model';
+import { useHomeAboutFund } from '../../model';
+import aboutFundImageFirst from '@/shared/assets/images/about-fund__img-first.jpg';
+import aboutFundImageSecond from '@/shared/assets/images/about-fund__img-second.jpg';
+import aboutFundImageThird from '@/shared/assets/images/about-fund__img-third.jpg';
+import aboutFundImageFourth from '@/shared/assets/images/about-fund__img-fourth.jpg';
 
 export const AboutFundItems = () => {
-  const { aboutFundItems } = useAboutFund();
+  const { aboutFundItems } = useHomeAboutFund();
+
   return (
     <div className={styles['about-fund__items']}>
-      {aboutFundItems.map((item) => (
-        <AboutFundItem {...item} />
-      ))}
+      <AboutFundItem aboutFundItem={aboutFundItems.aboutFund} slug='about-fund' fallbackImages={[aboutFundImageFirst]} />
+      <AboutFundItem aboutFundItem={aboutFundItems.mission} slug='mission' fallbackImages={[aboutFundImageSecond]} />
+      <AboutFundItem aboutFundItem={aboutFundItems.goals} slug='goals' fallbackImages={[aboutFundImageThird, aboutFundImageFourth]} />
     </div>
   );
 };

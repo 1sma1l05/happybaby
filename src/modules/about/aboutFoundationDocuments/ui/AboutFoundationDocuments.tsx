@@ -5,11 +5,12 @@ import { DownloadList } from '@/components';
 
 export const AboutFoundationDocuments = () => {
   const { foundationDocumentsItems } = useFoundationDocuments();
+  const { t } = useFoundationDocuments();
   return (
     <section className={styles['foundation-documents']}>
       <Container className={styles['foundation-documents__container']}>
         <Typography color='brown' variant='h2' weight='bold' className={styles['foundation-documents__title']}>
-          Учредительные документы фонда
+          {t('about.foundingDocuments')}
         </Typography>
         <DownloadList downloadList={foundationDocumentsItems} />
       </Container>

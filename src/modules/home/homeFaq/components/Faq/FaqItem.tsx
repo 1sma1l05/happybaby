@@ -1,12 +1,21 @@
 import styles from './Faq.module.scss';
-import { FaqItemType } from '../../model';
 import classNames from 'classnames';
 import { useState } from 'react';
 import { Typography } from '@/shared/ui';
 import { IconCircleArrow } from '@/shared/assets';
+import { FaqItemType } from '../../model/types';
+import { useFaq } from '../../model';
 
-export const FaqItem = ({ answer, question }: FaqItemType) => {
+interface FaqItemProps {
+  faqItem: FaqItemType;
+}
+
+export const FaqItem = ({ faqItem }: FaqItemProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const { tField } = useFaq();
+  const question = tField(faqItem, 'question');
+  const answer = tField(faqItem, 'answer');
+
   return (
     <li className={styles['faq__item']}>
       <div className={styles['faq__question']}>

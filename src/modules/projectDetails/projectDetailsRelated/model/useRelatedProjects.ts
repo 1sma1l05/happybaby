@@ -1,6 +1,8 @@
+import { useTranslation } from 'react-i18next';
 import { fakeDataRelatedProjects } from './fakeData';
 
 export const useRelatedProjects = () => {
   const data = fakeDataRelatedProjects;
-  return { data };
+  const { t } = useTranslation();
+  return { data, t };
 };

@@ -29,13 +29,13 @@
       flex-direction: column;
     }
 
-    &--1 {
+    &--mission {
       @include minWidthDesktop {
         flex-direction: row-reverse;
       }
     }
 
-    &--2 {
+    &--goals {
       @include minWidthDesktop {
         gap: 62px;
       }

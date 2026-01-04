@@ -1,12 +1,14 @@
+import { useTranslation } from 'react-i18next';
 import styles from './ProjectDetailsResults.module.scss';
 import { Container, Typography } from '@/shared/ui';
 
 export const ProjectDetailsResults = () => {
+  const { t } = useTranslation();
   return (
     <section className={styles['project-details-results']}>
       <Container>
         <Typography color='brown' variant='h4' weight='semibold' align='left'>
-          Результаты
+          {t('projectDetails.results')}
         </Typography>
         <div className={styles['project-details-results__texts']}>
           <Typography color='gray-950' variant='h5' weight='regular'>

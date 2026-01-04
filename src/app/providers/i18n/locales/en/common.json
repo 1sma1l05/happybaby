@@ -1,0 +1,32 @@
+{
+    "navPages": {
+        "aboutFund": "About the Fund",
+        "projects": "Projects",
+        "news": "News",
+        "reports": "Reports",
+        "gallery": "Gallery"
+    },
+    "button": {
+        "donate": "Donate",
+        "details": "Details",
+        "showMore": "Show More",
+        "readMore": "Read More",
+        "goHome": "Go Home"
+    },
+    "donate": {
+        "donateWidget": "Donate",
+        "yourParticipation": "Your Participation",
+        "impact": "Will Save Someone"
+    },
+    "main": {
+        "keyProgramsTitle": "Key Programs",
+        "partnersTitle": "Partners",
+        "faqTitle": "Frequently Asked Questions"
+    },
+    "footer": {
+        "siteMap": "Site Map",
+        "contacts": "Contacts",
+        "ourDetails": "Our Details",
+        "copyright": "© 2025. All rights reserved. Privacy Policy."
+    }
+}

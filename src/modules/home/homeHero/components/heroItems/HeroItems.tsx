@@ -3,11 +3,11 @@ import { HeroItem } from './HeroItem';
 import { useHero } from '../../model';
 
 export const HeroItems = () => {
-  const { heroItems } = useHero();
+  const { heroItemsData } = useHero();
   return (
     <div className={styles.hero__items}>
-      {heroItems.map((item, idx) => (
-        <HeroItem key={idx} heroItem={item} idx={idx} heroItemsLength={heroItems.length} />
+      {heroItemsData.map((item, idx) => (
+        <HeroItem key={idx} heroItem={item} idx={idx} heroItemsLength={heroItemsData.length} />
       ))}
     </div>
   );

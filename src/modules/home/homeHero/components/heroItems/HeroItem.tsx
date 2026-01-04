@@ -1,7 +1,7 @@
 import styles from './HeroItems.module.scss';
-import { HeroItemType } from '../../model';
 import classNames from 'classnames';
 import { Typography } from '@/shared/ui';
+import type { HeroItemType } from '../../model';
 
 interface HeroItemProps {
   heroItem: HeroItemType;

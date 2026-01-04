@@ -1,0 +1,32 @@
+{
+    "navPages": {
+        "aboutFund": "О фонде",
+        "projects": "Проекты",
+        "news": "Новости",
+        "reports": "Отчеты",
+        "gallery": "Галерея"
+    },
+    "button": {
+        "donate": "Пожертвовать",
+        "details": "Подробнее",
+        "showMore": "Показать больше",
+        "readMore": "Читать больше",
+        "goHome": "Вернуться на главную"
+    },
+    "donate": {
+        "donateWidget": "Пожертвовать",
+        "yourParticipation": "Ваше участие",
+        "impact": "Кого-то сбережет"
+    },
+    "main": {
+        "keyProgramsTitle": "Ключевые программы",
+        "partnersTitle": "Партнеры",
+        "faqTitle": "Часто задаваемые вопросы"
+    },
+    "footer": {
+        "siteMap": "Карта сайта",
+        "contacts": "Контакты",
+        "ourDetails": "Наши реквизиты",
+        "copyright": "© 2025. Все права защищены. Политика конфиденциальности."
+    }
+}

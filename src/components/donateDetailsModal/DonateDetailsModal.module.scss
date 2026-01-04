@@ -14,11 +14,18 @@
 
 .modal {
   width: 366px;
-  height: 661px;
+  max-height: 682px;
+  height: 100%;
   background-color: var(--color-secondary);
   border-radius: 35px;
   cursor: auto;
   padding: 25px 23px 30px;
+
+  @include maxWidthTablet {
+    width: 280px;
+    max-height: 578px;
+    padding: 20px;
+  }
 
   &__main-logo {
     width: 133px;
@@ -56,12 +63,20 @@
     background-color: var(--color-gray-300);
     border-radius: 15px;
     margin-top: 21px;
+
+    @include maxWidthTablet {
+      height: 270px;
+    }
+
+    @include maxWidthTablet {
+      margin-top: 15px;
+    }
   }
 
   &__details {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     margin-top: 10px;
   }
 

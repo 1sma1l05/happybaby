@@ -1,14 +1,18 @@
 import { useMediaQuery, breakpoints } from '@/shared/lib';
-import { fakeDataPartners } from './fakeData';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import { getPartners } from '../api';
+import { useLocalized } from '@/shared/lib/i18n/useLocalized';
 
 export const usePartners = () => {
+  const { data } = useSuspenseQuery({
+    queryKey: ['partners'],
+    queryFn: getPartners
+  })
   const isMobile = useMediaQuery(breakpoints.mobile);
   const isTablet = useMediaQuery(breakpoints.tablet);
-  const data = fakeDataPartners;
+  const { tField } = useLocalized();
+  const { t } = useTranslation();
 
-  return {
-    partnersItems: data,
-    isMobile,
-    isTablet,
-  };
+  return { partners: data, isMobile, isTablet, tField, t };
 };

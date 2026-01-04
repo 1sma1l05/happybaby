@@ -1,4 +1,5 @@
 import { IconFacebook, IconInstagram, IconTelegram, IconTikTok, IconWhatsapp } from '../assets';
+import { SocialItem } from '../types';
 
 export const paths = {
   home: '/',
@@ -18,32 +19,32 @@ export const paths = {
 export const headerNav = [
   {
     id: 0,
-    title: 'О фонде',
+    title: 'navPages.aboutFund',
     to: paths.about,
   },
   {
     id: 1,
-    title: 'Проекты',
+    title: 'navPages.projects',
     to: paths.projects,
   },
   {
     id: 2,
-    title: 'Новости',
+    title: 'navPages.news',
     to: paths.news,
   },
   {
     id: 3,
-    title: 'Отчёты',
+    title: 'navPages.reports',
     to: paths.reports,
   },
   {
     id: 4,
-    title: 'Галерея',
+    title: 'navPages.gallery',
     to: paths.gallery,
   },
 ];
 
-export const socials = [
+export const socials: SocialItem[] = [
   {
     id: 0,
     Icon: IconInstagram,

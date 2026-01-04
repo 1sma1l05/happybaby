@@ -1,10 +1,13 @@
-import { PartnersItemType } from '../../model';
+import { Partner, usePartners } from '../../model';
 import { SliderCardSecondary } from '@/shared/ui';
 
 interface PartnersItemProps {
-  partnersItem: PartnersItemType;
+  partnersItem: Partner;
 }
 
 export const PartnersItem = ({ partnersItem }: PartnersItemProps) => {
-  return <SliderCardSecondary {...partnersItem} />;
+  const { tField } = usePartners();
+  const title = tField(partnersItem, 'title');
+  
+  return <SliderCardSecondary title={title} {...partnersItem} />;
 };

@@ -4,12 +4,12 @@ import { Container, Typography } from '@/shared/ui';
 import { IconCall, IconMail } from '@/shared/assets';
 
 export const AboutMediaContacts = () => {
-  const { name, email, phone } = useMediaContacts();
+  const { name, email, phone, t } = useMediaContacts();
   return (
     <section className={styles['media-contacts']}>
       <Container>
         <Typography color='brown' variant='h2' weight='semibold' className={styles['media-contacts__title']}>
-          Контакты для СМИ
+          {t('about.mediaContacts')}
         </Typography>
         <div className={styles['media-contacts__items']}>
           <div className={styles['media-contacts__item']}>
