@@ -1,9 +1,8 @@
-export type HeroData = {
-  page: string
-  name_ru: string
-  name_en: string
-  description_ru: string
-  description_en: string
-  cover: any
-  photos: string[]
-}
+export type HeroType = {
+  page: string;
+  name_ru: string;
+  name_en: string;
+  description_ru: string;
+  description_en: string;
+  cover: string | null;
+};

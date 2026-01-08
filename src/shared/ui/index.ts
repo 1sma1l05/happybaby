@@ -1,12 +1,11 @@
 export { BreadCrumbs } from './breadCrumbs/view/BreadCumbs';
 export { Button } from './button/view/Button';
-export { CardPrimary } from './cardPrimary/CardPrimary';
+export { ProjectsCard } from './projectsCard/ProjectsCard';
 export { CardSecondary } from './cardSecondary/CardSecondary';
 export { Container } from './container/view/Container';
-export { Loading } from './loading/view/Loading';
 export { SliderCardPrimary } from './SliderCardPrimary/SliderCardPrimary';
 export { SliderCardSecondary } from './SliderCardSecondary/SliderCardSecondary';
 export { SliderCardTertiary } from './SliderCardTertiary/SliderCardTertiary';
-export { Socials } from './socials/Socials';
 export { Typography } from './typography/view/Typography';
 export { DonateDetailsModal } from '../../components/donateDetailsModal/DonateDetailsModal';
+export { Carusel } from './Carusel/Carusel';

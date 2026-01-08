@@ -1,1 +1,0 @@
-export { getPartners } from './api';

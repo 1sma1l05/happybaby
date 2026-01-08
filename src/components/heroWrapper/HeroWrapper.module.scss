@@ -8,33 +8,82 @@
   justify-content: end;
   width: 100%;
 
-  &--primary {
-    height: 860px;
-    padding-bottom: 80px;
+  &-type {
+    &--primary {
+      height: 860px;
 
-    @include maxWidthTablet {
-      height: 460px;
-      padding-bottom: 40px;
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: linear-gradient(
+          359.9deg,
+          rgba(0, 0, 0, 0.468485) -3.65%,
+          rgba(0, 0, 0, 0.731602) -3.64%,
+          rgba(0, 0, 0, 0.526229) 30.47%,
+          rgba(0, 0, 0, 0.21) 46.59%,
+          rgba(0, 0, 0, 0) 55.21%
+        );
+      }
+
+      @include maxWidthTablet {
+        height: 460px;
+      }
+
+      @include maxWidthMobile {
+        height: 600px;
+        justify-content: center;
+      }
     }
 
-    @include maxWidthMobile {
-      height: 600px;
-      justify-content: center;
+    &--secondary {
+      height: 418px;
+      padding-bottom: 60px;
+
+      @include maxWidthTablet {
+        height: 338px;
+        padding-bottom: 47px;
+      }
+
+      @include maxWidthMobile {
+        height: 600px;
+        justify-content: center;
+      }
     }
   }
 
-  &--secondary {
-    height: 418px;
-    padding-bottom: 60px;
+  &-page {
+    &--home {
+      @include minWidthTablet {
+        padding-bottom: 87px;
+      }
 
-    @include maxWidthTablet {
-      height: 338px;
-      padding-bottom: 47px;
+      @include minWidthDesktop {
+        padding-bottom: 119px;
+      }
     }
 
-    @include maxWidthMobile {
-      height: 600px;
-      justify-content: center;
+    &--about {
+      @include minWidthTablet {
+        padding-bottom: 46.5px;
+      }
+
+      @include minWidthDesktop {
+        padding-bottom: 60px;
+      }
+    }
+
+    &--projects {
+      @include minWidthTablet {
+        padding-bottom: 40px;
+      }
+
+      @include minWidthDesktop {
+        padding-bottom: 198px;
+      }
     }
   }
 }

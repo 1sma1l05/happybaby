@@ -1,0 +1,27 @@
+.footer__sitemap {
+  display: flex;
+  flex-direction: column;
+
+  @include maxWidthMobile {
+    align-items: center;
+  }
+
+  &-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+
+    @include maxWidthTablet {
+      gap: 20px;
+    }
+
+    @include maxWidthMobile {
+      gap: 16px;
+    }
+
+    @include maxWidthMobile {
+      margin-top: 20px;
+    }
+  }
+}

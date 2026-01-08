@@ -1,0 +1,22 @@
+.footer {
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+    @include maxWidthMobile {
+      order: -2;
+    }
+  }
+
+  &__main-logo {
+    @include maxWidthMobile {
+      width: 100%;
+    }
+
+    circle,
+    path {
+      fill: var(--color-brown);
+    }
+  }
+}

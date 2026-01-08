@@ -1,0 +1,14 @@
+.about-hero {
+  &__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__description {
+    margin-top: 16px;
+
+    @include maxWidthMobile {
+      margin-top: 8px;
+    }
+  }
+}

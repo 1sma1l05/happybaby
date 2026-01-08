@@ -1,0 +1,1 @@
+export { getSocialMediaLinks } from './api';

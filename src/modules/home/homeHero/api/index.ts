@@ -1,1 +1,0 @@
-export { getHero } from './api';

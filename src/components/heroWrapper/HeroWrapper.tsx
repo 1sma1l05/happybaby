@@ -1,20 +1,19 @@
 import styles from './HeroWrapper.module.scss';
 import { ReactNode } from 'react';
-import { Container } from '@/shared/ui';
 import classNames from 'classnames';
+import { Container } from '@/shared/ui';
 
 interface HeroProps {
   background: string;
-  type: 'primary' | 'secondary';
+  heroType: 'primary' | 'secondary';
+  heroPage: 'home' | 'about' | 'projects' | 'projects-details' | 'news' | 'news-details' | 'reports' | 'gallery' | 'gallery-details';
   children: ReactNode;
 }
 
-export const HeroWrapper = ({ background, type, children }: HeroProps) => {
+export const HeroWrapper = ({ background, heroType, heroPage, children }: HeroProps) => {
   return (
-    <section className={classNames(styles['hero'], styles[`hero--${type}`])} style={{ backgroundImage: `url(${background})` }}>
-      <Container>
-        {children}
-      </Container>
+    <section className={classNames(styles['hero'], styles[`hero-type--${heroType}`], styles[`hero-page--${heroPage}`])} style={{ backgroundImage: `url(${background})` }}>
+      <Container>{children}</Container>
     </section>
   );
 };

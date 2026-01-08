@@ -1,12 +1,11 @@
 import styles from './Header.module.scss';
 import { MobileMenuModal } from '../mobileMenuModal/MobileMenuModal';
-import { useState } from 'react';
+import { LanguageSelect } from '../languageSelect/LanguageSelect';
 import { useNavigate } from 'react-router-dom';
-import { IconArrow, MainLogo } from '@/shared/assets';
+import { useTranslation } from 'react-i18next';
+import { MainLogo } from '@/shared/assets';
 import { Button, Container } from '@/shared/ui';
 import { headerNav } from '@/shared/consts/consts';
-import { LanguageSelect } from '../languageSelect/LanguageSelect';
-import { useTranslation } from 'react-i18next';
 
 interface HeaderProps {
   isMenuOpen: boolean;

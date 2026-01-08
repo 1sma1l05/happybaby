@@ -1,0 +1,1 @@
+export { getAboutHero } from './api';
