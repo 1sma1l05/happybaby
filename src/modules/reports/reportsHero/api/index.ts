@@ -1,0 +1,1 @@
+export { getReportsHero } from './api';

@@ -9,7 +9,7 @@ export const AboutEmployees = () => {
     <section className={styles['employees']}>
       <Container className={styles['employees__container']}>
         <Typography color='brown' variant='h2' weight='bold' align='center' className={styles['employees__title']}>
-          {t('about.employees')}
+          {t('about.team')}
         </Typography>
         <EmployeesItems />
       </Container>

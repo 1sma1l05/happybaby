@@ -4,13 +4,17 @@ import { IconCancelCircle, IconCopy, MainLogo } from '@/shared/assets';
 import logoOptima from '@/shared/assets/logos/LogoOptima.png';
 import { Typography } from '@/shared/ui';
 import { useTranslation } from 'react-i18next';
+import { useDonationInfo } from '@/modules/donationInfo/model';
+import { useDonateDetailsModal } from '../model';
+import checkMark from '@/shared/assets/images/checkmark.png';
 
 interface DonateDetailsModalProps {
   toggleModal?: () => void;
 }
 
 export const DonateDetailsModal: FC<DonateDetailsModalProps> = ({ toggleModal }) => {
-  const { t } = useTranslation();
+  const { t, founder_name, inn, current_account, qr_code, handleCopy, copiedField } = useDonateDetailsModal();
+
   return (
     <div className={styles['modal-background']} onClick={toggleModal}>
       <div className={styles['modal']} onClick={(e) => e.stopPropagation()}>
@@ -27,28 +31,42 @@ export const DonateDetailsModal: FC<DonateDetailsModalProps> = ({ toggleModal })
             {t('donate.impact')}
           </Typography>
         </div>
-        <div className={styles['modal__qr']}></div>
+        <div className={styles['modal__qr']}>
+          <img src={qr_code} alt="img" />
+        </div>
         <div className={styles['modal__details']}>
           <div className={styles['modal__item']}>
             <Typography variant='h5' weight='medium' className={styles['modal__item-text']}>
               PC :{' '}
               <Typography variant='bodyText' weight='regular'>
-                1091905638320138
+                {current_account}
               </Typography>
             </Typography>
-            <IconCopy />
+            {
+              copiedField === 'current_account' ? (
+                <img src={checkMark} alt="icon" className={styles.checkmark} />
+              ) : (
+                <IconCopy onClick={() => handleCopy(current_account, 'current_account')} />
+              )
+            }
           </div>
           <div className={styles['modal__item']}>
             <Typography variant='h5' weight='medium' className={styles['modal__item-text']}>
               ИНН :{' '}
               <Typography variant='bodyText' weight='regular'>
-                01902201910270
+                {inn}
               </Typography>
             </Typography>
-            <IconCopy />
+            {
+              copiedField === 'inn' ? (
+                <img src={checkMark} alt="icon" className={styles.checkmark} />
+              ) : (
+                <IconCopy onClick={() => handleCopy(inn, 'inn')} />
+              )
+            }
           </div>
           <Typography variant='bodyText' weight='regular'>
-            Асанбаев Руслан Табалдыевич
+            {founder_name}
           </Typography>
         </div>
       </div>

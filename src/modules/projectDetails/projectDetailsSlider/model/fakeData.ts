@@ -1,5 +1,5 @@
 import { SliderCardTertiaryType } from '@/shared/types';
-import Image from '@/shared/assets/images/card-tertiary-image.jpg';
+import Image from '@/shared/assets/images/about-hero-background.jpg';
 
 export const fakeDataProjectDetailsSlider: SliderCardTertiaryType[] = [
   {

@@ -23,6 +23,14 @@
         "partnersTitle": "Partners",
         "faqTitle": "Frequently Asked Questions"
     },
+    "about": {
+        "team": "Team",
+        "docs": "Founding documents of the fund",
+        "contacts": "Media contacts"
+    },
+    "projectDetails": {
+        "note": "Projects"
+    },
     "footer": {
         "siteMap": "Site Map",
         "contacts": "Contacts",

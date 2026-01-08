@@ -19,14 +19,12 @@
         right: 0;
         bottom: 0;
         left: 0;
-        background: linear-gradient(
-          359.9deg,
-          rgba(0, 0, 0, 0.468485) -3.65%,
-          rgba(0, 0, 0, 0.731602) -3.64%,
-          rgba(0, 0, 0, 0.526229) 30.47%,
-          rgba(0, 0, 0, 0.21) 46.59%,
-          rgba(0, 0, 0, 0) 55.21%
-        );
+        background: linear-gradient(359.9deg,
+            rgba(0, 0, 0, 0.468485) -3.65%,
+            rgba(0, 0, 0, 0.731602) -3.64%,
+            rgba(0, 0, 0, 0.526229) 30.47%,
+            rgba(0, 0, 0, 0.21) 46.59%,
+            rgba(0, 0, 0, 0) 55.21%);
       }
 
       @include maxWidthTablet {
@@ -42,6 +40,16 @@
     &--secondary {
       height: 418px;
       padding-bottom: 60px;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: linear-gradient(0.62deg, rgba(0, 0, 0, 0.468485) 0.65%, rgba(0, 0, 0, 0.731602) 0.66%, rgba(0, 0, 0, 0.526229) 32.35%, rgba(0, 0, 0, 0.21) 47.34%, rgba(0, 0, 0, 0) 55.35%);
+      }
 
       @include maxWidthTablet {
         height: 338px;
@@ -83,6 +91,16 @@
 
       @include minWidthDesktop {
         padding-bottom: 198px;
+      }
+    }
+
+    &--project-details {
+      @include minWidthTablet {
+        padding-bottom: 41px;
+      }
+
+      @include minWidthDesktop {
+        padding-bottom: 89px;
       }
     }
   }

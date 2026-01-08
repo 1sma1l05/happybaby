@@ -14,8 +14,10 @@ export const endpoints = {
     missionAndGoals: '/about_us/items/',
   },
   projects: {
-    hero: '/pages/projects/',
     projectsList: '/projects/',
+    projectsDetails: (slug: string) => `/projects/${slug}/`,
+    projectsDetailsMedia: (slug: string) => `/projects/${slug}/media/`,
+    projectsDetailsReports: (slug: string) => `/projects/${slug}/reports/`
   },
   footer: {
     contacts: '/contacts/address/',
@@ -27,4 +29,11 @@ export const endpoints = {
     donationInfo: '/contacts/donation-info/',
     socialMediaLinks: '/contacts/social-media-links/',
   },
+  pages: {
+    aboutUs: '/pages/about-us/',
+    projects: '/pages/projects/',
+    news: '/pages/news/',
+    docs: '/pages/docs',
+    gallery: '/pages/gallery/'
+  }
 };

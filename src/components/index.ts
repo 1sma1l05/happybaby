@@ -1,4 +1,4 @@
-export { DonateDetailsModal } from './donateDetailsModal/DonateDetailsModal';
+export { DonateDetailsModal } from './donateDetailsModal/ui/DonateDetailsModal';
 export { DonateWidget } from './donateWidget/DonateWidget';
 export { DownloadList } from './downloadList/DownloadList';
 export { Footer } from './footer/ui/Footer';

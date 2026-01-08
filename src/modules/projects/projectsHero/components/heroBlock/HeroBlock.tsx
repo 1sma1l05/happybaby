@@ -1,6 +1,6 @@
 import styles from './HeroBlock.module.scss';
-import { useProjectsHero } from '../../model';
 import { Typography } from '@/shared/ui';
+import { useProjectsHero } from '../../model';
 import projectsHeroBlock from '@/shared/assets/images/projects-hero-block.jpg';
 
 export const HeroBlock = () => {

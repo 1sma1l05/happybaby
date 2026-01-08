@@ -1,1 +1,1 @@
-export { ReportsPage } from '../../pages/reportsPage/ReportsPage';
+export { ReportsHero } from './reportsHero/ui/ReportsHero';

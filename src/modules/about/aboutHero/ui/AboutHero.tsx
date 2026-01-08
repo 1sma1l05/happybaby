@@ -1,16 +1,14 @@
 import styles from './AboutHero.module.scss';
-import { useAboutHero } from '../model';
 import { Typography } from '@/shared/ui';
 import { HeroWrapper } from '@/components';
-import aboutHeroBackground from '@/shared/assets/images/about-hero-background.jpg';
+import { useAboutHero } from '../model';
 
 export const AboutHero = () => {
-  const { aboutHero, name, description } = useAboutHero();
-
+  const { background, name, description } = useAboutHero();
   return (
-    <HeroWrapper heroType='primary' heroPage='about' background={aboutHero.cover ? aboutHero.cover : aboutHeroBackground}>
+    <HeroWrapper heroType='primary' heroPage='about' background={background}>
       <div className={styles['about-hero__content']}>
-        <Typography color='white-100' variant='h1' weight='bold' className={styles['about-hero__name']}>
+        <Typography color='white-100' variant='h1' weight='bold'>
           {name}
         </Typography>
         <Typography color='white-100' variant='h5' weight='regular' className={styles['about-hero__description']}>

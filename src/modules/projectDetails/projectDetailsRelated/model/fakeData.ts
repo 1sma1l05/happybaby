@@ -1,7 +1,7 @@
-import ProjectsItemImage from '@/shared/assets/images/projects-item-image.jpg';
-import { Project } from '@/shared/types';
+import ProjectsItemImage from '@/shared/assets/images/about-hero-background.jpg';
+// import { Project } from '@/shared/types';
 
-export const fakeDataRelatedProjects: Project[] = [
+export const fakeDataRelatedProjects = [
   {
     id: 0,
     image: ProjectsItemImage,

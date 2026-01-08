@@ -24,4 +24,13 @@
       margin-top: 20px;
     }
   }
+
+  &-item {
+    cursor: pointer;
+    transition: 0.2s;
+
+    &:hover {
+      color: blue;
+    }
+  }
 }

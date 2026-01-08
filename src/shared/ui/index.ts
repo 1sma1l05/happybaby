@@ -7,5 +7,5 @@ export { SliderCardPrimary } from './SliderCardPrimary/SliderCardPrimary';
 export { SliderCardSecondary } from './SliderCardSecondary/SliderCardSecondary';
 export { SliderCardTertiary } from './SliderCardTertiary/SliderCardTertiary';
 export { Typography } from './typography/view/Typography';
-export { DonateDetailsModal } from '../../components/donateDetailsModal/DonateDetailsModal';
+export { DonateDetailsModal } from '../../components/donateDetailsModal/ui/DonateDetailsModal';
 export { Carusel } from './Carusel/Carusel';

@@ -1,6 +1,6 @@
 import styles from './ProjectDetailsRelated.module.scss';
 import { useRelatedProjects } from '../model/useRelatedProjects';
-import { ProjectsList } from '@/modules/projects';
+// import { ProjectsList } from '@/modules/projects';
 import { Button, Container, Typography } from '@/shared/ui';
 
 export const ProjectDetailsRelated = () => {
@@ -14,7 +14,7 @@ export const ProjectDetailsRelated = () => {
           </Typography>
           <Button type='readMore' />
         </div>
-        <ProjectsList projects={data} />
+        {/* <ProjectsList projects={data} /> */}
       </Container>
     </section>
   );

@@ -1,22 +1,17 @@
+import { env } from '@/shared/config';
 import { useLocalized } from '@/shared/lib/i18n/useLocalized';
-
-const data = {
-  page: 'about-us',
-  name_ru: 'О нас',
-  name_en: 'About us',
-  description_ru: 'о нас',
-  description_en: 'about us',
-  cover: null,
-};
+import { getProjectsHero } from '../api';
+import projectsHeroBlock from '@/shared/assets/images/projects-hero-block.jpg';
+import { useSuspenseQuery } from '@tanstack/react-query';
 
 export const useProjectsHero = () => {
-  // const { data } = useSuspenseQuery({
-  //   queryKey: ['projects-hero'],
-  //   queryFn: getProjectsHero,
-  // });
+  const { data } = useSuspenseQuery({
+    queryKey: ['projectsHero'],
+    queryFn: getProjectsHero,
+  });
+  const background = data.cover ? env.MEDIA_BASE_URL + data.cover : projectsHeroBlock;
   const { tField } = useLocalized();
   const name = tField(data, 'name');
   const description = tField(data, 'description');
-
-  return { projectsHero: data, name, description };
+  return { background, name, description };
 };

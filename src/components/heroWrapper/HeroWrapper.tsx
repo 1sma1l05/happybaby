@@ -6,7 +6,7 @@ import { Container } from '@/shared/ui';
 interface HeroProps {
   background: string;
   heroType: 'primary' | 'secondary';
-  heroPage: 'home' | 'about' | 'projects' | 'projects-details' | 'news' | 'news-details' | 'reports' | 'gallery' | 'gallery-details';
+  heroPage: 'home' | 'about' | 'projects' | 'project-details' | 'news' | 'news-details' | 'reports' | 'gallery' | 'gallery-details';
   children: ReactNode;
 }
 

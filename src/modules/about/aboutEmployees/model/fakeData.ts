@@ -1,4 +1,4 @@
-import image from '@/shared/assets/images/card-tertiary-image.jpg';
+import image from '@/shared/assets/images/fake-map.jpg';
 import { SliderCardTertiaryType } from '@/shared/types';
 
 export const fakeDataEmployees: SliderCardTertiaryType[] = [

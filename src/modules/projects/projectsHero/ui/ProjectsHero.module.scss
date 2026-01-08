@@ -1,29 +1,7 @@
 .projects-hero {
   &__content {
     position: relative;
-    z-index: 2;
-
-    @include maxWidthTablet {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    @include maxWidthMobile {
-      gap: 8px;
-    }
-  }
-
-  &__name {
-    @include minWidthDesktop {
-      max-width: 802px;
-      position: relative;
-      z-index: 1;
-    }
-
-    @include maxWidthTablet {
-      max-width: 500px;
-    }
+    z-index: 1;
   }
 
   &__description {

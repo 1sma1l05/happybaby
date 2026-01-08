@@ -36,7 +36,7 @@ export const MainLayout = () => {
       <Header isMenuOpen={isMenuOpen} handleToggle={handleToggle} toggleModal={toggleModal} />
       <Suspense fallback={<Loader />}>
         <div className={styles.layout__content}>
-          <DonateWidget isMenuOpen={isMenuOpen} toggleModal={toggleModal} />
+          {/* <DonateWidget isMenuOpen={isMenuOpen} toggleModal={toggleModal} /> */}
           <Outlet />
           {modal && <DonateDetailsModal toggleModal={toggleModal} />}
         </div>

@@ -9,7 +9,7 @@ export const AboutMediaContacts = () => {
     <section className={styles['media-contacts']}>
       <Container>
         <Typography color='brown' variant='h2' weight='semibold' className={styles['media-contacts__title']}>
-          {t('about.mediaContacts')}
+          {t('about.contacts')}
         </Typography>
         <div className={styles['media-contacts__items']}>
           <div className={styles['media-contacts__item']}>

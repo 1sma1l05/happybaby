@@ -11,9 +11,9 @@ export const paths = {
   news: '/news',
   newsFamilyHistory: 'family-history',
   newsEvents: 'events',
-  newsDetails: '/news/:id',
+  newsDetails: '/news/:slug',
   projects: '/projects',
-  projectsDetails: '/projects/:id',
+  projectsDetails: '/projects/:slug',
 };
 
 export const headerNav = [

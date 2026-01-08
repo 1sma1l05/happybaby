@@ -1,0 +1,1 @@
+export { useReportsHero } from './useReportsHero';

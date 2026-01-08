@@ -2,7 +2,7 @@ import styles from './ProjectDetailsPage.module.scss';
 import {
   ProjectDetailsMedical,
   ProjectDetailsFundraising,
-  ProjectDetailsHero,
+  ProjectsDetailsHero,
   ProjectDetailsResults,
   ProjectDetailsSlider,
   ProjectDetailsVideo,
@@ -12,13 +12,13 @@ import {
 export const ProjectDetailsPage = () => {
   return (
     <div className={styles['project-details-page']}>
-      <ProjectDetailsHero />
-      <ProjectDetailsFundraising />
+      <ProjectsDetailsHero />
+      {/* <ProjectDetailsFundraising />
       <ProjectDetailsSlider />
       <ProjectDetailsResults />
       <ProjectDetailsMedical />
       <ProjectDetailsVideo />
-      <ProjectDetailsRelated />
+      <ProjectDetailsRelated /> */}
     </div>
   );
 };
