@@ -1,1 +1,1 @@
-export { FaqItems } from './Faq/FaqItems';
+export { FaqItems } from './Faq/FaqList';

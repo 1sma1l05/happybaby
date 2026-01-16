@@ -1,0 +1,1 @@
+export { getGalleryDetails } from './api';

@@ -8,3 +8,4 @@ export { MobileMenuModal } from './mobileMenuModal/MobileMenuModal';
 export { ProjectsList } from './projectsList/ProjectsList';
 export { NewsList } from './newsList/NewsList';
 export { Loader } from './loader/Loader';
+export { LightBox } from './lightBox/LightBox';

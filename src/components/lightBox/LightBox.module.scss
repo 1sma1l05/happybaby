@@ -1,0 +1,72 @@
+.light-box-background {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.8); // чёрный с 50% прозрачностью
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    .light-box {
+        width: 86.944vw;
+        max-width: 1252px;
+        height: 41.042vw;
+        max-height: 591px;
+        background-color: #fff;
+        border-radius: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        cursor: auto;
+
+        @include maxWidthTablet {
+            border-radius: 16px;
+        }
+
+        &__image {
+            width: 73.889vw;
+            max-width: 1064px;
+            height: 35.486vw;
+            max-height: 511px;
+            display: flex;
+            flex-direction: column;
+            justify-content: end;
+            padding: 0 20px 17px;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+
+            &--mobile {
+                touch-action: pan-y;
+                width: 100%;
+                height: 60%;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    transition: transform 0.3s ease;
+                }
+            }
+        }
+
+        &__date {
+            opacity: 70%;
+        }
+
+        &__icon {
+            top: 0;
+            left: 0 !important;
+            right: 0 !important;
+            position: relative;
+
+            &--right {
+                transform: rotate(180deg) translateY(0) !important;
+            }
+        }
+    }
+}

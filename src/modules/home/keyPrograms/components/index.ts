@@ -1,1 +1,1 @@
-export { KeyProgramsItems } from './keyProgramsItems/KeyProgramsItems';
+export { KeyProgramsList } from './keyProgramsItems/KeyProgramsList';

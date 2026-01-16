@@ -1,6 +1,6 @@
 import styles from './MissionAndGoals.module.scss';
-import { MissionAndGoalsItems } from '../components';
 import { Container } from '@/shared/ui';
+import { MissionAndGoalsItems } from '../components';
 
 export const MissionAndGoals = () => {
   return (

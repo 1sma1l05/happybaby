@@ -1,24 +1,19 @@
 .projects-card {
   width: 100%;
-  height: 494px;
   display: flex;
   flex-direction: column;
   cursor: pointer;
-
-  @include maxWidthMobile {
-    padding: 10px 0;
-  }
 
   &__image {
     width: 100%;
     height: 325px;
 
     @include maxWidthTablet {
-      height: 35.807vw;
+      height: 275px;
     }
 
     @include maxWidthMobile {
-      height: 69.333vw;
+      height: 260px;
     }
 
     img {
@@ -30,6 +25,10 @@
 
   &__title {
     margin-top: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 
     @include maxWidthMobile {
       margin-top: 8px;
@@ -39,6 +38,10 @@
   &__text {
     opacity: 70%;
     margin-top: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 
     @include maxWidthMobile {
       margin-top: 4px;
@@ -46,7 +49,15 @@
   }
 
   &__button {
-    margin-top: auto;
+    margin-top: 16px;
+
+    @include maxWidthTablet {
+      margin-top: 12px;
+    }
+
+    @include maxWidthMobile {
+      margin: 8px auto 0;
+    }
 
     @include maxWidthMobile {
       width: 272px;

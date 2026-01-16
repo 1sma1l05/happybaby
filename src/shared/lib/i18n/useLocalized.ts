@@ -9,8 +9,9 @@ export const useLocalized = () => {
     const tField = <T>(
         item: T | undefined,
         field: string
-    ): string => {
-        return getLocalizedField(item as any, field, lang)
+    ): string | null => {
+        const value = getLocalizedField(item as any, field, lang)
+        return value.trim() === '' ? null : value
     }
 
     return { tField, lang }

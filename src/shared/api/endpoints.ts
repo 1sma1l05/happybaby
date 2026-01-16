@@ -12,6 +12,9 @@ export const endpoints = {
   about: {
     hero: '/pages/about-us/',
     missionAndGoals: '/about_us/items/',
+    team: '/about_us/team/',
+    docs: '/about_us/docs/',
+    contacts: '/about_us/contacts/'
   },
   projects: {
     projectsList: '/projects/',
@@ -35,5 +38,13 @@ export const endpoints = {
     news: '/pages/news/',
     docs: '/pages/docs',
     gallery: '/pages/gallery/'
+  },
+  gallery: {
+    albums: '/gallery/albums/',
+    albumDetails: (slug: string) => `/gallery/albums/${slug}/`,
+    photos: '/gallery/photos/',
+    photoDetails: (id: string) => `/gallery/photos/${id}/`,
+    videos: '/gallery/videos/',
+    videoDetails: (id: string) => `/gallery/videos/${id}/`,
   }
 };

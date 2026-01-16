@@ -6,7 +6,7 @@ import { useLocalized } from "@/shared/lib/i18n/useLocalized";
 
 export const useGalleryHero = () => {
     const { data } = useSuspenseQuery({
-        queryKey: ['gallery'],
+        queryKey: ['galleryHero'],
         queryFn: getGallery
     });
     const background = data.cover ? env.MEDIA_BASE_URL + data.cover : galleryHeroBackground;

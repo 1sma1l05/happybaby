@@ -103,5 +103,19 @@
         padding-bottom: 89px;
       }
     }
+
+    &--gallery-details {
+      @include minWidthTablet {
+        padding-bottom: 36px;
+      }
+
+      @include minWidthDesktop {
+        padding-bottom: 60px;
+      }
+
+      @include maxWidthMobile {
+        padding-top: 80px;
+      }
+    }
   }
 }

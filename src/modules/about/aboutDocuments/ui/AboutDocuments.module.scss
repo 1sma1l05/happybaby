@@ -1,0 +1,5 @@
+.about-documents {
+  &__title {
+    @include SectionTitle;
+  }
+}

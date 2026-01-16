@@ -3,6 +3,7 @@ import { type FC, type ReactNode, type JSX } from 'react';
 import classNames from 'classnames';
 import { useNavigate } from 'react-router-dom';
 import type { TypographyProps, TypographyVariant } from '../types/types';
+import { stripHtml } from '@/shared/lib/stripHtml';
 
 export const Typography: FC<TypographyProps> = ({
   variant,
@@ -43,6 +44,11 @@ export const Typography: FC<TypographyProps> = ({
 
   const TagName = Tags[variant] || 'p';
 
+  const normalizedChildren: ReactNode =
+    typeof children === 'string'
+      ? stripHtml(children)
+      : children;
+
   const truncateString = (str: ReactNode, maxNumber: number): ReactNode => {
     if (typeof str === 'string') {
       return str.length <= maxNumber ? str : str.slice(0, maxNumber) + '...';
@@ -60,7 +66,9 @@ export const Typography: FC<TypographyProps> = ({
 
   return (
     <TagName onClick={onClickFunc} style={style} className={classNamedGenerated}>
-      {truncate ? truncateString(children, truncate) : children}
+      {truncate
+        ? truncateString(normalizedChildren, truncate)
+        : normalizedChildren}
     </TagName>
   );
 };

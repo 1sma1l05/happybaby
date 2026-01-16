@@ -25,10 +25,10 @@ export const ProjectsCard = ({ projectsItem }: ProjectsCardProps) => {
       <div className={styles['projects-card__image']}>
         <img src={env.MEDIA_BASE_URL + photo} alt='image' />
       </div>
-      <Typography color='gray-950' variant='h4' weight='semibold' className={styles['projects-card__title']} truncate={lang === 'ru' ? 32 : 40}>
+      <Typography color='gray-950' variant='h4' weight='semibold' className={styles['projects-card__title']}>
         {title}
       </Typography>
-      <Typography color='gray-950' variant='h5' weight='regular' className={styles['projects-card__text']} truncate={lang === 'ru' ? 65 : 90}>
+      <Typography color='gray-950' variant='h5' weight='regular' className={styles['projects-card__text']}>
         {description}
       </Typography>
       <Button type='details' onClick={navigateToProjectsDetails} className={styles['projects-card__button']} />

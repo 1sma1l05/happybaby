@@ -1,1 +1,1 @@
-export { PartnersItems } from './partners/PartnersItems';
+export { PartnersList } from './partners/PartnersList';

@@ -1,0 +1,5 @@
+.about-team {
+  &__title {
+    @include SectionTitle;
+  }
+}

@@ -1,23 +1,27 @@
 import styles from './MainLayout.module.scss';
 import { Outlet, useLocation } from 'react-router-dom';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { DonateDetailsModal, DonateWidget, Footer, Header, Loader } from '@/components';
+import { paths } from '@/shared/consts';
 
 export const MainLayout = () => {
-  const { pathname } = useLocation();
   const [modal, setModal] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const handleToggle = () => {
-    setIsMenuOpen((prev) => !prev);
-  };
+  const { pathname } = useLocation();
+  const hasScrolled = useRef(false);
 
   useEffect(() => {
+    if (pathname.startsWith('/gallery/')) return;
     window.scrollTo({
       top: 0,
       left: 0,
       behavior: 'instant',
     });
-  }, [pathname])
+  }, [pathname]);
+
+  const handleToggle = () => {
+    setIsMenuOpen((prev) => !prev);
+  };
 
   const toggleModal = () => {
     setModal(!modal);

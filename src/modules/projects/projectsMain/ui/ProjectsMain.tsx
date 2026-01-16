@@ -7,10 +7,9 @@ export const ProjectsMain = () => {
   const { projects } = useProjects();
 
   return (
-    <section className={styles['projects-list']}>
+    <section className={styles['projects-main']}>
       <Container>
         <ProjectsList projects={projects} />
-        <Button type='showMore' className={styles['projects-list__button']} fullWidth />
       </Container>
     </section>
   );

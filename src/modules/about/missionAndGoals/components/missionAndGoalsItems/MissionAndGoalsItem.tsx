@@ -1,33 +1,44 @@
 import styles from './MissionAndGoalsItems.module.scss';
-import { MissionAndGoalsItemType, useMissionAndGoals } from '../../model';
+import { env } from '@/shared/config';
 import classNames from 'classnames';
 import { Typography } from '@/shared/ui';
+import { MissionAndGoalsItemType, MissionAndGoalsMedia, useMissionAndGoals } from '../../model';
 
 interface AboutItemProps {
-  aboutItem: MissionAndGoalsItemType;
-  fallbackImages: string[];
+  aboutFundItem: MissionAndGoalsItemType;
+  fallbackImages: MissionAndGoalsMedia[];
   slug: string;
 }
 
-export const MissionAndGoalsItem = ({ aboutItem, fallbackImages, slug }: AboutItemProps) => {
+export const MissionAndGoalsItem = ({ aboutFundItem, fallbackImages, slug }: AboutItemProps) => {
   const { tField } = useMissionAndGoals();
-  const title = tField(aboutItem, 'title');
-  const description = tField(aboutItem, 'description');
-  const photos = aboutItem.photos.length > 0 ? aboutItem.photos : fallbackImages;
+  const title = tField(aboutFundItem, 'title');
+  const description = tField(aboutFundItem, 'description');
+  const photos = aboutFundItem.photos.length > 0 ? aboutFundItem.photos : fallbackImages;
 
   return (
-    <div className={classNames(styles['about-fund-item__block'], styles[`about-fund-item__block--${slug}`])}>
-      <div className={styles['about-fund-item__info']}>
-        <Typography color='brown' variant='h3' weight='bold'>
+    <div className={classNames(styles['about-fund__item'], styles[`about-fund__item--${slug}`])}>
+      <div className={styles['about-fund__item-info']}>
+        <Typography color='brown' variant='h3' weight='bold' className={styles['about-fund__item-title']}>
           {title}
         </Typography>
-        <Typography color='gray-950' variant='h5' weight='regular' className={styles['about-fund-item__text']}>
+        <Typography color='gray-950' variant='h5' weight='regular' className={styles['about-fund__item-text']}>
           {description}
         </Typography>
       </div>
-      <div className={styles['about-fund-item__img']}>
-        <img src={photos[0]} alt='img' />
-      </div>
+      {photos.length > 1 ? (
+        <div className={styles['about-fund__item-img-wrapper']}>
+          {photos.map((item, index) => (
+            <div className={classNames(styles['about-fund__item-img'], styles[`about-fund__item-img--${String(index)}`])} key={index}>
+              <img src={env.MEDIA_BASE_URL + item.photo} alt='img' />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className={styles['about-fund__item-img']}>
+          <img src={env.MEDIA_BASE_URL + photos[0].photo} alt='img' />
+        </div>
+      )}
     </div>
   );
 };

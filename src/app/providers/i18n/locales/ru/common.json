@@ -31,6 +31,11 @@
     "projectDetails": {
         "note": "Проекты"
     },
+    "gallery": {
+        "albums": "Альбомы",
+        "videos": "Видео",
+        "photos": "Фото"
+    },
     "footer": {
         "siteMap": "Карта сайта",
         "contacts": "Контакты",

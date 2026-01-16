@@ -1,0 +1,10 @@
+.gallery-details-hero {
+    &__content {
+        position: relative;
+        z-index: 1;
+    }
+
+    &__description {
+        margin-top: 8px;
+    }
+}

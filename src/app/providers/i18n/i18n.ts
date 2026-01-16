@@ -10,7 +10,7 @@ i18n.use(initReactI18next).init({
         en: { common: en },
         ru: { common: ru },
     },
-    lng: savedLang ?? 'en',          // язык по умолчанию
+    lng: savedLang ?? 'ru',          // язык по умолчанию
     fallbackLng: 'en',  // если нет ключа
     ns: ['common'],
     defaultNS: 'common',

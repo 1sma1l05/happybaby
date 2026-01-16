@@ -8,6 +8,5 @@ export const useMissionAndGoals = () => {
     queryFn: getMissionAndGoals,
   });
   const { tField } = useLocalized();
-
   return { missionAndGoals: data, tField };
 };

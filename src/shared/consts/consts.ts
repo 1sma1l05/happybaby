@@ -6,8 +6,21 @@ export const paths = {
   about: '/about',
   reports: '/reports',
   notFound: '*',
-  gallery: '/gallery',
-  galleryDetails: '/gallery/:id',
+  gallery: {
+    main: '/gallery',
+    albums: {
+      albumsMain: '/gallery/albums',
+      albumsDetails: '/gallery/albums/:slug'
+    },
+    photos: {
+      photosMain: '/gallery/photos',
+      photosDetails: '/gallery/photos/:id'
+    },
+    videos: {
+      videosMain: '/gallery/videos',
+      videosDetails: '/gallery/videos/:id'
+    },
+  },
   news: '/news',
   newsFamilyHistory: 'family-history',
   newsEvents: 'events',
@@ -40,7 +53,7 @@ export const headerNav = [
   {
     id: 4,
     title: 'navPages.gallery',
-    to: paths.gallery,
+    to: paths.gallery.main,
   },
 ];
 

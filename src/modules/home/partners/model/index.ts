@@ -1,2 +1,2 @@
-export type { Partner } from './types';
 export { usePartners } from './usePartners';
+export type { Partner } from './types';
