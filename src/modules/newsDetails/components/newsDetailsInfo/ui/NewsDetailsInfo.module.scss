@@ -1,0 +1,34 @@
+.news-details-info {
+  margin-top: 56px;
+
+  @include maxWidthMobile {
+    margin-top: 40px;
+  }
+
+  &__block-top {
+    display: flex;
+    gap: 16px;
+
+    @include maxWidthMobile {
+      flex-direction: column;
+    }
+  }
+
+  &__block-middle {
+    display: flex;
+    align-items: end;
+    gap: 16px;
+    margin: 32px 0;
+
+    @include maxWidthMobile {
+      margin: 24px 0;
+      flex-direction: column-reverse;
+      align-items: start;
+    }
+  }
+
+  &__block-bottom {
+    display: flex;
+    justify-content: end;
+  }
+}

@@ -1,0 +1,1 @@
+export { getPublicationsNewsType } from './api';

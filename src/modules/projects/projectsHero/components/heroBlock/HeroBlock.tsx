@@ -1,16 +1,17 @@
 import styles from './HeroBlock.module.scss';
-import { useProjectsHero } from '../../model';
 import { Typography } from '@/shared/ui';
+import { useProjectsHero } from '../../model';
+import projectsHeroBlock from '@/shared/assets/images/projects-hero-block.jpg';
 
 export const HeroBlock = () => {
-  const { heroBlockData } = useProjectsHero();
+  const { description } = useProjectsHero();
   return (
     <section className={styles['projects-hero__block']}>
       <div className={styles['projects-hero__block-image']}>
-        <img src={heroBlockData.image} alt='image' />
+        <img src={projectsHeroBlock} alt='image' />
       </div>
       <Typography color='white-100' variant='h5' weight='regular' className={styles['projects-hero__block-text']}>
-        {heroBlockData.text}
+        {description}
       </Typography>
     </section>
   );

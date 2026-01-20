@@ -2,4 +2,12 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+
+  &__content {
+    margin: 0 0 var(--section-gap);
+
+    &--not-found {
+      margin: 0;
+    }
+  }
 }

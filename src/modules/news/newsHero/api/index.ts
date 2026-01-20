@@ -1,0 +1,1 @@
+export { getNewsHero } from './api';

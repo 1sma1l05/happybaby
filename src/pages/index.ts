@@ -37,8 +37,8 @@ export const NewsDetailsPage = lazy(() =>
 );
 
 export const ReportsPage = lazy(() =>
-  import('./reportsPage/ReportsPage').then((module) => ({
-    default: module.ReportsPage,
+  import('./documentsPage/DocumentsPage').then((module) => ({
+    default: module.DocumentsPage,
   })),
 );
 

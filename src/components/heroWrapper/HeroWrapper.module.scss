@@ -1,0 +1,137 @@
+.hero {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  width: 100%;
+
+  &-type {
+    &--primary {
+      height: 860px;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: linear-gradient(359.9deg,
+            rgba(0, 0, 0, 0.468485) -3.65%,
+            rgba(0, 0, 0, 0.731602) -3.64%,
+            rgba(0, 0, 0, 0.526229) 30.47%,
+            rgba(0, 0, 0, 0.21) 46.59%,
+            rgba(0, 0, 0, 0) 55.21%);
+      }
+
+      @include maxWidthTablet {
+        height: 460px;
+      }
+
+      @include maxWidthMobile {
+        height: 600px;
+        justify-content: center;
+      }
+    }
+
+    &--secondary {
+      height: 418px;
+      padding: 80px 0 60px;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: linear-gradient(0.62deg, rgba(0, 0, 0, 0.468485) 0.65%, rgba(0, 0, 0, 0.731602) 0.66%, rgba(0, 0, 0, 0.526229) 32.35%, rgba(0, 0, 0, 0.21) 47.34%, rgba(0, 0, 0, 0) 55.35%);
+      }
+
+      @include maxWidthTablet {
+        height: 338px;
+        padding-bottom: 47px;
+      }
+
+      @include maxWidthMobile {
+        height: 600px;
+        justify-content: center;
+      }
+    }
+  }
+
+  &-page {
+    &--home {
+      @include minWidthTablet {
+        padding-bottom: 87px;
+      }
+
+      @include minWidthDesktop {
+        padding-bottom: 119px;
+      }
+
+      @include maxWidthMobile {
+        padding-top: 80px;
+      }
+    }
+
+    &--about {
+      @include minWidthTablet {
+        padding-bottom: 46.5px;
+      }
+
+      @include minWidthDesktop {
+        padding-bottom: 60px;
+      }
+
+      @include maxWidthMobile {
+        padding-top: 80px;
+      }
+    }
+
+    &--projects {
+      @include minWidthTablet {
+        padding-bottom: 40px;
+      }
+
+      @include minWidthDesktop {
+        padding-bottom: 198px;
+      }
+
+      @include maxWidthMobile {
+        padding-top: 80px;
+      }
+    }
+
+    &--project-details {
+      @include minWidthTablet {
+        padding-bottom: 41px;
+      }
+
+      @include minWidthDesktop {
+        padding-bottom: 89px;
+      }
+
+      @include maxWidthMobile {
+        padding-top: 80px;
+      }
+    }
+
+    &--gallery-details {
+      @include minWidthTablet {
+        padding-bottom: 36px;
+      }
+
+      @include minWidthDesktop {
+        padding-bottom: 60px;
+      }
+
+      @include maxWidthMobile {
+        padding-top: 80px;
+      }
+    }
+  }
+}

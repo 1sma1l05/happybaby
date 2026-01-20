@@ -60,7 +60,9 @@ export const Typography: FC<TypographyProps> = ({
 
   return (
     <TagName onClick={onClickFunc} style={style} className={classNamedGenerated}>
-      {truncate ? truncateString(children, truncate) : children}
+      {truncate
+        ? truncateString(children, truncate)
+        : children}
     </TagName>
   );
 };

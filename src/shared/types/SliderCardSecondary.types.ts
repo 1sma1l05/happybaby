@@ -1,5 +1,6 @@
 export type SliderCardSecondaryType = {
-  id?: number;
+  id: number;
   title: string;
   logo: string;
+  order: number;
 };

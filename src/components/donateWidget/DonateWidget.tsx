@@ -1,20 +1,28 @@
 import styles from './DonateWidget.module.scss';
-// import donateWidgetImg from '../../shared/assets/images/donate-widget.png';
-import { FC } from 'react';
 import classNames from 'classnames';
+import { FC } from 'react';
+import { useTranslation } from 'react-i18next';
+import donateWidgetImg from '@/shared/assets/images/donate-widget.png';
+import { Typography } from '@/shared/ui';
 
 interface DonateWidgetProps {
-  className?: string;
   toggleModal?: () => void;
 }
 
-export const DonateWidget: FC<DonateWidgetProps> = ({ className, toggleModal }) => {
+export const DonateWidget: FC<DonateWidgetProps> = ({ toggleModal }) => {
+  const { t } = useTranslation();
   return (
-    <>
-      <div className={classNames(styles['donate-widget'], className)} onClick={toggleModal}>
-        {/* <img src={donateWidgetImg} alt='img' className={styles['donate-widget__img']} /> */}
-        <p className={styles['donate-widget__text']}>Пожертвовать</p>
+    <div onClick={toggleModal} className={classNames(styles['donate-widget'])}>
+      <div className={styles['donate-widget__img']}>
+        <img src={donateWidgetImg} alt='img' />
       </div>
-    </>
+      <Typography
+        color='brown'
+        variant='bodyText'
+        weight='bold'
+        className={styles['donate-widget__text']}>
+        {t('donate.donateWidget')}
+      </Typography>
+    </div>
   );
 };

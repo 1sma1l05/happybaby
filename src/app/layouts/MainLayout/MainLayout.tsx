@@ -1,34 +1,22 @@
 import styles from './MainLayout.module.scss';
 import { Outlet } from 'react-router-dom';
-import { Suspense, useEffect, useState } from 'react';
-import { DonateDetailsModal, DonateWidget, Footer, Header } from '@/components';
+import classNames from 'classnames';
+import { Suspense } from 'react';
+import { Footer, Header, Loader } from '@/components';
+import { useScrollTop } from '@/shared/lib/useScrollToTop';
 
 export const MainLayout = () => {
-  const [modal, setModal] = useState(false);
-
-  const toggleModal = () => {
-    setModal(!modal);
-  };
-
-  useEffect(() => {
-    if (modal) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-  }, [modal]);
+  useScrollTop();
 
   return (
     <div className={styles.layout}>
-      <DonateWidget toggleModal={toggleModal} />
-      <Header toggleModal={toggleModal} />
-      <div className={styles.layout__content}>
-        <Suspense fallback={<div>Loading...</div>}>
+      <Header />
+      <Suspense fallback={<Loader />}>
+        <main className={classNames(styles['layout__content'])}>
           <Outlet />
-        </Suspense>
-      </div>
-      <Footer />
-      {modal && <DonateDetailsModal toggleModal={toggleModal} />}
+        </main>
+        <Footer />
+      </Suspense>
     </div>
   );
 };

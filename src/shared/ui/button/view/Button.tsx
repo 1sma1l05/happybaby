@@ -5,42 +5,42 @@ import { FC } from 'react';
 import classNames from 'classnames';
 import { useNavigate } from 'react-router-dom';
 import { IconArrow } from '@/shared/assets/icons/Icons';
+import { useTranslation } from 'react-i18next';
 
-export const Button: FC<ButtonProps> = ({ type, onClick, to, disabled, fullWidth, isShowMore, children, className }) => {
+export const Button: FC<ButtonProps> = ({ type, onClick, to, disabled, fullWidth, children, className }) => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const ButtonText = () => {
     switch (type) {
+      case 'donate':
+        return (
+          <Typography variant='h5' weight='bold' className={styles[`button--${type}-text`]} align='center'>
+            {t('button.donate')}
+          </Typography>
+        );
       case 'details':
         return (
           <Typography variant='h5' weight='bold' className={styles[`button--${type}-text`]} align='center'>
-            {children ? children : 'Подробнее'}
+            {t('button.details')}
           </Typography>
         );
       case 'showMore':
         return (
           <Typography variant='h5' weight='bold' className={styles[`button--${type}-text`]}>
-            {isShowMore ? (
-              <>
-                Свернуть <IconArrow direction='up' />
-              </>
-            ) : (
-              <>
-                Показать больше <IconArrow direction='down' />
-              </>
-            )}
+            {t('button.showMore')} <IconArrow direction='down' />
           </Typography>
         );
       case 'readMore':
         return (
           <Typography variant='h5' weight='medium' className={styles[`button--${type}-text`]}>
-            Читать больше <IconArrow direction='right' />
+            {children || t('button.readMore')} <IconArrow direction='right' />
           </Typography>
         );
       case 'goHome':
         return (
           <Typography variant='bodyText' weight='bold' className={styles[`button--${type}-text`]}>
-            Вернуться на главную
+            {t('button.goHome')}
           </Typography>
         );
       case 'nav':

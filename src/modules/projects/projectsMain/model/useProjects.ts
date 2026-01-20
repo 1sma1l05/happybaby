@@ -1,8 +1,10 @@
-import { fakeDataProjects } from './fakeData';
+import { getProjects } from '../api';
+import { useSuspenseQuery } from '@tanstack/react-query';
 
 export const useProjects = () => {
-  const data = fakeDataProjects;
-  return {
-    projects: data,
-  };
+  const { data } = useSuspenseQuery({
+    queryKey: ['projects'],
+    queryFn: getProjects,
+  });
+  return { projects: data };
 };

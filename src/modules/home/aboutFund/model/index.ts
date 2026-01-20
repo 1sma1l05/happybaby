@@ -1,0 +1,1 @@
+export { useAboutFund } from './useAboutFund';

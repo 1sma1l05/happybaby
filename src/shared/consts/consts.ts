@@ -1,49 +1,68 @@
 import { IconFacebook, IconInstagram, IconTelegram, IconTikTok, IconWhatsapp } from '../assets';
+import { SocialItem } from '../types';
 
 export const paths = {
   home: '/',
   about: '/about',
   reports: '/reports',
   notFound: '*',
-  gallery: '/gallery',
-  galleryDetails: '/gallery/:id',
-  news: '/news',
-  newsFamilyHistory: 'family-history',
-  newsEvents: 'events',
-  newsDetails: '/news/:id',
+  gallery: {
+    galleryMain: '/gallery',
+    albums: {
+      albumsMain: '/gallery/albums',
+      albumsDetails: '/gallery/albums/:slug'
+    },
+    photos: {
+      photosMain: '/gallery/photos',
+      photosDetails: '/gallery/photos/:id'
+    },
+    videos: {
+      videosMain: '/gallery/videos',
+      videosDetails: '/gallery/videos/:id'
+    },
+  },
+  news: {
+    newsMain: '/news',
+    publications: {
+      publicationsNews: '/news/publications/news/',
+      publicationsEvent: '/news/publications/event/',
+      publicationsStory: '/news/publications/story/',
+      publicationDetails: '/news/publication/:slug/',
+    }
+  },
   projects: '/projects',
-  projectsDetails: '/projects/:id',
+  projectsDetails: '/projects/:slug',
 };
 
 export const headerNav = [
   {
     id: 0,
-    title: 'О фонде',
+    title: 'navPages.aboutFund',
     to: paths.about,
   },
   {
     id: 1,
-    title: 'Проекты',
+    title: 'navPages.projects',
     to: paths.projects,
   },
   {
     id: 2,
-    title: 'Новости',
-    to: paths.news,
+    title: 'navPages.news',
+    to: paths.news.newsMain,
   },
   {
     id: 3,
-    title: 'Отчёты',
+    title: 'navPages.reports',
     to: paths.reports,
   },
   {
     id: 4,
-    title: 'Галерея',
-    to: paths.gallery,
+    title: 'navPages.gallery',
+    to: paths.gallery.galleryMain,
   },
 ];
 
-export const socials = [
+export const socials: SocialItem[] = [
   {
     id: 0,
     Icon: IconInstagram,

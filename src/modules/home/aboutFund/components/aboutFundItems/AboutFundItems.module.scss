@@ -1,0 +1,130 @@
+.about-fund {
+  &__items {
+    display: flex;
+    flex-direction: column;
+
+    @include minWidthDesktop {
+      gap: 96px;
+    }
+
+    @include maxWidthTablet {
+      gap: 72px;
+    }
+
+    @include maxWidthMobile {
+      gap: 24px;
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+
+    @include minWidthDesktop {
+      gap: 135px;
+    }
+
+    @include maxWidthTablet {
+      gap: 16px;
+      flex-direction: column;
+    }
+
+    &--mission {
+      @include minWidthDesktop {
+        flex-direction: row-reverse;
+      }
+    }
+
+    &--goals {
+      @include minWidthDesktop {
+        gap: 62px;
+      }
+    }
+
+    &-info {
+      display: flex;
+      flex-direction: column;
+
+      @include minWidthDesktop {
+        gap: 20px;
+      }
+
+      @include maxWidthTablet {
+        gap: 16px;
+      }
+    }
+
+    &-description {
+      opacity: 70%;
+    }
+
+    &-img {
+      img {
+        border-top-right-radius: 35px;
+        border-bottom-left-radius: 35px;
+
+        @include minWidthDesktop {
+          width: 522px;
+        }
+
+        @include maxWidthTablet {
+          width: 100%;
+        }
+      }
+    }
+
+    &-img-wrapper {
+      position: relative;
+      flex-shrink: 0;
+
+      .about-fund__item-img--0,
+      .about-fund__item-img--1 {
+        position: absolute;
+
+        @include maxWidthMobile {
+          position: static;
+        }
+
+        img {
+          object-fit: cover;
+
+          @include maxWidthTablet {
+            width: 55.599vw;
+            height: 42.839vw;
+          }
+
+          @include maxWidthMobile {
+            width: 100%;
+            height: auto;
+          }
+        }
+      }
+
+      .about-fund__item-img--0 {
+        right: 0;
+      }
+
+      .about-fund__item-img--1 {
+        bottom: 0;
+      }
+
+      @include minWidthDesktop {
+        width: 620px;
+        height: 481px;
+      }
+
+      @include maxWidthTablet {
+        width: 100%;
+        height: 62.109vw;
+      }
+
+      @include maxWidthMobile {
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+.project-details-hero {
+    &__content {
+        position: relative;
+        z-index: 1;
+    }
+
+    &__description {
+        @include minWidthDesktop {
+            display: none;
+        }
+    }
+}

@@ -1,1 +1,0 @@
-export { useNewsHero } from './useNewsHero';

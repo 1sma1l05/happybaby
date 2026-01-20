@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 
-export type ButtonType = 'details' | 'showMore' | 'readMore' | 'goHome' | 'nav' | 'navItem' | 'status';
+export type ButtonType = 'donate' | 'details' | 'showMore' | 'readMore' | 'goHome' | 'nav' | 'navItem' | 'status';
 
 export interface ButtonProps {
   type: ButtonType;
@@ -8,7 +8,6 @@ export interface ButtonProps {
   to?: string;
   disabled?: boolean;
   fullWidth?: boolean;
-  isShowMore?: boolean;
   children?: ReactNode;
   className?: string;
 }

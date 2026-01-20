@@ -1,5 +1,5 @@
-export { AboutEmployees } from './aboutEmployees/ui/AboutEmployees';
-export { AboutFoundationDocuments } from './aboutFoundationDocuments/ui/AboutFoundationDocuments';
+export { AboutTeam } from './aboutTeam/ui/AboutTeam';
+export { AboutDocuments } from './aboutDocuments/ui/AboutDocuments';
 export { AboutHero } from './aboutHero/ui/AboutHero';
-export { AboutMediaContacts } from './aboutMediaContacts/ui/AboutMediaContacts';
-export { AboutOurStory } from './aboutOurStory/ui/AboutOurStory';
+export { AboutContacts } from './aboutContacts/ui/AboutContacts';
+export { MissionAndGoals } from './missionAndGoals/ui/MissionAndGoals';

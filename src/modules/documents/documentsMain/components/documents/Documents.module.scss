@@ -1,0 +1,11 @@
+.documents {
+  &-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @include maxWidthTablet {
+      gap: 16px;
+    }
+  }
+}

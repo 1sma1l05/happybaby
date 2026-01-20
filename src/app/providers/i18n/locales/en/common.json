@@ -1,0 +1,55 @@
+{
+    "navPages": {
+        "aboutFund": "About the Fund",
+        "projects": "Projects",
+        "news": "News",
+        "reports": "Reports",
+        "gallery": "Gallery"
+    },
+    "button": {
+        "donate": "Donate",
+        "details": "Details",
+        "showMore": "Show More",
+        "readMore": "Read More",
+        "goHome": "Go Home"
+    },
+    "donate": {
+        "donateWidget": "Donate",
+        "yourParticipation": "Your Participation",
+        "impact": "Will Save Someone"
+    },
+    "main": {
+        "keyProgramsTitle": "Key Programs",
+        "partnersTitle": "Partners",
+        "faqTitle": "Frequently Asked Questions"
+    },
+    "about": {
+        "team": "Team",
+        "docs": "Founding documents of the fund",
+        "contacts": "Media contacts"
+    },
+    "projectDetails": {
+        "note": "Projects"
+    },
+    "projectDetails": {
+        "note": "Projects",
+        "title": "A Child’s Future Is in Our Hands",
+        "results": "Results",
+        "related": "You May Also Be Interested In"
+    },
+    "gallery": {
+        "albums": "Albums",
+        "videos": "Videos",
+        "photos": "Photos"
+    },
+    "footer": {
+        "siteMap": "Site Map",
+        "contacts": "Contacts",
+        "ourDetails": "Our Details",
+        "copyright": "© 2025. All rights reserved. Privacy Policy."
+    },
+    "notFound": {
+        "title": "Looks like you took a wrong turn…",
+        "description": "The page you’re looking for got lost among the trees.<br />But don’t worry — we’ll help you find your way back."
+    }
+}

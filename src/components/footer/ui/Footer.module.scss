@@ -1,0 +1,130 @@
+.footer {
+  background-color: var(--color-primary);
+
+  &__top-block {
+    border-bottom: 1px solid var(--color-gray-950);
+
+    @include minWidthDesktop {
+      padding: 37px 0 16px;
+    }
+
+    @include maxWidthTablet {
+      padding: 45px 0 16px;
+    }
+
+    @include maxWidthMobile {
+      padding: 24px 0;
+    }
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+
+    @include minWidthDesktop {
+      gap: 70px;
+    }
+
+    @include maxWidthTablet {
+      gap: 56px;
+    }
+
+    @include maxWidthMobile {
+      gap: 24px;
+    }
+  }
+
+  &__data {
+    @include minWidthDesktop {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @include maxWidthTablet {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 56px 16px;
+    }
+
+    @include maxWidthMobile {
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      gap: 40px;
+    }
+  }
+
+  // &__column {
+  //   display: flex;
+  //   flex-direction: column;
+  //   gap: 24px;
+
+  //   @include maxWidthMobile {
+  //     align-items: center;
+  //     gap: 20px;
+  //   }
+
+  //   &-title {
+  //     color: var(--color-gray-950);
+  //     font-family: var(--font-family-primary);
+  //     font-weight: 600 !important;
+  //   }
+
+  //   &-items {
+  //     display: flex;
+  //     flex-direction: column;
+
+  //     @include minWidthDesktop {
+  //       gap: 16px;
+  //     }
+
+  //     @include maxWidthTablet {
+  //       gap: 20px;
+  //     }
+
+  //     @include maxWidthMobile {
+  //       gap: 12px;
+  //     }
+  //   }
+
+  //   &-item {
+  //     color: var(--color-gray-950);
+  //     font-family: var(--font-family-primary);
+  //     cursor: pointer;
+
+  //     @include maxWidthMobile {
+  //       text-align: center;
+  //     }
+  //   }
+  // }
+
+  &__text {
+    text-align: center;
+  }
+
+  &__bottom-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include minWidthDesktop {
+      height: 81px;
+    }
+
+    @include maxWidthTablet {
+      height: 71px;
+    }
+
+    @include maxWidthMobile {
+      height: 56px;
+    }
+  }
+
+  &__copyright {
+    color: var(--color-brown);
+    font-family: var(--font-family-primary);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+}

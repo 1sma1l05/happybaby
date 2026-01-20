@@ -1,0 +1,56 @@
+.header {
+  &__select-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  &__select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    width: 60px;
+    height: 39px;
+    padding: 5px;
+  }
+
+  &__arrow {
+    transition: transform 0.2s ease;
+
+    path {
+      stroke: #fff;
+    }
+
+    &--open {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__dropdown {
+    overflow: hidden;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 0;
+    background: rgb(109, 95, 52);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 0;
+    transition: all 0.3s;
+
+    div {
+      color: var(--color-secondary);
+      padding: 8px 12px;
+      cursor: pointer;
+      text-transform: capitalize;
+    }
+
+    &.open {
+      max-height: 200px;
+      transition: all 0.3s;
+    }
+  }
+}

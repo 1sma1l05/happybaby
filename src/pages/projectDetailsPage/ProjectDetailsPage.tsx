@@ -1,23 +1,27 @@
+import { useParams } from 'react-router-dom';
 import styles from './ProjectDetailsPage.module.scss';
 import {
-  ProjectDetailsMedical,
   ProjectDetailsFundraising,
-  ProjectDetailsHero,
+  ProjectsDetailsHero,
   ProjectDetailsResults,
   ProjectDetailsSlider,
-  ProjectDetailsVideo,
   ProjectDetailsRelated,
-} from '@/modules/projectDetails';
+  ProjectDetailsMedical,
+} from '@/modules/projectDetails/components';
+import { useProjectDetails } from '@/modules/projectDetails/model';
+import { useProjectDetailsMedia } from '@/modules/projectDetails/components/projectDetailsSlider/model';
 
 export const ProjectDetailsPage = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const { projectDetails } = useProjectDetails(slug ?? '');
+  const { projectDetailsMedia } = useProjectDetailsMedia(slug ?? '');
   return (
     <div className={styles['project-details-page']}>
-      <ProjectDetailsHero />
-      <ProjectDetailsFundraising />
-      <ProjectDetailsSlider />
-      <ProjectDetailsResults />
-      <ProjectDetailsMedical />
-      <ProjectDetailsVideo />
+      <ProjectsDetailsHero projectDetails={projectDetails} />
+      <ProjectDetailsFundraising projectDetails={projectDetails} projectDetailsMedia={projectDetailsMedia} />
+      <ProjectDetailsSlider projectDetailsMedia={projectDetailsMedia} />
+      <ProjectDetailsResults projectDetails={projectDetails} />
+      <ProjectDetailsMedical medicalList={projectDetails.is_document} />
       <ProjectDetailsRelated />
     </div>
   );

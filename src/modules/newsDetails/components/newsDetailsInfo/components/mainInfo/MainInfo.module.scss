@@ -1,0 +1,22 @@
+.main-info {
+    display: flex;
+    flex-direction: column;
+    max-width: 956px;
+    width: 66.389vw;
+
+    @include maxWidthTablet {
+        width: 55.6vw;
+        flex-shrink: 0;
+    }
+
+    @include maxWidthMobile {
+        width: 100%;
+    }
+
+    &__content {
+        img {
+            margin: 20px 0;
+            width: 100%;
+        }
+    }
+}

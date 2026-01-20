@@ -1,3 +1,18 @@
+.menuModal__wrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  transition: 0.3s;
+
+
+  &--close {
+    transform: translateY(-100%);
+  }
+}
+
 .menuModal {
   background-color: white;
   width: 100%;

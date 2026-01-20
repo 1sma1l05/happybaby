@@ -1,0 +1,1 @@
+export { getProjectDetailsMedia } from './api';

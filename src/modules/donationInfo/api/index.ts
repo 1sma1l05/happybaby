@@ -1,0 +1,1 @@
+export { getDonationInfo } from './api';

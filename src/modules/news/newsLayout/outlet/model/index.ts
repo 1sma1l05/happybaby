@@ -1,0 +1,1 @@
+export { usePublicationsNewsType } from './usePublicationsNewsType';
