@@ -12,6 +12,22 @@
     }
   }
 
+  &__button {
+    white-space: nowrap;
+
+    @include maxWidthMobile {
+      h3 {
+        font-size: 18px;
+      }
+    }
+  }
+
+  .active {
+    button {
+      color: var(--color-brown) !important;
+    }
+  }
+
   &__outlet {
     margin-top: 56px;
 

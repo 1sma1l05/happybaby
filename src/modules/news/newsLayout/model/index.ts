@@ -1,0 +1,1 @@
+export type { NewsItemType } from './types';

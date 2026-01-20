@@ -34,7 +34,7 @@ export const Button: FC<ButtonProps> = ({ type, onClick, to, disabled, fullWidth
       case 'readMore':
         return (
           <Typography variant='h5' weight='medium' className={styles[`button--${type}-text`]}>
-            {t('button.readMore')} <IconArrow direction='right' />
+            {children || t('button.readMore')} <IconArrow direction='right' />
           </Typography>
         );
       case 'goHome':

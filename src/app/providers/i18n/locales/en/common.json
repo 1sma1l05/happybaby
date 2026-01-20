@@ -31,6 +31,12 @@
     "projectDetails": {
         "note": "Projects"
     },
+    "projectDetails": {
+        "note": "Projects",
+        "title": "A Child’s Future Is in Our Hands",
+        "results": "Results",
+        "related": "You May Also Be Interested In"
+    },
     "gallery": {
         "albums": "Albums",
         "videos": "Videos",
@@ -41,5 +47,9 @@
         "contacts": "Contacts",
         "ourDetails": "Our Details",
         "copyright": "© 2025. All rights reserved. Privacy Policy."
+    },
+    "notFound": {
+        "title": "Looks like you took a wrong turn…",
+        "description": "The page you’re looking for got lost among the trees.<br />But don’t worry — we’ll help you find your way back."
     }
 }

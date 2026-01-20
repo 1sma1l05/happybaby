@@ -1,0 +1,75 @@
+.projects-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+
+  &__image {
+    @include minWidthDesktop {
+      width: 100%;
+      height: 22.569vw;
+      max-height: 325px;
+    }
+
+    @include maxWidthTablet {
+      height: 35.807vw;
+    }
+
+    @include maxWidthMobile {
+      height: 69.333vw;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-top: 12px;
+
+    @include maxWidthTablet {
+      -webkit-line-clamp: 4;
+      margin-top: 14px;
+    }
+
+    @include maxWidthMobile {
+      margin-top: 8px;
+    }
+  }
+
+  &__description {
+    opacity: 70%;
+    margin-top: 12px;
+    line-height: 160%;
+
+    @include maxWidthTablet {
+      margin-top: 14px;
+    }
+
+    @include maxWidthMobile {
+      margin-top: 4px;
+    }
+  }
+
+  &__button {
+    margin-top: 16px;
+
+    @include maxWidthTablet {
+      margin-top: 12px;
+    }
+
+    @include maxWidthMobile {
+      margin: 8px auto 0;
+    }
+
+    @include maxWidthMobile {
+      width: 272px;
+    }
+  }
+}

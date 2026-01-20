@@ -4,6 +4,7 @@ import classNames from 'classnames';
 import { MissionAndGoalsItemType, MissionAndGoalsMedia } from '@/modules/about/missionAndGoals/model';
 import { Typography } from '@/shared/ui';
 import { env } from '@/shared/config';
+import { parseHtmlToTypography } from '@/shared/lib';
 
 interface AboutFundItemProps {
   aboutFundItem: MissionAndGoalsItemType;
@@ -23,9 +24,9 @@ export const AboutFundItem = ({ aboutFundItem, fallbackImages, slug }: AboutFund
         <Typography color='brown' variant='h3' weight='bold' className={styles['about-fund__item-title']}>
           {title}
         </Typography>
-        <Typography color='gray-950' variant='h5' weight='regular' className={styles['about-fund__item-text']}>
-          {description}
-        </Typography>
+        <div className={styles['about-fund__item-description']}>
+          {description && parseHtmlToTypography(description, 'gray-950', 'h5')}
+        </div>
       </div>
       {photos.length > 1 ? (
         <div className={styles['about-fund__item-img-wrapper']}>

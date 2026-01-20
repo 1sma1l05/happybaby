@@ -11,15 +11,17 @@ export interface CaruselProps {
   slidesToShow?: number;
   centerPadding?: string;
   children: ReactNode;
+  centerMode?: boolean;
   className?: string;
+  afterChange?: (current: number) => void;
 }
 
-export const Carusel: FC<CaruselProps> = ({ slidesToShow, className, centerPadding, children }) => {
+export const Carusel: FC<CaruselProps> = ({ slidesToShow, centerPadding, children, centerMode = true, className, afterChange }) => {
   const isMobile = useMediaQuery(breakpoints.mobile);
 
   const settingsMobile = {
     centerPadding: centerPadding,
-    centerMode: true,
+    centerMode: centerMode,
   };
 
   const settings = {
@@ -31,6 +33,7 @@ export const Carusel: FC<CaruselProps> = ({ slidesToShow, className, centerPaddi
     autoplay: true,
     autoplaySpeed: 2000,
     pauseOnHover: true,
+    afterChange,
     ...(isMobile && settingsMobile),
     ...(!isMobile && {
       prevArrow: <IconCircleArrowBig direction='left' />,

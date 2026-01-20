@@ -4,6 +4,7 @@ import { useLocalized } from '@/shared/lib/i18n/useLocalized';
 import { GalleryDetailsItemType } from '@/modules/galleryDetails/model';
 import { useState } from 'react';
 import { LightBox } from '@/components';
+import { getFileType } from '@/shared/lib';
 
 interface AlbumDetailsItemProps {
     items: GalleryDetailsItemType[]
@@ -12,10 +13,12 @@ interface AlbumDetailsItemProps {
 }
 
 export const AlbumDetailsItem = ({ items, item, index }: AlbumDetailsItemProps) => {
+    const { file, preview } = item;
     const [isOpenLightBox, setIsOpenLightBox] = useState(false);
     const [currentIndex, setCurrentIndex] = useState(0);
     const { tField } = useLocalized();
     const title = tField(items[currentIndex], 'title');
+    const fileType = getFileType(file);
 
     const openLightBox = (index: number) => {
         setIsOpenLightBox(true)
@@ -37,7 +40,9 @@ export const AlbumDetailsItem = ({ items, item, index }: AlbumDetailsItemProps) 
             {
                 isOpenLightBox && (
                     <LightBox
-                        image={items[currentIndex].file}
+                        preview={preview}
+                        fileType={fileType}
+                        file={items[currentIndex].file}
                         title={title}
                         formatted_date={items[currentIndex].formatted_date}
                         isOpenLightBox={isOpenLightBox}

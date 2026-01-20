@@ -1,1 +1,0 @@
-export { ReportsHero } from './reportsHero/ui/ReportsHero';

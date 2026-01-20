@@ -7,7 +7,7 @@ export const paths = {
   reports: '/reports',
   notFound: '*',
   gallery: {
-    main: '/gallery',
+    galleryMain: '/gallery',
     albums: {
       albumsMain: '/gallery/albums',
       albumsDetails: '/gallery/albums/:slug'
@@ -21,10 +21,15 @@ export const paths = {
       videosDetails: '/gallery/videos/:id'
     },
   },
-  news: '/news',
-  newsFamilyHistory: 'family-history',
-  newsEvents: 'events',
-  newsDetails: '/news/:slug',
+  news: {
+    newsMain: '/news',
+    publications: {
+      publicationsNews: '/news/publications/news/',
+      publicationsEvent: '/news/publications/event/',
+      publicationsStory: '/news/publications/story/',
+      publicationDetails: '/news/publication/:slug/',
+    }
+  },
   projects: '/projects',
   projectsDetails: '/projects/:slug',
 };
@@ -43,7 +48,7 @@ export const headerNav = [
   {
     id: 2,
     title: 'navPages.news',
-    to: paths.news,
+    to: paths.news.newsMain,
   },
   {
     id: 3,
@@ -53,7 +58,7 @@ export const headerNav = [
   {
     id: 4,
     title: 'navPages.gallery',
-    to: paths.gallery.main,
+    to: paths.gallery.galleryMain,
   },
 ];
 

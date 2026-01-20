@@ -2,8 +2,8 @@ import { MainLayout } from '../layouts/MainLayout/MainLayout';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { HomePage, AboutPage, GalleryPage, GalleryDetailsPage, NewsPage, NewsDetailsPage, NotFoundPage, ProjectsPage, ProjectDetailsPage, ReportsPage } from '@/pages';
 import { paths } from '@/shared/consts/consts';
-import { NewsEvents, NewsFamilyHistory, NewsMain } from '@/modules/news/newsLayout/outlets';
-import { GalleryAlbums, GalleryPhotos, GalleryVideos } from '@/modules/gallery/galleryMain/outlet';
+import { GalleryAlbums, GalleryPhotos, GalleryVideos } from '@/modules/gallery/galleryLayout/outlet';
+import { PublicationsEvents, PublicationsNews, PublicationsStories } from '@/modules/news/newsLayout/outlet/components';
 
 export const router = createBrowserRouter([
   {
@@ -18,22 +18,24 @@ export const router = createBrowserRouter([
       // ProjectsPage
       { path: paths.projects, element: <ProjectsPage /> },
       // ProjectDetailsPage
-      { path: paths.projectsDetails, element: <ProjectDetailsPage />, },
+      { path: paths.projectsDetails, element: <ProjectDetailsPage /> },
       // NewsPage
       {
-        path: paths.news,
+        path: paths.news.newsMain,
         element: <NewsPage />,
         children: [
-          { path: paths.news, element: <NewsMain /> },
-          { path: paths.newsFamilyHistory, element: <NewsFamilyHistory /> },
-          { path: paths.newsEvents, element: <NewsEvents /> },
+          {
+            index: true, element: <Navigate to={paths.news.publications.publicationsNews} replace />
+          },
+          { path: paths.news.publications.publicationsNews, element: <PublicationsNews /> },
+          { path: paths.news.publications.publicationsStory, element: <PublicationsStories /> },
+          { path: paths.news.publications.publicationsEvent, element: <PublicationsEvents /> }
         ],
       },
-      // NewsDetailsPage
-      { path: paths.newsDetails, element: <NewsDetailsPage /> },
+      { path: paths.news.publications.publicationDetails, element: <NewsDetailsPage /> },
       // GalleryPage
       {
-        path: paths.gallery.main,
+        path: paths.gallery.galleryMain,
         element: <GalleryPage />,
         children: [
           {

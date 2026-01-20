@@ -44,6 +44,10 @@
         &__icon {
             width: 36px;
             flex-shrink: 0;
+
+            &:hover {
+                transform: scale(1.04, 1.04);
+            }
         }
     }
 }

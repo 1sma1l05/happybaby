@@ -32,6 +32,10 @@ export const endpoints = {
     donationInfo: '/contacts/donation-info/',
     socialMediaLinks: '/contacts/social-media-links/',
   },
+  documents: {
+    reports: '/documents/reports/',
+    reportsDetails: (slug: string) => `/documents/reports/${slug}/`
+  },
   pages: {
     aboutUs: '/pages/about-us/',
     projects: '/pages/projects/',
@@ -46,5 +50,10 @@ export const endpoints = {
     photoDetails: (id: string) => `/gallery/photos/${id}/`,
     videos: '/gallery/videos/',
     videoDetails: (id: string) => `/gallery/videos/${id}/`,
+  },
+  news: {
+    publications: '/news/publications/',
+    publicationDetails: (slug: string) => `/news/publication/${slug}/`,
+    publicationsNewsType: (news_type: string) => `/news/publications/${news_type}/`
   }
 };

@@ -6,7 +6,7 @@ import { HeroWrapper } from '@/components';
 export const NewsHero = () => {
   const { background, name } = useNewsHero();
   return (
-    <HeroWrapper heroType='secondary' heroPage='about' background={background}>
+    <HeroWrapper heroType='secondary' heroPage='news' background={background}>
       <div className={styles['news-hero__content']}>
         <Typography color='white-100' variant='h1' weight='bold'>
           {name}

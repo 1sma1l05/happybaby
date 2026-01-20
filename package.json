@@ -11,24 +11,8 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "*.ts?(x)": [
+    "**/*": [
       "eslint --fix",
-      "prettier --write"
-    ],
-    "*.js?(x)": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "*.css": [
-      "prettier --write"
-    ],
-    "*.scss": [
-      "prettier --write"
-    ],
-    "*.json": [
-      "prettier --write"
-    ],
-    "*.md": [
       "prettier --write"
     ]
   },
@@ -36,6 +20,7 @@
     "@tanstack/react-query": "^5.90.2",
     "axios": "^1.13.2",
     "classnames": "^2.5.1",
+    "html-react-parser": "^5.2.11",
     "i18next": "^25.7.3",
     "react": "^19.1.1",
     "react-dom": "^19.2.0",

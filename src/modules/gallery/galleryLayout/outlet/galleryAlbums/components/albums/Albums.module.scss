@@ -1,0 +1,76 @@
+.albums {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &__list {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+
+        @include maxWidthTablet {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include maxWidthMobile {
+            grid-template-columns: repeat(1, 1fr);
+        }
+    }
+
+    &__item {
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        cursor: pointer;
+
+        @include minWidthDesktop {
+            max-width: 416px;
+            height: 261px;
+            padding: 0 20px 17px;
+        }
+
+        @include maxWidthTablet {
+            width: 100%;
+            height: 26.042vw;
+            padding: 0 20px 20px;
+        }
+
+        @include maxWidthMobile {
+            width: 100%;
+            height: 56vw;
+            padding: 0 16px 8px;
+        }
+
+        &:hover {
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                background: #00000033;
+            }
+        }
+
+        &-title {
+            position: relative;
+            z-index: 1;
+        }
+    }
+
+    &__button {
+        width: 272px;
+        margin-top: 56px;
+
+        @include maxWidthMobile {
+            width: 100%;
+            margin-top: 24px;
+        }
+    }
+}

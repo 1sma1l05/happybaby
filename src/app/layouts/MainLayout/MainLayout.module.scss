@@ -5,5 +5,9 @@
 
   &__content {
     margin: 0 0 var(--section-gap);
+
+    &--not-found {
+      margin: 0;
+    }
   }
 }

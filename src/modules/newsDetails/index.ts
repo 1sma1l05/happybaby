@@ -1,3 +1,3 @@
-export { NewsDetailsHero } from './newsDetailsHero/ui/NewsDetailsHero';
-export { NewsDetailsInfo } from './newsDetailsInfo/NewsDetailsInfo';
-export { NewsDetailsRelated } from './newsDetailsRelated/NewsDetailsRelated';
+export { NewsDetailsHero } from './components/newsDetailsHero/NewsDetailsHero';
+export { NewsDetailsInfo } from './components/newsDetailsInfo/ui/NewsDetailsInfo';
+export { NewsDetailsRelated } from './components/newsDetailsRelated/ui/NewsDetailsRelated';

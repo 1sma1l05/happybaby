@@ -3,6 +3,7 @@ import { getDocumentsList } from '../api';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useLocalized } from '@/shared/lib/i18n/useLocalized';
 
+
 export const useAboutDocuments = () => {
   const { data } = useSuspenseQuery({
     queryKey: ['aboutDocuments'],
@@ -10,5 +11,6 @@ export const useAboutDocuments = () => {
   });
   const { t } = useTranslation();
   const { tField } = useLocalized();
-  return { documentsList: data, t, tField };
+  const documentsList = data ? [...data].sort((a, b) => a.order - b.order) : [];
+  return { documentsList, t, tField };
 };

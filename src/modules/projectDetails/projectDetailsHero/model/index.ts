@@ -1,1 +1,0 @@
-export { useProjectDetailsHero } from './useProjectDetailsHero';

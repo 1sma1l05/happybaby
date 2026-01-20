@@ -1,1 +1,0 @@
-export { fakeDataNews } from './fakeData';
