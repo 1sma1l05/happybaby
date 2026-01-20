@@ -1,12 +1,11 @@
 import styles from './PublicationsEvents.module.scss';
-import { Button } from '@/shared/ui';
-import { NewsCard } from '../../../components';
-import { useMemo, useState } from 'react';
 import { usePublicationsNewsType } from '../../model';
+import { useMemo, useState } from 'react';
+import { Button } from '@/shared/ui';
+import { NewsCard } from '@/components';
 
 export const PublicationsEvents = () => {
   const { publicationsNewsType } = usePublicationsNewsType('event');
-  console.log(publicationsNewsType, 'events')
   const itemsPerPage = 9;
   const totalPages = Math.ceil(publicationsNewsType.length / itemsPerPage);
   const [page, setPage] = useState(1);

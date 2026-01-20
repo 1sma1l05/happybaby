@@ -1,10 +1,10 @@
 import styles from './ProjectsCard.module.scss';
-import { env } from '@/shared/config';
+import { useNavigate } from 'react-router-dom';
 import { endpoints } from '@/shared/api/endpoints';
 import { ProjectType } from '@/shared/types';
-import { useNavigate } from 'react-router-dom';
 import { useLocalized } from '@/shared/lib/i18n/useLocalized';
 import { Typography, Button } from '@/shared/ui';
+import { env } from '@/shared/config/env';
 
 interface ProjectsCardProps {
   projectsItem: ProjectType;
@@ -18,8 +18,8 @@ export const ProjectsCard = ({ projectsItem }: ProjectsCardProps) => {
   const description = tField(projectsItem, 'description');
 
   const navigateToDetails = () => {
-    navigate(endpoints.projects.projectsDetails(slug))
-  }
+    navigate(endpoints.projects.projectsDetails(slug));
+  };
 
   return (
     <div className={styles['projects-card']}>
@@ -27,14 +27,26 @@ export const ProjectsCard = ({ projectsItem }: ProjectsCardProps) => {
         <img src={env.MEDIA_BASE_URL + photo} alt='image' />
       </div>
       <div className={styles['projects-card__text']}>
-        <Typography color='gray-950' variant='h4' weight='semibold' className={styles['projects-card__title']}>
+        <Typography
+          color='gray-950'
+          variant='h4'
+          weight='semibold'
+          className={styles['projects-card__title']}>
           {title}
         </Typography>
-        <Typography color='gray-950' variant='h5' weight='regular' className={styles['projects-card__description']}>
+        <Typography
+          color='gray-950'
+          variant='h5'
+          weight='regular'
+          className={styles['projects-card__description']}>
           {description}
         </Typography>
       </div>
-      <Button type='details' onClick={navigateToDetails} className={styles['projects-card__button']} />
+      <Button
+        type='details'
+        onClick={navigateToDetails}
+        className={styles['projects-card__button']}
+      />
     </div>
   );
 };

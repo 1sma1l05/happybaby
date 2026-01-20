@@ -1,8 +1,8 @@
 import styles from './PublicationsNews.module.scss';
-import { Button } from '@/shared/ui';
-import { NewsList } from '../../../components';
-import { useState } from 'react';
 import { usePublicationsNewsType } from '../../model';
+import { useState } from 'react';
+import { Button } from '@/shared/ui';
+import { NewsList } from '@/components';
 
 export const PublicationsNews = () => {
   const { publicationsNewsType } = usePublicationsNewsType('news');
