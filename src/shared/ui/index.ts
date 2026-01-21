@@ -5,3 +5,4 @@ export { Container } from './container/view/Container';
 export { Typography } from './typography/view/Typography';
 export { DonateDetailsModal } from '../../components/donateDetailsModal/ui/DonateDetailsModal';
 export { Carusel } from './Carusel/Carusel';
+export { Modal } from './modal/view/Modal';

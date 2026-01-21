@@ -1,7 +1,7 @@
 import styles from './AboutHero.module.scss';
+import { useAboutHero } from '../model';
 import { Typography } from '@/shared/ui';
 import { HeroWrapper } from '@/components';
-import { useAboutHero } from '../model';
 
 export const AboutHero = () => {
   const { background, name, description } = useAboutHero();
@@ -11,7 +11,11 @@ export const AboutHero = () => {
         <Typography color='white-100' variant='h1' weight='bold'>
           {name}
         </Typography>
-        <Typography color='white-100' variant='h5' weight='regular' className={styles['about-hero__description']}>
+        <Typography
+          color='white-100'
+          variant='h5'
+          weight='regular'
+          className={styles['about-hero__description']}>
           {description}
         </Typography>
       </div>

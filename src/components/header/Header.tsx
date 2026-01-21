@@ -3,8 +3,9 @@ import { MobileMenuModal } from '../mobileMenuModal/MobileMenuModal';
 import { LanguageSelect } from '../languageSelect/LanguageSelect';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useState } from 'react';
 import { MainLogo } from '@/shared/assets';
-import { Button, Container } from '@/shared/ui';
+import { Button, Container, DonateDetailsModal, Modal } from '@/shared/ui';
 import { headerNav } from '@/shared/consts/consts';
 
 interface HeaderProps {

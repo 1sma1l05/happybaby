@@ -1,5 +1,5 @@
 export type { ProjectType } from './project.types';
-export type { NewsCardType } from './newsCard.types';
+export type { NewsItemType } from './newsCard.types';
 export type { HeroType } from './hero.types';
 export type { SliderCardPrimaryType } from './SliderCardPrimary.types';
 export type { SliderCardSecondaryType } from './SliderCardSecondary.types';

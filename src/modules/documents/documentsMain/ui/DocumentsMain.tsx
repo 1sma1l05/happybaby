@@ -1,12 +1,13 @@
 import styles from './DocumentsMain.module.scss';
-import { Container } from "@/shared/ui";
-import { DocumentsList } from "../components";
+import { DocumentsList } from '../components';
+import { Container } from '@/shared/ui';
 
 export const DocumentsMain = () => {
-    return <div className={styles['documents-main']}>
-        <Container>
-            <DocumentsList />
-        </Container>
+  return (
+    <div className={styles['documents-main']}>
+      <Container>
+        <DocumentsList />
+      </Container>
     </div>
+  );
 };
-
