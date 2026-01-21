@@ -1,14 +1,26 @@
+.modal-background {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 50;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 0;
+  overflow-y: auto;
+}
+
 .modal {
   width: 366px;
   background-color: var(--color-secondary);
   border-radius: 35px;
-  cursor: auto;
   padding: 25px 23px 30px;
+  height: auto;
+  max-height: none;
 
   @include maxWidthTablet {
     width: 280px;
-    max-height: 578px;
-    padding: 20px;
   }
 
   &__main-logo {

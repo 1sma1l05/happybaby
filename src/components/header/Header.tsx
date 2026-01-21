@@ -8,66 +8,53 @@ import { MainLogo } from '@/shared/assets';
 import { Button, Container, DonateDetailsModal, Modal } from '@/shared/ui';
 import { headerNav } from '@/shared/consts/consts';
 
-export const Header = () => {
+interface HeaderProps {
+  toggleMenu?: () => void;
+  toggleModal?: () => void;
+  isOpenMenu: boolean;
+}
+
+export const Header = ({ toggleMenu, toggleModal, isOpenMenu }: HeaderProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const navigateToHome = () => {
     navigate('/');
   };
-
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const handleToggle = () => {
-    setIsMenuOpen((prev) => !prev);
-  };
-
-  const [openModal, setOpenModal] = useState<boolean>(false);
-
   return (
-    <>
-      <header className={styles.header}>
-        <Container className={styles.header__container}>
-          <MainLogo className={styles.header__mainLogo} onClick={navigateToHome} />
-          <div className={styles.header__rightBlock}>
-            <nav className={styles.header__nav}>
-              {headerNav.map((item) => (
-                <Button type='nav' to={item.to} key={item.id}>
-                  {t(`${item.title}`)}
-                </Button>
-              ))}
-            </nav>
-            <LanguageSelect />
-            <Button
-              type='donate'
-              onClick={() => setOpenModal(true)}
-              className={styles.header__button}
+    <header className={styles.header}>
+      <Container className={styles.header__container}>
+        <MainLogo className={styles.header__mainLogo} onClick={navigateToHome} />
+        <div className={styles.header__rightBlock}>
+          <nav className={styles.header__nav}>
+            {headerNav.map((item) => (
+              <Button type='nav' to={item.to} key={item.id}>
+                {t(`${item.title}`)}
+              </Button>
+            ))}
+          </nav>
+          <LanguageSelect />
+          <Button type='donate' onClick={toggleModal} className={styles.header__button} />
+          <div className={styles.header__burgerMenu}>
+            <input
+              type='checkbox'
+              id='burger-toggle'
+              className={styles.burgerToggle}
+              checked={isOpenMenu}
+              onChange={toggleMenu}
             />
-            <div className={styles.header__burgerMenu}>
-              <input
-                type='checkbox'
-                id='burger-toggle'
-                className={styles.burgerToggle}
-                checked={isMenuOpen}
-                onChange={handleToggle}
-              />
-              <label htmlFor='burger-toggle' className={styles.burgerButton}>
-                <span></span>
-                <span></span>
-                <span></span>
-              </label>
-            </div>
+            <label htmlFor='burger-toggle' className={styles.burgerButton}>
+              <span></span>
+              <span></span>
+              <span></span>
+            </label>
           </div>
-          <MobileMenuModal
-            isMenuOpen={isMenuOpen}
-            handleToggle={handleToggle}
-            toggleModal={() => setOpenModal(true)}
-          />
-        </Container>
-      </header>
-      {openModal && (
-        <Modal onClose={() => setOpenModal(false)}>
-          <DonateDetailsModal toggleModal={() => setOpenModal(false)} />
-        </Modal>
-      )}
-    </>
+        </div>
+        <MobileMenuModal
+          toggleMenu={toggleMenu}
+          toggleModal={toggleModal}
+          isOpenMenu={isOpenMenu}
+        />
+      </Container>
+    </header>
   );
 };
