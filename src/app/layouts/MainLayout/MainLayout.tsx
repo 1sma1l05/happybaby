@@ -1,20 +1,31 @@
 import styles from './MainLayout.module.scss';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation, matchRoutes } from 'react-router-dom';
 import { Suspense, useEffect, useState } from 'react';
-import { DonateDetailsModal, DonateWidget, Footer, Header, Loader } from '@/components';
-import { paths } from '@/shared/consts';
-import { matchRoutes } from 'react-router-dom';
 import classNames from 'classnames';
+import { DonateDetailsModal, DonateWidget, Footer, Header, Loader } from '@/components';
+import { paths, routes } from '@/shared/consts';
 
 export const MainLayout = () => {
-  const [modal, setModal] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isOpenMenu, setIsOpenMenu] = useState(false);
+  const [isOpenModal, setIsOpenModal] = useState(false);
+  const [showDonateWidget, setShowDonateWidget] = useState(true);
   const { pathname } = useLocation();
+
+  const toggleMenu = () => {
+    setIsOpenMenu((prev) => !prev);
+  };
+
+  const toggleModal = () => {
+    setIsOpenModal((prev) => !prev);
+  };
+
+  const isHomePage = pathname === paths.home;
+  const isNotFoundPage = !matchRoutes(routes, pathname);
 
   const isNewsPage = [
     paths.news.publications.publicationsNews,
     paths.news.publications.publicationsStory,
-    paths.news.publications.publicationsEvent
+    paths.news.publications.publicationsEvent,
   ].includes(pathname);
 
   const isGalleryPage = [
@@ -33,54 +44,50 @@ export const MainLayout = () => {
     });
   }, [pathname]);
 
-  const handleToggle = () => {
-    setIsMenuOpen((prev) => !prev);
-  };
-
-  const toggleModal = () => {
-    setModal(!modal);
-  };
-
   useEffect(() => {
-    if (modal || isMenuOpen) {
+    if (isOpenMenu || isOpenModal) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
     }
-  }, [modal, isMenuOpen]);
+  }, [isOpenMenu, isOpenModal]);
 
-  const isHomePage = pathname === paths.home;
+  useEffect(() => {
+    if (!isHomePage) return;
 
-  const routes = [
-    { path: paths.home },
-    { path: paths.about },
-    { path: paths.reports },
-    { path: paths.projects },
-    { path: paths.projectsDetails },
+    const handleScroll = () => {
+      setShowDonateWidget(window.scrollY >= 80);
+    };
 
-    { path: paths.news.newsMain },
-    { path: paths.news.publications.publicationsNews },
-    { path: paths.news.publications.publicationsStory },
-    { path: paths.news.publications.publicationsEvent },
-    { path: paths.news.publications.publicationDetails },
+    // первичная проверка
+    handleScroll();
 
-    { path: paths.gallery.galleryMain },
-    { path: paths.gallery.albums.albumsMain },
-    { path: paths.gallery.albums.albumsDetails },
-    { path: paths.gallery.photos.photosMain },
-    { path: paths.gallery.videos.videosMain },
-  ];
+    window.addEventListener('scroll', handleScroll);
 
-  const isNotFoundPage = !matchRoutes(routes, pathname);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [isHomePage]);
 
   return (
     <div className={styles.layout}>
-      <Header isMenuOpen={isMenuOpen} handleToggle={handleToggle} toggleModal={toggleModal} />
+      <Header toggleMenu={toggleMenu} toggleModal={toggleModal} isOpenMenu={isOpenMenu} />
       <Suspense fallback={<Loader />}>
-        <div className={classNames(styles['layout__content'], isNotFoundPage && styles['layout__content--not-found'])}>
-          {isHomePage && <DonateWidget isMenuOpen={isMenuOpen} toggleModal={toggleModal} />}
+        <div
+          className={classNames(
+            styles['layout__content'],
+            isNotFoundPage && styles['layout__content--not-found'],
+          )}>
+          {isHomePage && (
+            <DonateWidget
+              className={classNames(styles.donateWidget, {
+                [styles.visible]: showDonateWidget,
+              })}
+              toggleModal={toggleModal}
+            />
+          )}
           <Outlet />
-          {modal && <DonateDetailsModal toggleModal={toggleModal} />}
+          {isOpenModal && <DonateDetailsModal toggleModal={toggleModal} />}
         </div>
         <Footer />
       </Suspense>

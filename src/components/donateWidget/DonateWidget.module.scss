@@ -6,11 +6,6 @@
   cursor: pointer;
   bottom: 40px;
   left: 40px;
-  transition: 0.3s;
-
-  &--close {
-    margin-left: -100%;
-  }
 
   @include minWidthDesktop {
     transition: 0.2s;

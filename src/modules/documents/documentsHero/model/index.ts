@@ -1,1 +1,1 @@
-export { useReportsHero } from './useDocumentsHero';
+export { useDocumentsHero } from './useDocumentsHero';

@@ -8,18 +8,17 @@ import { Button, Container } from '@/shared/ui';
 import { headerNav } from '@/shared/consts/consts';
 
 interface HeaderProps {
-  isMenuOpen: boolean;
-  handleToggle: () => void;
+  toggleMenu?: () => void;
   toggleModal?: () => void;
+  isOpenMenu: boolean;
 }
 
-export const Header = ({ isMenuOpen, handleToggle, toggleModal }: HeaderProps) => {
+export const Header = ({ toggleMenu, toggleModal, isOpenMenu }: HeaderProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const navigateToHome = () => {
     navigate('/');
   };
-
   return (
     <header className={styles.header}>
       <Container className={styles.header__container}>
@@ -35,7 +34,13 @@ export const Header = ({ isMenuOpen, handleToggle, toggleModal }: HeaderProps) =
           <LanguageSelect />
           <Button type='donate' onClick={toggleModal} className={styles.header__button} />
           <div className={styles.header__burgerMenu}>
-            <input type='checkbox' id='burger-toggle' className={styles.burgerToggle} checked={isMenuOpen} onChange={handleToggle} />
+            <input
+              type='checkbox'
+              id='burger-toggle'
+              className={styles.burgerToggle}
+              checked={isOpenMenu}
+              onChange={toggleMenu}
+            />
             <label htmlFor='burger-toggle' className={styles.burgerButton}>
               <span></span>
               <span></span>
@@ -43,7 +48,11 @@ export const Header = ({ isMenuOpen, handleToggle, toggleModal }: HeaderProps) =
             </label>
           </div>
         </div>
-        <MobileMenuModal isMenuOpen={isMenuOpen} handleToggle={handleToggle} toggleModal={toggleModal} />
+        <MobileMenuModal
+          toggleMenu={toggleMenu}
+          toggleModal={toggleModal}
+          isOpenMenu={isOpenMenu}
+        />
       </Container>
     </header>
   );
