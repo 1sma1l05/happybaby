@@ -1,8 +1,8 @@
 import styles from './HomePage.module.scss';
 import { useEffect, useState } from 'react';
-import { DonateDetailsModal, DonateWidget } from '@/components';
+import { DonateDetailsModal, Modal } from '@/shared/ui';
 import { AboutFund, Hero, Faq, KeyPrograms, Partners } from '@/modules/home';
-import { Modal } from '@/shared/ui';
+import { DonateWidget } from '@/components';
 
 export const HomePage = () => {
   const [openModal, setOpenModal] = useState<boolean>(false);
@@ -18,7 +18,6 @@ export const HomePage = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   });
-
   return (
     <div className={styles['home-page']}>
       <Hero />

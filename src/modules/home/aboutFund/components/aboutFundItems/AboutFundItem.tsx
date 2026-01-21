@@ -17,9 +17,13 @@ interface AboutFundItemProps {
 
 export const AboutFundItem = ({ aboutFundItem, fallbackImages, slug }: AboutFundItemProps) => {
   const { tField } = useAboutFund();
+  if (!aboutFundItem) {
+    return null; // or loader / skeleton
+  }
   const title = tField(aboutFundItem, 'title');
   const description = tField(aboutFundItem, 'description');
-  const photos = aboutFundItem.photos.length > 0 ? aboutFundItem.photos : fallbackImages;
+  const photos =
+    aboutFundItem.photos && aboutFundItem.photos.length > 0 ? aboutFundItem.photos : fallbackImages;
 
   return (
     <div className={classNames(styles['about-fund__item'], styles[`about-fund__item--${slug}`])}>
