@@ -5,4 +5,3 @@ export type { SliderCardPrimaryType } from './SliderCardPrimary.types';
 export type { SliderCardSecondaryType } from './SliderCardSecondary.types';
 export type { SliderCardTertiaryType } from './SliderCardTertiary.types';
 export type { SocialItem } from './socialItem.types';
-export type { SocialLinkType } from './socialLink.types';
