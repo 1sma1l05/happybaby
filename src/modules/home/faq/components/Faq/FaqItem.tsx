@@ -1,9 +1,9 @@
 import styles from './Faq.module.scss';
-import classNames from 'classnames';
 import { useFaq } from '../../model';
+import { FaqItemType } from '../../model/types';
+import classNames from 'classnames';
 import { useState } from 'react';
 import { Typography } from '@/shared/ui';
-import { FaqItemType } from '../../model/types';
 import { IconCircleArrow } from '@/shared/assets';
 
 interface FaqItemProps {
@@ -18,12 +18,27 @@ export const FaqItem = ({ faqItem }: FaqItemProps) => {
   return (
     <li className={styles['faq__item']}>
       <div className={styles['faq__item-question']}>
-        <Typography color='brown' variant='bodyText' weight='semibold' className={styles['faq__item-question-text']}>
+        <Typography
+          color='brown'
+          variant='bodyText'
+          weight='semibold'
+          className={styles['faq__item-question-text']}>
           {question}
         </Typography>
-        <IconCircleArrow direction='down' className={classNames(styles['faq__item-question-icon'], isOpen && styles['faq__item-question-icon--isOpen'])} onClick={() => setIsOpen(!isOpen)} />
+        <IconCircleArrow
+          direction='down'
+          className={classNames(
+            styles['faq__item-question-icon'],
+            isOpen && styles['faq__item-question-icon--isOpen'],
+          )}
+          onClick={() => setIsOpen(!isOpen)}
+        />
       </div>
-      <Typography color='brown' variant='bodyText' weight='regular' className={classNames(styles['faq__item-answer'], styles[`faq__item-answer--${isOpen}`])}>
+      <Typography
+        color='brown'
+        variant='bodyText'
+        weight='regular'
+        className={classNames(styles['faq__item-answer'], styles[`faq__item-answer--${isOpen}`])}>
         {answer}
       </Typography>
     </li>

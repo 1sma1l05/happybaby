@@ -1,16 +1,30 @@
 .menuModal__wrapper {
-  position: absolute;
+  position: fixed;
   top: 0;
   right: 0;
   bottom: 0;
   left: 0;
   z-index: 10;
   transition: 0.3s;
-
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.208) 0%,
+    rgba(0, 0, 0, 0.289) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  transition:
+    background 0.3s,
+    transform 0.3s;
 
   &--close {
+    background-color: transparent;
+    pointer-events: none;
     transform: translateY(-100%);
   }
+}
+.back {
+  height: 100%;
+  width: 100%;
 }
 
 .menuModal {
