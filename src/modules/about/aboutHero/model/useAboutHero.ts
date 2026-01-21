@@ -1,4 +1,4 @@
-import { env } from '@/shared/config';
+import { env } from '@/shared/config/env';
 import { getAboutHero } from '../api';
 import { useLocalized } from '@/shared/lib/i18n/useLocalized';
 import { useSuspenseQuery } from '@tanstack/react-query';
@@ -7,7 +7,7 @@ import aboutHeroBackground from '@/shared/assets/images/about-hero-background.jp
 export const useAboutHero = () => {
   const { data } = useSuspenseQuery({
     queryKey: ['aboutHero'],
-    queryFn: getAboutHero
+    queryFn: getAboutHero,
   });
   const background = data.cover ? env.MEDIA_BASE_URL + data.cover : aboutHeroBackground;
   const { tField } = useLocalized();

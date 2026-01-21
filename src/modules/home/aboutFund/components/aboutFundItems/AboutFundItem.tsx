@@ -6,7 +6,7 @@ import {
   MissionAndGoalsMedia,
 } from '@/modules/about/missionAndGoals/model';
 import { Typography } from '@/shared/ui';
-import { env } from '@/shared/config';
+import { env } from '@/shared/config/env';
 import { parseHtmlToTypography } from '@/shared/lib';
 
 interface AboutFundItemProps {

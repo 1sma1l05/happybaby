@@ -1,4 +1,4 @@
-services: 
+services:
   happybaby_frontend:
     container_name: happybaby_frontend
     build:
@@ -12,4 +12,4 @@ services:
     command: >
       sh -c "npm install --save-dev typescript && npm run build"
     ports:
-      - "3000:3000"
+      - '3000:3000'

@@ -63,7 +63,28 @@ export const DonateDetailsModal: FC<DonateDetailsModalProps> = ({ toggleModal })
           <Typography variant='bodyText' weight='regular'>
             {founder_name}
           </Typography>
+          {copiedField === 'current_account' ? (
+            <img src={checkMark} alt='icon' className={styles.checkmark} />
+          ) : (
+            <IconCopy onClick={() => handleCopy(current_account, 'current_account')} />
+          )}
         </div>
+        <div className={styles['modal__item']}>
+          <Typography variant='h5' weight='medium' className={styles['modal__item-text']}>
+            ИНН :{' '}
+            <Typography variant='bodyText' weight='regular'>
+              {inn}
+            </Typography>
+          </Typography>
+          {copiedField === 'inn' ? (
+            <img src={checkMark} alt='icon' className={styles.checkmark} />
+          ) : (
+            <IconCopy onClick={() => handleCopy(inn, 'inn')} />
+          )}
+        </div>
+        <Typography variant='bodyText' weight='regular'>
+          {founder_name}
+        </Typography>
       </div>
     </div>
   );
