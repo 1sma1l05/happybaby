@@ -269,4 +269,10 @@ export const IconCircleArrowBig: FC<IconProps & { direction?: 'left' | 'right'; 
   );
 };
 
-
+export const Spiner = () => {
+  return (
+    <div className={styles['loader']}>
+      <span className={styles['spiner']}></span>
+    </div>
+  )
+}

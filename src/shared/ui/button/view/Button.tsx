@@ -4,10 +4,10 @@ import { Typography } from '../../typography/view/Typography';
 import { FC } from 'react';
 import classNames from 'classnames';
 import { useNavigate } from 'react-router-dom';
-import { IconArrow } from '@/shared/assets/icons/Icons';
+import { IconArrow, Spiner } from '@/shared/assets/icons/Icons';
 import { useTranslation } from 'react-i18next';
 
-export const Button: FC<ButtonProps> = ({ type, onClick, to, disabled, fullWidth, children, className }) => {
+export const Button: FC<ButtonProps> = ({ type, onClick, to, isLoading, disabled, fullWidth, children, className }) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
@@ -28,7 +28,7 @@ export const Button: FC<ButtonProps> = ({ type, onClick, to, disabled, fullWidth
       case 'showMore':
         return (
           <Typography variant='h5' weight='bold' className={styles[`button--${type}-text`]}>
-            {t('button.showMore')} <IconArrow direction='down' />
+            {t('button.showMore')} {isLoading ? <Spiner /> : <IconArrow direction='down' />}
           </Typography>
         );
       case 'readMore':

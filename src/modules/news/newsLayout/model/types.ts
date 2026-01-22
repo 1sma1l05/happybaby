@@ -1,3 +1,10 @@
+export type NewsType = {
+    count: number
+    next: string | number
+    previous: string | number
+    results: NewsItemType[]
+}
+
 export type NewsItemType = {
     id: number
     cover: string
@@ -8,3 +15,5 @@ export type NewsItemType = {
     formatted_date: string
     slug: string
 }
+
+

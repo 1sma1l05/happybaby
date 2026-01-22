@@ -54,6 +54,6 @@ export const endpoints = {
   news: {
     publications: '/news/publications/',
     publicationDetails: (slug: string) => `/news/publication/${slug}/`,
-    publicationsNewsType: (news_type: string) => `/news/publications/${news_type}/`
+    publicationsNewsType: (news_type: string, page: number, limit: number) => `/news/publications/${news_type}?limit=${limit}&page=${page}`
   }
 };

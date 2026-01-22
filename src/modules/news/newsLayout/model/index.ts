@@ -1,1 +1,1 @@
-export type { NewsItemType } from './types';
+export type { NewsType, NewsItemType } from './types';

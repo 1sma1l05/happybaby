@@ -1,0 +1,19 @@
+.news-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &__button {
+        width: 272px;
+        margin-top: 56px;
+
+        @include maxWidthTablet {
+            margin-top: 32px;
+        }
+
+        @include maxWidthMobile {
+            width: 100%;
+            margin-top: 16px;
+        }
+    }
+}

@@ -1,8 +1,8 @@
 import { api } from "@/app/providers/axios";
 import { endpoints } from "@/shared/api/endpoints";
-import { NewsItemType } from "../../model";
+import { NewsType } from "../../model";
 
-export const getPublicationsNewsType = async (news_type: string): Promise<NewsItemType[]> => {
-    const response = await api.get(endpoints.news.publicationsNewsType(news_type));
-    return response.data;
+export const getPublicationsNewsType = async (news_type: string, page: number, limit: number): Promise<NewsType> => {
+  const response = await api.get(endpoints.news.publicationsNewsType(news_type, page, limit));
+  return response.data;
 }
