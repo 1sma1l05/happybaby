@@ -14,13 +14,13 @@ export const endpoints = {
     missionAndGoals: '/about_us/items/',
     team: '/about_us/team/',
     docs: '/about_us/docs/',
-    contacts: '/about_us/contacts/'
+    contacts: '/about_us/contacts/',
   },
   projects: {
     projectsList: '/projects/',
     projectsDetails: (slug: string) => `/projects/${slug}/`,
     projectsDetailsMedia: (slug: string) => `/projects/${slug}/media/`,
-    projectsDetailsReports: (slug: string) => `/projects/${slug}/reports/`
+    projectsDetailsReports: (slug: string) => `/projects/${slug}/reports/`,
   },
   footer: {
     contacts: '/contacts/address/',
@@ -34,14 +34,14 @@ export const endpoints = {
   },
   documents: {
     reports: '/documents/reports/',
-    reportsDetails: (slug: string) => `/documents/reports/${slug}/`
+    reportsDetails: (slug: string) => `/documents/reports/${slug}/`,
   },
   pages: {
     aboutUs: '/pages/about-us/',
     projects: '/pages/projects/',
     news: '/pages/news/',
     docs: '/pages/docs',
-    gallery: '/pages/gallery/'
+    gallery: '/pages/gallery/',
   },
   gallery: {
     albums: '/gallery/albums/',
@@ -52,8 +52,9 @@ export const endpoints = {
     videoDetails: (id: string) => `/gallery/videos/${id}/`,
   },
   news: {
-    publications: '/news/publications/',
+    publications: (page: number, limit: number) => `/news/publications?limit=${limit}&page=${page}`,
     publicationDetails: (slug: string) => `/news/publication/${slug}/`,
-    publicationsNewsType: (news_type: string, page: number, limit: number) => `/news/publications/${news_type}?limit=${limit}&page=${page}`
-  }
+    publicationsNewsType: (news_type: string, page: number, limit: number) =>
+      `/news/publications/${news_type}?limit=${limit}&page=${page}`,
+  },
 };
