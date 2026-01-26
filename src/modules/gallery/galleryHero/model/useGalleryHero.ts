@@ -10,7 +10,7 @@ export const useGalleryHero = () => {
   });
   const background = data?.cover ? data.cover : fallbackGalleryHero.cover;
   const { tField } = useLocalized();
-  const name = tField(data, 'name');
-  const description = tField(data, 'description');
+  const name = tField(data || fallbackGalleryHero, 'name');
+  const description = tField(data || fallbackGalleryHero, 'description');
   return { background, name, description };
 };

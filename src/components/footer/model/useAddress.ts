@@ -1,5 +1,5 @@
 import { useLocalized } from '@/shared/lib/i18n/useLocalized';
-import { getAddress } from '../api';
+import { getAddress } from '../api/';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
 export const useAddress = () => {

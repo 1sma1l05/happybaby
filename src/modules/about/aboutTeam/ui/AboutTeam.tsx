@@ -1,6 +1,6 @@
 import styles from './AboutTeam.module.scss';
-import { useTeam } from '../model';
 import { TeamList } from '../components';
+import { useTeam } from '../model';
 import { Container, Typography } from '@/shared/ui';
 
 export const AboutTeam = () => {

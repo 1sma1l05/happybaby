@@ -1,5 +1,5 @@
-import { Publications } from "@/components/publications/Publications";
+import { Publications } from '@/components/publications/Publications';
 
 export const PublicationsStories = () => {
-  return <Publications news_type="story" />
+  return <Publications news_type='story' />;
 };

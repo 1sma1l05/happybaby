@@ -1,18 +1,15 @@
-import { useTranslation } from 'react-i18next'
-import { getLocalizedField } from './getLocalizedField'
-import { Language } from '@/shared/config/languages'
+import { useTranslation } from 'react-i18next';
+import { getLocalizedField, LocalizedRecord } from './getLocalizedField';
+import { Language } from '@/shared/config/languages';
 
 export const useLocalized = () => {
-    const { i18n } = useTranslation()
-    const lang = i18n.language as Language
+  const { i18n } = useTranslation();
+  const lang = i18n.language as Language;
 
-    const tField = <T>(
-        item: T | undefined,
-        field: string
-    ): string | null => {
-        const value = getLocalizedField(item as any, field, lang)
-        return value.trim() === '' ? null : value
-    }
+  const tField = <T extends LocalizedRecord>(item: T | undefined, field: string): string | null => {
+    const value = getLocalizedField(item, field, lang);
+    return value.trim() === '' ? null : value;
+  };
 
-    return { tField, lang }
-}
+  return { tField, lang };
+};

@@ -1,5 +1,5 @@
 import styles from './MobileMenuModal.module.scss';
-import { FC } from 'react';
+import { FC, useEffect } from 'react';
 import classNames from 'classnames';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +21,18 @@ export const MobileMenuModal: FC<MobileMenuModalProps> = ({
   isOpenMenu,
 }) => {
   const { t } = useTranslation();
+  useEffect(() => {
+    if (!isOpenMenu) {
+      document.body.style.overflow = '';
+      return;
+    }
+
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpenMenu]);
   return createPortal(
     <div
       className={classNames(

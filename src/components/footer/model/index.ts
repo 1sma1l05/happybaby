@@ -1,1 +1,2 @@
-export type { Address } from './types';
+export type { AddressType } from './types';
+export { useAddress } from './useAddress';

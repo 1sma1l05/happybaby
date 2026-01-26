@@ -1,13 +1,13 @@
 import { getTeam } from '../api';
 import { useLocalized } from '@/shared/lib/i18n/useLocalized';
-import { useTranslation } from 'react-i18next';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useMediaQuery, breakpoints } from '@/shared/lib';
+import { useTranslation } from 'react-i18next';
 
 export const useTeam = () => {
   const { data } = useSuspenseQuery({
     queryKey: ['aboutTeam'],
-    queryFn: getTeam
+    queryFn: getTeam,
   });
   const { t } = useTranslation();
   const { tField } = useLocalized();

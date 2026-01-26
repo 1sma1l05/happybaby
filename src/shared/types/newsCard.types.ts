@@ -1,7 +1,10 @@
-export type NewsCardType = {
+export type NewsItemType = {
   id: number;
-  image: string;
-  title: string;
-  description: string;
-  date: string;
+  cover: string;
+  title_ru: string | null;
+  title_en: string | null;
+  short_description_ru: string | null;
+  short_description_en: string | null;
+  formatted_date: string;
+  slug: string;
 };

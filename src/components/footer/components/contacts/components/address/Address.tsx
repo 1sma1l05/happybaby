@@ -1,7 +1,7 @@
 import styles from '../../ui/Contacts.module.scss';
 import { Typography } from '@/shared/ui';
-import { useAddress } from '@/modules/address/model';
 import { IconCall, IconLocation, IconMail } from '@/shared/assets';
+import { useAddress } from '@/components/footer/model';
 
 export const Address = () => {
   const { address, tField } = useAddress();

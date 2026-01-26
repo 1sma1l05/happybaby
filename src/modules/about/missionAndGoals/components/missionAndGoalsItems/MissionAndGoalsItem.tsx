@@ -1,8 +1,8 @@
 import styles from './MissionAndGoalsItems.module.scss';
-import { env } from '@/shared/config';
-import classNames from 'classnames';
-import { Typography } from '@/shared/ui';
 import { MissionAndGoalsItemType, MissionAndGoalsMedia, useMissionAndGoals } from '../../model';
+import classNames from 'classnames';
+import { env } from '@/shared/config/env';
+import { Typography } from '@/shared/ui';
 
 interface AboutItemProps {
   aboutFundItem: MissionAndGoalsItemType;
@@ -19,17 +19,30 @@ export const MissionAndGoalsItem = ({ aboutFundItem, fallbackImages, slug }: Abo
   return (
     <div className={classNames(styles['about-fund__item'], styles[`about-fund__item--${slug}`])}>
       <div className={styles['about-fund__item-info']}>
-        <Typography color='brown' variant='h3' weight='bold' className={styles['about-fund__item-title']}>
+        <Typography
+          color='brown'
+          variant='h3'
+          weight='bold'
+          className={styles['about-fund__item-title']}>
           {title}
         </Typography>
-        <Typography color='gray-950' variant='h5' weight='regular' className={styles['about-fund__item-text']}>
+        <Typography
+          color='gray-950'
+          variant='h5'
+          weight='regular'
+          className={styles['about-fund__item-text']}>
           {description}
         </Typography>
       </div>
       {photos.length > 1 ? (
         <div className={styles['about-fund__item-img-wrapper']}>
           {photos.map((item, index) => (
-            <div className={classNames(styles['about-fund__item-img'], styles[`about-fund__item-img--${String(index)}`])} key={index}>
+            <div
+              className={classNames(
+                styles['about-fund__item-img'],
+                styles[`about-fund__item-img--${String(index)}`],
+              )}
+              key={index}>
               <img src={env.MEDIA_BASE_URL + item.photo} alt='img' />
             </div>
           ))}
