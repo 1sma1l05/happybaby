@@ -8,16 +8,20 @@ export const AboutHero = () => {
   return (
     <HeroWrapper heroType='primary' heroPage='about' background={background}>
       <div className={styles['about-hero__content']}>
-        <Typography color='white-100' variant='h1' weight='bold'>
-          {name}
-        </Typography>
-        <Typography
-          color='white-100'
-          variant='h5'
-          weight='regular'
-          className={styles['about-hero__description']}>
-          {description}
-        </Typography>
+        {name && (
+          <Typography color='white-100' variant='h1' weight='bold'>
+            {name}
+          </Typography>
+        )}
+        {description && (
+          <Typography
+            color='white-100'
+            variant='h5'
+            weight='regular'
+            className={styles['about-hero__description']}>
+            {description}
+          </Typography>
+        )}
       </div>
     </HeroWrapper>
   );

@@ -1,29 +1,20 @@
 import styles from './AboutFundItems.module.scss';
 import { useAboutFund } from '../../model';
 import classNames from 'classnames';
-import {
-  MissionAndGoalsItemType,
-  MissionAndGoalsMedia,
-} from '@/modules/about/missionAndGoals/model';
 import { Typography } from '@/shared/ui';
-import { env } from '@/shared/config/env';
 import { parseHtmlToTypography } from '@/shared/lib';
+import { MissionAndGoalsItemType } from '@/modules/about/missionAndGoals/model';
 
 interface AboutFundItemProps {
   aboutFundItem: MissionAndGoalsItemType;
-  fallbackImages: MissionAndGoalsMedia[];
   slug: string;
 }
 
-export const AboutFundItem = ({ aboutFundItem, fallbackImages, slug }: AboutFundItemProps) => {
+export const AboutFundItem = ({ aboutFundItem, slug }: AboutFundItemProps) => {
   const { tField } = useAboutFund();
-  if (!aboutFundItem) {
-    return null; // or loader / skeleton
-  }
+  const { photos } = aboutFundItem;
   const title = tField(aboutFundItem, 'title');
   const description = tField(aboutFundItem, 'description');
-  const photos =
-    aboutFundItem.photos && aboutFundItem.photos.length > 0 ? aboutFundItem.photos : fallbackImages;
 
   return (
     <div className={classNames(styles['about-fund__item'], styles[`about-fund__item--${slug}`])}>
@@ -48,13 +39,13 @@ export const AboutFundItem = ({ aboutFundItem, fallbackImages, slug }: AboutFund
                 styles[`about-fund__item-img--${String(index)}`],
               )}
               key={index}>
-              <img src={env.MEDIA_BASE_URL + item.photo} alt='img' />
+              <img src={item.photo} alt='img' />
             </div>
           ))}
         </div>
       ) : (
         <div className={styles['about-fund__item-img']}>
-          <img src={env.MEDIA_BASE_URL + photos[0].photo} alt='img' />
+          <img src={photos[0].photo} alt='img' />
         </div>
       )}
     </div>

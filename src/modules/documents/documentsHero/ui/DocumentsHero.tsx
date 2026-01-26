@@ -4,13 +4,20 @@ import { HeroWrapper } from '@/components';
 import { Typography } from '@/shared/ui';
 
 export const DocumentsHero = () => {
-  const { background, name } = useDocumentsHero();
+  const { background, name, description } = useDocumentsHero();
   return (
     <HeroWrapper heroType='secondary' heroPage='about' background={background}>
       <div className={styles['reports-hero__content']}>
-        <Typography color='white-100' variant='h1' weight='bold'>
-          {name}
-        </Typography>
+        {name && (
+          <Typography color='white-100' variant='h1' weight='bold'>
+            {name}
+          </Typography>
+        )}
+        {description && (
+          <Typography color='white-100' variant='h5' weight='regular'>
+            {description}
+          </Typography>
+        )}
       </div>
     </HeroWrapper>
   );

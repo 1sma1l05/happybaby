@@ -6,7 +6,7 @@ import { useLocalized } from '@/shared/lib/i18n/useLocalized';
 import { parseHtmlToTypography } from '@/shared/lib';
 
 interface ProjectDetailsResultsProps {
-  projectDetails: ProjectDetailsType
+  projectDetails: ProjectDetailsType;
 }
 
 export const ProjectDetailsResults = ({ projectDetails }: ProjectDetailsResultsProps) => {
@@ -14,18 +14,20 @@ export const ProjectDetailsResults = ({ projectDetails }: ProjectDetailsResultsP
   const { tField } = useLocalized();
   const results = tField(projectDetails, 'results');
 
-  return (
-    <section className={styles['project-details-results']}>
-      <Container>
-        <Typography color='brown' variant='h4' weight='semibold' align='left'>
-          {t('projectDetails.results')}
-        </Typography>
-        <div className={styles['project-details-results__texts']}>
-          <Typography color='gray-950' variant='h5' weight='regular'>
-            {results && parseHtmlToTypography(results, 'gray-950', 'h5')}
+  if (results) {
+    return (
+      <section className={styles['project-details-results']}>
+        <Container>
+          <Typography color='brown' variant='h4' weight='semibold' align='left'>
+            {t('projectDetails.results')}
           </Typography>
-        </div>
-      </Container>
-    </section>
-  );
+          <div className={styles['project-details-results__texts']}>
+            <Typography color='gray-950' variant='h5' weight='regular'>
+              {results && parseHtmlToTypography(results, 'gray-950', 'h5')}
+            </Typography>
+          </div>
+        </Container>
+      </section>
+    );
+  }
 };

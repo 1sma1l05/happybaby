@@ -1,4 +1,3 @@
-import styles from './GalleryDetailsMain.module.scss';
 import { AlbumDetailsList } from '../components';
 import { GalleryDetailsType } from '../../../model';
 import { Container } from '@/shared/ui';
@@ -10,7 +9,7 @@ interface GalleryDetailsMainProps {
 export const GalleryDetailsMain = ({ galleryDetails }: GalleryDetailsMainProps) => {
   const { media_assets } = galleryDetails;
   return (
-    <div className={styles['gallery-details-main']}>
+    <div>
       <Container>
         <AlbumDetailsList albumDetailsList={media_assets} />
       </Container>

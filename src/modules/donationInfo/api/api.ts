@@ -4,5 +4,5 @@ import { DonationInfoType } from '../model';
 
 export const getDonationInfo = async (): Promise<DonationInfoType> => {
   const response = await api.get(endpoints.contacts.donationInfo);
-  return response.data[0];
+  return response.data;
 };

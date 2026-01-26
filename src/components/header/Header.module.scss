@@ -13,18 +13,6 @@
     justify-content: space-between;
   }
 
-  &__mainLogo {
-    cursor: pointer;
-
-    @include minWidthTablet {
-      width: 220px;
-    }
-
-    @include maxWidthMobile {
-      width: 148px;
-    }
-  }
-
   &__rightBlock {
     display: flex;
 
@@ -101,7 +89,7 @@
     .burgerToggle {
       display: none;
 
-      &:checked+.burgerButton span:nth-child(1) {
+      &:checked + .burgerButton span:nth-child(1) {
         @include minWidthTablet {
           transform: translateY(9px) rotate(45deg);
         }
@@ -111,11 +99,11 @@
         }
       }
 
-      &:checked+.burgerButton span:nth-child(2) {
+      &:checked + .burgerButton span:nth-child(2) {
         opacity: 0;
       }
 
-      &:checked+.burgerButton span:nth-child(3) {
+      &:checked + .burgerButton span:nth-child(3) {
         @include minWidthTablet {
           transform: translateY(-9px) rotate(-45deg);
         }

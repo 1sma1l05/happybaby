@@ -32,30 +32,36 @@ export const OurDetails = () => {
         {t('footer.ourDetails')}
       </Typography>
       <div className={styles['footer__details-items']}>
-        <Typography
-          color='gray-950'
-          variant='bodyText'
-          weight='regular'
-          className={styles['footer__details-item']}>
-          ИНН {donationInfo.inn}
-          {copiedField === 'inn' ? (
-            <img src={checkMark} alt='icon' className={styles.checkmark} />
-          ) : (
-            <IconCopy onClick={() => handleCopy(donationInfo.inn, 'inn')} />
-          )}
-        </Typography>
-        <Typography
-          color='gray-950'
-          variant='bodyText'
-          weight='regular'
-          className={styles['footer__details-item']}>
-          PC {donationInfo.current_account}
-          {copiedField === 'current_account' ? (
-            <img src={checkMark} alt='icon' className={styles.checkmark} />
-          ) : (
-            <IconCopy onClick={() => handleCopy(donationInfo.current_account, 'current_account')} />
-          )}
-        </Typography>
+        {donationInfo.inn && (
+          <Typography
+            color='gray-950'
+            variant='bodyText'
+            weight='regular'
+            className={styles['footer__details-item']}>
+            ИНН {donationInfo.inn}
+            {copiedField === 'inn' ? (
+              <img src={checkMark} alt='icon' className={styles.checkmark} />
+            ) : (
+              <IconCopy onClick={() => handleCopy(donationInfo.inn, 'inn')} />
+            )}
+          </Typography>
+        )}
+        {donationInfo.current_account && (
+          <Typography
+            color='gray-950'
+            variant='bodyText'
+            weight='regular'
+            className={styles['footer__details-item']}>
+            PC {donationInfo.current_account}
+            {copiedField === 'current_account' ? (
+              <img src={checkMark} alt='icon' className={styles.checkmark} />
+            ) : (
+              <IconCopy
+                onClick={() => handleCopy(donationInfo.current_account, 'current_account')}
+              />
+            )}
+          </Typography>
+        )}
       </div>
       {isMobile && <SocialMediaLinks className={styles['footer__details-social-media-links']} />}
       <div className={styles['footer__details-map']}>

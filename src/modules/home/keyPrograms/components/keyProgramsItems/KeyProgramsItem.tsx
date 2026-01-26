@@ -1,5 +1,4 @@
 import styles from './KeyPrograms.module.scss';
-import { env } from '@/shared/config/env';
 import { ProjectType } from '@/shared/types';
 import { useLocalized } from '@/shared/lib/i18n/useLocalized';
 import { Button, Typography } from '@/shared/ui';
@@ -16,11 +15,7 @@ export const KeyProgramsItem = ({ keyProgramsItem }: KeyProgramsItemProps) => {
   return (
     <div className={styles['key-programs-item']}>
       <div className={styles['key-programs-item__background-wrapper']}>
-        <img
-          src={env.MEDIA_BASE_URL + photo}
-          alt='image'
-          className={styles['key-programs-item__background']}
-        />
+        <img src={photo} alt='image' className={styles['key-programs-item__background']} />
       </div>
       <Typography
         color='white-100'

@@ -1,9 +1,9 @@
 import styles from './MainLayout.module.scss';
-import { Outlet, useLocation, matchRoutes } from 'react-router-dom';
-import { Suspense, useEffect } from 'react';
 import classNames from 'classnames';
-import { Footer, Header, Loader } from '@/components';
+import { Suspense, useEffect } from 'react';
+import { Outlet, useLocation, matchRoutes } from 'react-router-dom';
 import { paths, routes } from '@/shared/consts';
+import { Footer, Header, Loader } from '@/components';
 
 export const MainLayout = () => {
   const { pathname } = useLocation();
