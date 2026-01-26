@@ -1,4 +1,4 @@
-import { env } from '@/shared/config';
+import { env } from '@/shared/config/env';
 import { useLocalized } from '@/shared/lib/i18n/useLocalized';
 import { getProjectsHero } from '../api';
 import projectsHeroBlock from '@/shared/assets/images/projects-hero-block.jpg';

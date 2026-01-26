@@ -2,7 +2,7 @@ import styles from './Medical.module.scss';
 import { Carusel } from '@/shared/ui';
 import { IsDocument } from '@/modules/projectDetails/model';
 import { breakpoints, useMediaQuery } from '@/shared/lib';
-import { env } from '@/shared/config';
+import { env } from '@/shared/config/env';
 
 interface MedicalItemsProps {
   medicalList: IsDocument[];

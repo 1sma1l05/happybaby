@@ -1,6 +1,6 @@
 import styles from './Faq.module.scss';
-import { useFaq } from '../../model';
 import { FaqItem } from './FaqItem';
+import { useFaq } from '../../model';
 
 export const FaqItems = () => {
   const { faqList, isDesktop } = useFaq();

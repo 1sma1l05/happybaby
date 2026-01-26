@@ -1,1 +1,1 @@
-export { getFooterData } from './api';
+export { getAddress } from './api';

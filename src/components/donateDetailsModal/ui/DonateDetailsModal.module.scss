@@ -1,16 +1,3 @@
-.modal-background {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.8);
-  z-index: 50;
-
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 20px 0;
-  overflow-y: auto;
-}
-
 .modal {
   width: 366px;
   background-color: var(--color-secondary);
