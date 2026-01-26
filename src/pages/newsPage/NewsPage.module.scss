@@ -1,5 +1,13 @@
 .news-page {
   display: flex;
   flex-direction: column;
-  gap: var(--section-gap);
+  gap: 56px;
+
+  @include maxWidthTablet {
+    gap: 72px;
+  }
+
+  @include maxWidthMobile {
+    gap: 37px;
+  }
 }

@@ -1,5 +1,5 @@
-import { useParams } from 'react-router-dom';
 import styles from './ProjectDetailsPage.module.scss';
+import { useParams } from 'react-router-dom';
 import {
   ProjectDetailsFundraising,
   ProjectsDetailsHero,
@@ -15,14 +15,19 @@ export const ProjectDetailsPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const { projectDetails } = useProjectDetails(slug ?? '');
   const { projectDetailsMedia } = useProjectDetailsMedia(slug ?? '');
-  return (
-    <div className={styles['project-details-page']}>
-      <ProjectsDetailsHero projectDetails={projectDetails} />
-      <ProjectDetailsFundraising projectDetails={projectDetails} projectDetailsMedia={projectDetailsMedia} />
-      <ProjectDetailsSlider projectDetailsMedia={projectDetailsMedia} />
-      <ProjectDetailsResults projectDetails={projectDetails} />
-      <ProjectDetailsMedical medicalList={projectDetails.is_document} />
-      <ProjectDetailsRelated />
-    </div>
-  );
+  if (projectDetails) {
+    return (
+      <div className={styles['project-details-page']}>
+        <ProjectsDetailsHero projectDetails={projectDetails} />
+        <ProjectDetailsFundraising
+          projectDetails={projectDetails}
+          projectDetailsMedia={projectDetailsMedia}
+        />
+        <ProjectDetailsSlider projectDetailsMedia={projectDetailsMedia} />
+        <ProjectDetailsResults projectDetails={projectDetails} />
+        <ProjectDetailsMedical medicalList={projectDetails.is_document} />
+        <ProjectDetailsRelated />
+      </div>
+    );
+  }
 };

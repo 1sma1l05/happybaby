@@ -6,8 +6,8 @@ export type HeroType = {
   title_en: string | null;
   subtitle_ru: string | null;
   subtitle_en: string | null;
-  note_ru: string | null;
-  note_en: string | null;
+  note_ru?: string | null;
+  note_en?: string | null;
 };
 
 export type HeroItemType = {

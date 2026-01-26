@@ -1,16 +1,16 @@
-import { env } from '@/shared/config';
 import { getNewsHero } from '../api';
 import { useLocalized } from '@/shared/lib/i18n/useLocalized';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import newsHeroBackground from '@/shared/assets/images/news-hero-background.jpg';
+import { fallbackNewsHero } from './fallback';
 
 export const useNewsHero = () => {
   const { data } = useSuspenseQuery({
     queryKey: ['newsHero'],
-    queryFn: getNewsHero
+    queryFn: getNewsHero,
   });
-  const background = data.cover ? env.MEDIA_BASE_URL + data.cover : newsHeroBackground;
+  const background = data.cover ? data.cover : fallbackNewsHero.cover;
   const { tField } = useLocalized();
   const name = tField(data, 'name');
-  return { background, name };
+  const description = tField(data, 'description');
+  return { background, name, description };
 };

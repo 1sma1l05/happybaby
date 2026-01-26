@@ -1,9 +1,9 @@
 import styles from './MainLayout.module.scss';
-import { Outlet, useLocation, matchRoutes } from 'react-router-dom';
-import { Suspense, useEffect, useState } from 'react';
 import classNames from 'classnames';
-import { DonateDetailsModal, DonateWidget, Footer, Header, Loader } from '@/components';
+import { Suspense, useEffect, useState } from 'react';
+import { Outlet, useLocation, matchRoutes } from 'react-router-dom';
 import { paths, routes } from '@/shared/consts';
+import { DonateDetailsModal, DonateWidget, Footer, Header, Loader } from '@/components';
 
 export const MainLayout = () => {
   const [isOpenMenu, setIsOpenMenu] = useState(false);
@@ -59,7 +59,6 @@ export const MainLayout = () => {
       setShowDonateWidget(window.scrollY >= 80);
     };
 
-    // первичная проверка
     handleScroll();
 
     window.addEventListener('scroll', handleScroll);

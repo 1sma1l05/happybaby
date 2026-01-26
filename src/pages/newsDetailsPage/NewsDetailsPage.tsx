@@ -6,11 +6,13 @@ import { usePublicationDetails } from '@/modules/newsDetails/model';
 export const NewsDetailsPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const { publicationDetails } = usePublicationDetails(slug ?? '');
-  return (
-    <div className={styles['news-details-page']}>
-      <NewsDetailsHero newsDetails={publicationDetails} />
-      <NewsDetailsInfo newsDetails={publicationDetails} />
-      <NewsDetailsRelated />
-    </div>
-  );
+  if (publicationDetails) {
+    return (
+      <div className={styles['news-details-page']}>
+        <NewsDetailsHero newsDetails={publicationDetails} />
+        <NewsDetailsInfo newsDetails={publicationDetails} />
+        <NewsDetailsRelated />
+      </div>
+    );
+  }
 };

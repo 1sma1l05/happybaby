@@ -22,7 +22,7 @@ export const Header = ({ toggleMenu, toggleModal, isOpenMenu }: HeaderProps) => 
   return (
     <header className={styles.header}>
       <Container className={styles.header__container}>
-        <MainLogo className={styles.header__mainLogo} onClick={navigateToHome} />
+        <MainLogo onClick={navigateToHome} />
         <div className={styles.header__rightBlock}>
           <nav className={styles.header__nav}>
             {headerNav.map((item) => (

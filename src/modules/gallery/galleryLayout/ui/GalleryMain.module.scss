@@ -1,38 +1,30 @@
 .gallery-main {
-    &__nav {
-        display: flex;
-        gap: 80px;
+  &__nav {
+    display: flex;
+    gap: 80px;
 
-        @include maxWidthTablet {
-            gap: 40px
-        }
-
-        @include maxWidthMobile {
-            gap: 16px;
-        }
-
-        &-item {
-            .text {
-                color: var(--color-brown-45);
-            }
-
-            &--isActive {
-                .text {
-                    color: var(--color-brown);
-                }
-            }
-        }
+    @include maxWidthTablet {
+      gap: 40px;
     }
 
-    &__outlet {
-        margin-top: 74px;
-
-        @include maxWidthTablet {
-            margin-top: 72px;
-        }
-
-        @include maxWidthMobile {
-            margin-top: 30px;
-        }
+    @include maxWidthMobile {
+      gap: 16px;
     }
+
+    &-item {
+      .text {
+        color: var(--color-brown-45);
+      }
+
+      &--isActive {
+        .text {
+          color: var(--color-brown);
+        }
+      }
+    }
+  }
+
+  &__outlet {
+    margin-top: var(--section-gap);
+  }
 }
