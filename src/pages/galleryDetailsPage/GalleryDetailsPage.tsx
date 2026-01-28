@@ -8,14 +8,12 @@ export const GalleryDetailsPage = () => {
 
   const { galleryDetails } = useGalleryDetails(slug ?? '');
 
-  if (!slug) {
-    return null;
+  if (galleryDetails) {
+    return (
+      <div className={styles['gallery-details-page']}>
+        <GalleryDetailsHero galleryDetails={galleryDetails} />
+        <GalleryDetailsMain galleryDetails={galleryDetails} />
+      </div>
+    );
   }
-
-  return (
-    <div className={styles['gallery-details-page']}>
-      <GalleryDetailsHero galleryDetails={galleryDetails} />
-      <GalleryDetailsMain galleryDetails={galleryDetails} />
-    </div>
-  );
 };
