@@ -1,6 +1,7 @@
 .faq {
   &__columns {
     display: flex;
+    align-items: start;
     gap: 16px;
   }
 
@@ -72,13 +73,12 @@
       margin-top: 0;
       width: 100%;
       max-width: 513px;
-      transition: all 0.7s;
+      transition: all 0.3s;
 
       &--true {
         max-height: 600px;
         height: 100%;
         margin-top: 16px;
-        transition: all 1s;
       }
     }
   }

@@ -33,7 +33,7 @@ export const ProjectsDetailsHero = ({ projectDetails }: ProjectsDetailsHeroProps
             color='white-100'
             variant='h5'
             weight='regular'
-            className={styles['projects-details-hero__description']}>
+            className={styles['project-details-hero__description']}>
             {description}
           </Typography>
         )}

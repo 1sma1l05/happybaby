@@ -1,4 +1,10 @@
 .project-details-fundraising {
+  &__description {
+    @include minWidthTablet {
+      display: none;
+    }
+  }
+
   &__container {
     @include maxWidthTablet {
       display: flex;

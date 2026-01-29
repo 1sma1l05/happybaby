@@ -1,5 +1,4 @@
 .layout {
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
 
@@ -10,17 +9,4 @@
       margin: 0;
     }
   }
-}
-
-.donateWidget {
-  opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-
-.visible {
-  opacity: 1;
-  transform: translateY(0);
 }

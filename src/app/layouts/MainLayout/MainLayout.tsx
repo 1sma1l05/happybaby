@@ -1,14 +1,23 @@
 import styles from './MainLayout.module.scss';
 import classNames from 'classnames';
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Outlet, useLocation, matchRoutes } from 'react-router-dom';
 import { paths, routes } from '@/shared/consts';
-import { Footer, Header, Loader } from '@/components';
+import { DonateDetailsModal, Footer, Header, Loader } from '@/components';
 
 export const MainLayout = () => {
   const { pathname } = useLocation();
-
   const isNotFoundPage = !matchRoutes(routes, pathname);
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+
+  const toggleMenu = () => {
+    setIsMenuOpen((prev) => !prev);
+  };
+
+  const toggleModal = () => {
+    setIsModalOpen((prev) => !prev);
+  };
 
   const isNewsPage = [
     paths.news.publications.publicationsNews,
@@ -32,9 +41,18 @@ export const MainLayout = () => {
     });
   }, [pathname]);
 
+  useEffect(() => {
+    document.body.style.overflow = isModalOpen ? 'hidden' : 'auto';
+  }, [isModalOpen]);
+
   return (
     <div className={styles.layout}>
-      <Header />
+      <Header
+        isMenuOpen={isMenuOpen}
+        isModalOpen={isModalOpen}
+        toggleMenu={toggleMenu}
+        toggleModal={toggleModal}
+      />
       <Suspense fallback={<Loader />}>
         <div
           className={classNames(
@@ -42,6 +60,7 @@ export const MainLayout = () => {
             isNotFoundPage && styles['layout__content--not-found'],
           )}>
           <Outlet />
+          {isModalOpen && <DonateDetailsModal toggleModal={toggleModal} />}
         </div>
         <Footer />
       </Suspense>

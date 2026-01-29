@@ -20,6 +20,7 @@ export const ProjectDetailsFundraising = ({
   const { t } = useTranslation();
   const { start_date, status } = projectDetails;
   const { tField } = useLocalized();
+  const description = tField(projectDetails, 'description');
   const goals = tField(projectDetails, 'goals');
   const target_audience = tField(projectDetails, 'target_audience');
   const displayPhoto =
@@ -50,6 +51,15 @@ export const ProjectDetailsFundraising = ({
   return (
     <section className={styles['project-details-fundraising']}>
       <Container className={styles['project-details-fundraising__container']}>
+        {description && (
+          <Typography
+            color='gray-950'
+            variant='h5'
+            weight='regular'
+            className={styles['project-details-fundraising__description']}>
+            {description}
+          </Typography>
+        )}
         {isTablet && title}
         <div className={styles['project-details-fundraising__content']}>
           <div className={styles['project-details-fundraising__info']}>
