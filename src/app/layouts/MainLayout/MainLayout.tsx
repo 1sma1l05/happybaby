@@ -3,13 +3,14 @@ import classNames from 'classnames';
 import { Suspense, useEffect, useState } from 'react';
 import { Outlet, useLocation, matchRoutes } from 'react-router-dom';
 import { paths, routes } from '@/shared/consts';
-import { DonateDetailsModal, Footer, Header, Loader } from '@/components';
+import { DonateDetailsModal, DonateWidget, Footer, Header, Loader } from '@/components';
 
 export const MainLayout = () => {
   const { pathname } = useLocation();
   const isNotFoundPage = !matchRoutes(routes, pathname);
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [isOpenDonateWidget, setIsOpenDonateWidget] = useState(false);
 
   const toggleMenu = () => {
     setIsMenuOpen((prev) => !prev);
@@ -45,6 +46,18 @@ export const MainLayout = () => {
     document.body.style.overflow = isModalOpen ? 'hidden' : 'auto';
   }, [isModalOpen]);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsOpenDonateWidget(window.scrollY >= 80);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
   return (
     <div className={styles.layout}>
       <Header
@@ -61,6 +74,7 @@ export const MainLayout = () => {
           )}>
           <Outlet />
           {isModalOpen && <DonateDetailsModal toggleModal={toggleModal} />}
+          <DonateWidget isOpenDonateWidget={isOpenDonateWidget} toggleModal={toggleModal} />
         </div>
         <Footer />
       </Suspense>

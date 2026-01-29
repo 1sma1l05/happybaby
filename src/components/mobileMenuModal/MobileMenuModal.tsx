@@ -8,9 +8,9 @@ import { Button, Container } from '@/shared/ui';
 import { headerNav } from '@/shared/consts/consts';
 
 interface MobileMenuModalProps {
-  toggleMenu?: () => void;
-  toggleModal?: () => void;
-  isOpenMenu?: boolean;
+  isMenuOpen: boolean;
+  toggleMenu: () => void;
+  toggleModal: () => void;
   className?: string;
 }
 
@@ -18,11 +18,11 @@ export const MobileMenuModal: FC<MobileMenuModalProps> = ({
   toggleMenu,
   toggleModal,
   className,
-  isOpenMenu,
+  isMenuOpen,
 }) => {
   const { t } = useTranslation();
   useEffect(() => {
-    if (!isOpenMenu) {
+    if (!isMenuOpen) {
       document.body.style.overflow = '';
       return;
     }
@@ -32,12 +32,17 @@ export const MobileMenuModal: FC<MobileMenuModalProps> = ({
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isOpenMenu]);
+  }, [isMenuOpen]);
+
+  useEffect(() => {
+    console.log(isMenuOpen);
+  }, []);
+
   return createPortal(
     <div
       className={classNames(
         styles['menuModal__wrapper'],
-        !isOpenMenu && styles['menuModal__wrapper--close'],
+        !isMenuOpen && styles['menuModal__wrapper--close'],
       )}
       onClick={toggleMenu}>
       <div
@@ -45,7 +50,7 @@ export const MobileMenuModal: FC<MobileMenuModalProps> = ({
         className={classNames(
           className,
           styles.menuModal,
-          isOpenMenu ? styles['menuModal--open'] : styles['menuModal--close'],
+          isMenuOpen ? styles['menuModal--open'] : styles['menuModal--close'],
         )}>
         <div className={styles.menuModal__header}>
           <Container className={styles.menuModal__headerContainer}>

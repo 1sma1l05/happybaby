@@ -1,5 +1,6 @@
 import styles from './Header.module.scss';
 import { LanguageSelect } from '../languageSelect/LanguageSelect';
+import { MobileMenuModal } from '../mobileMenuModal/MobileMenuModal';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MainLogo } from '@/shared/assets';
@@ -34,7 +35,7 @@ export const Header = ({ isMenuOpen, toggleMenu, toggleModal }: HeaderProps) => 
             </nav>
             <LanguageSelect />
             <Button type='donate' onClick={toggleModal} className={styles.header__button} />
-            <div className={styles.header__burgerMenu}>
+            <div className={styles.header__burgerMenu} onClick={toggleMenu}>
               <input
                 type='checkbox'
                 id='burger-toggle'
@@ -51,6 +52,7 @@ export const Header = ({ isMenuOpen, toggleMenu, toggleModal }: HeaderProps) => 
           </div>
         </Container>
       </header>
+      <MobileMenuModal isMenuOpen={isMenuOpen} toggleMenu={toggleMenu} toggleModal={toggleModal} />
     </>
   );
 };
