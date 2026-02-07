@@ -1,10 +1,17 @@
 import styles from './NewsDetailsRelated.module.scss';
 import { usePublications } from '../model';
+import { useParams } from 'react-router-dom';
 import { NewsList } from '@/components';
 import { Button, Container, Typography } from '@/shared/ui';
 
 export const NewsDetailsRelated = () => {
   const { publications } = usePublications(1, 9);
+  const { slug } = useParams<{ slug: string }>();
+
+  const sortedPublications = publications.results.filter(
+    (publication) => publication.slug !== slug,
+  );
+
   return (
     <div className={styles['news-details-related']}>
       <Container>
@@ -14,7 +21,7 @@ export const NewsDetailsRelated = () => {
           </Typography>
           <Button type='readMore' className={styles['news-details-related__button']} />
         </div>
-        <NewsList newsList={publications.results} />
+        <NewsList newsList={sortedPublications} />
       </Container>
     </div>
   );

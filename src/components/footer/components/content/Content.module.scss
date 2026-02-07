@@ -10,10 +10,6 @@
   }
 
   &__main-logo {
-    @include maxWidthMobile {
-      width: 100%;
-    }
-
     circle,
     path {
       fill: var(--color-brown);

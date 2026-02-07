@@ -1,24 +1,24 @@
 import styles from './MainLayout.module.scss';
 import classNames from 'classnames';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation, matchRoutes } from 'react-router-dom';
 import { paths, routes } from '@/shared/consts';
 import { DonateDetailsModal, DonateWidget, Footer, Header, Loader } from '@/components';
 
 export const MainLayout = () => {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname, key } = location;
+
   const isNotFoundPage = !matchRoutes(routes, pathname);
-  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [isOpenDonateWidget, setIsOpenDonateWidget] = useState(false);
 
-  const toggleMenu = () => {
-    setIsMenuOpen((prev) => !prev);
-  };
+  const footerRef = useRef<HTMLDivElement | null>(null);
 
-  const toggleModal = () => {
-    setIsModalOpen((prev) => !prev);
-  };
+  const toggleMenu = () => setIsMenuOpen((p) => !p);
+  const toggleModal = () => setIsModalOpen((p) => !p);
 
   const isNewsPage = [
     paths.news.publications.publicationsNews,
@@ -32,26 +32,46 @@ export const MainLayout = () => {
     paths.gallery.photos.photosMain,
   ].includes(pathname);
 
+  /* ---------- Scroll to top (even on same route) ---------- */
   useEffect(() => {
-    const pathnames = isGalleryPage || isNewsPage;
-    if (pathnames) return;
+    if (isGalleryPage || isNewsPage) return;
+
     window.scrollTo({
       top: 0,
       left: 0,
       behavior: 'instant',
     });
-  }, [pathname]);
+  }, [key]); // 🔥 ключ всегда новый при навигации
 
+  /* ---------- Body scroll lock ---------- */
   useEffect(() => {
     document.body.style.overflow = isModalOpen ? 'hidden' : 'auto';
   }, [isModalOpen]);
 
+  /* ---------- DonateWidget logic ---------- */
   useEffect(() => {
     const handleScroll = () => {
-      setIsOpenDonateWidget(window.scrollY >= 80);
+      const footerEl = footerRef.current;
+
+      if (!footerEl) {
+        setIsOpenDonateWidget(window.scrollY >= 80);
+        return;
+      }
+
+      const footerRect = footerEl.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+
+      const isFooterVisible = footerRect.top < windowHeight && footerRect.bottom > 0;
+
+      if (isFooterVisible) {
+        setIsOpenDonateWidget(false);
+      } else {
+        setIsOpenDonateWidget(window.scrollY >= 80);
+      }
     };
 
     window.addEventListener('scroll', handleScroll);
+    handleScroll(); // initial
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -66,6 +86,7 @@ export const MainLayout = () => {
         toggleMenu={toggleMenu}
         toggleModal={toggleModal}
       />
+
       <Suspense fallback={<Loader />}>
         <div
           className={classNames(
@@ -73,10 +94,16 @@ export const MainLayout = () => {
             isNotFoundPage && styles['layout__content--not-found'],
           )}>
           <Outlet />
+
           {isModalOpen && <DonateDetailsModal toggleModal={toggleModal} />}
+
           <DonateWidget isOpenDonateWidget={isOpenDonateWidget} toggleModal={toggleModal} />
         </div>
-        <Footer />
+
+        {/* Footer */}
+        <div ref={footerRef}>
+          <Footer />
+        </div>
       </Suspense>
     </div>
   );

@@ -2,7 +2,7 @@ import styles from './LightBox.module.scss';
 import { useEffect, useRef } from 'react';
 import classNames from 'classnames';
 import { Typography } from '@/shared/ui';
-import { IconCircleArrowBig } from '@/shared/assets';
+import { IconCancelCircle, IconCircleArrowBig } from '@/shared/assets';
 
 interface LightBoxProps {
   preview?: string;
@@ -59,6 +59,7 @@ export const LightBox = ({
   return (
     <div className={styles['light-box-background']} onClick={closeLightBox}>
       <div className={styles['light-box']} onClick={(e) => e.stopPropagation()}>
+        <IconCancelCircle className={styles['light-box__icon-cancel']} onClick={closeLightBox} />
         <IconCircleArrowBig
           direction='left'
           className={styles['light-box__icon']}

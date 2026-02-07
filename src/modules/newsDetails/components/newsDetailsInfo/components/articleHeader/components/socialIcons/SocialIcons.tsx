@@ -1,15 +1,20 @@
 import styles from './SocialIcons.module.scss';
-import { socials } from '@/shared/consts';
+import { useSocialMediaLinks } from '@/modules/socialMediaLinks/model';
 
 export const SocialIcons = () => {
-    return (
-        <div className={styles['social-icons']}>
-            {socials.map(({ id, Icon }) => (
-                <div className={styles['social-icons__item']}>
-                    <Icon key={id} />
-                </div>
-            ))}
-        </div>
-    );
-};
+  const { socialMediaLinks } = useSocialMediaLinks();
 
+  return (
+    <div className={styles['social-icons']}>
+      {socialMediaLinks.map((item) => (
+        <a
+          href={item.url}
+          target='_blank'
+          rel='noopener noreferrer'
+          className={styles['social-icons__item']}>
+          <img src={item.kind.icon} alt='icon' />
+        </a>
+      ))}
+    </div>
+  );
+};

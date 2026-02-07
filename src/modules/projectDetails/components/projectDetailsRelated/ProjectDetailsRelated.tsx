@@ -1,6 +1,6 @@
 import styles from './ProjectDetailsRelated.module.scss';
 import { useTranslation } from 'react-i18next';
-// import { ProjectsList } from '@/modules/projects';
+import { useParams } from 'react-router-dom';
 import { Button, Container, Typography } from '@/shared/ui';
 import { ProjectsList } from '@/components';
 import { useProjects } from '@/modules/projects/projectsMain/model';
@@ -8,8 +8,11 @@ import { useProjects } from '@/modules/projects/projectsMain/model';
 export const ProjectDetailsRelated = () => {
   const { t } = useTranslation();
   const { projects } = useProjects();
+  const { slug } = useParams<{ slug: string }>();
 
-  if (projects.length > 0) {
+  const sortedProjects = projects.filter((project) => project.slug !== slug);
+
+  if (sortedProjects.length > 0) {
     return (
       <section className={styles['related-projects']}>
         <Container>
@@ -19,9 +22,11 @@ export const ProjectDetailsRelated = () => {
             </Typography>
             <Button type='readMore' />
           </div>
-          <ProjectsList projects={projects} />
+          <ProjectsList projects={sortedProjects} />
         </Container>
       </section>
     );
   }
+
+  return null;
 };
